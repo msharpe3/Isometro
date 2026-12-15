@@ -1,0 +1,29 @@
+unchanged MTA_Subway_Entrances_and_Exits_2024.csv
+updated CommonPlace.csv
+$ npm pack mta-gtfs-static --silent
+mta-gtfs-static-0.0.202612141225.tgz
+/home/runner/work/Isometro/Isometro/scripts/refresh.py:14: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  d = os.path.join(TMP, name); tarfile.open(tgz).extractall(d)
+$ python3 "/home/runner/work/Isometro/Isometro/scripts/extract.py"
+patterns 214 trips 20310
+lines 31 [('1', 'Van Cortlandt Park-242 St'), ('2', 'Wakefield-241 St'), ('3', 'Harlem-148 St'), ('4', 'Woodlawn'), ('5', 'Eastchester-Dyre Av'), ('6', 'Parkchester'), ('6', 'Pelham Bay Park'), ('6X', 'Pelham Bay Park'), ('7', 'Flushing-Main St'), ('7X', 'Flushing-Main St'), ('A', 'Inwood-207 St'), ('A', 'Inwood-207 St'), ('B', 'Bedford Park Blvd'), ('C', '168 St'), ('D', 'Norwood-205 St'), ('E', 'Jamaica Center-York College'), ('F', 'Jamaica-179 St'), ('FS', 'Franklin Av'), ('FX', 'Jamaica-179 St'), ('G', 'Court Sq'), ('GS', 'Times Sq-42 St'), ('H', 'Broad Channel'), ('J', 'Jamaica Center-York College'), ('L', '8 Av'), ('M', 'Forest Hills-71 Av'), ('N', 'Astoria-Ditmars Blvd'), ('Q', '96 St'), ('R', 'Forest Hills-71 Av'), ('SI', 'St George'), ('W', 'Astoria-Ditmars Blvd'), ('Z', 'Jamaica Center-York College')]
+subway timetable bytes 233705
+$ npm pack mta-subway-stations --silent
+mta-subway-stations-1.0.0.tgz
+$ python3 "/home/runner/work/Isometro/Isometro/scripts/add_station_info.py" base.json "/tmp/isometro-u_v0pbnx/mta-subway-stations/package/stations.json" sub.json
+$ python3 "/home/runner/work/Isometro/Isometro/scripts/build_near.py" "/home/runner/work/Isometro/Isometro/data/raw/MTA_Subway_Entrances_and_Exits_2024.csv" "/home/runner/work/Isometro/Isometro/data/raw/CommonPlace.csv" sub.json nyc.json
+exits 2119 complexes 445 skipped 1
+places kept 5899 of 12033
+out bytes 583706
+wrote nyc.json 583706 bytes
+$ python3 "/home/runner/work/Isometro/Isometro/scripts/fetch_buildings.py" "/home/runner/work/Isometro/Isometro/data/raw/CommonPlace.csv" "/tmp/isometro-u_v0pbnx/buildings.json"
+dataset 5zhs-2jue fields: ['base_bbl', 'bin', 'construction_year', 'doitt_id', 'feature_code', 'geom_source', 'ground_elevation', 'height_roof', 'last_edited_date', 'last_status_type', 'mappluto_bbl', 'objectid', 'shape_area', 'shape_length', 'the_geom']
+using {'geom': 'the_geom', 'height': 'height_roof', 'bin': 'bin', 'bbl': 'base_bbl', 'year': 'construction_year', 'name': None}
+footprints 8759
+dataset 64uk-42ks fields: ['address', 'affresfar', 'areasource', 'assessland', 'assesstot', 'bbl', 'bct2020', 'bctcb2020', 'bldgarea', 'bldgclass', 'bldgdepth', 'bldgfront', 'block', 'borocode', 'borough', 'bsmtcode', 'builtfar', 'cb2010', 'cd', 'comarea', 'commfar', 'council', 'ct2010', 'easements', 'exempttot', 'ext', 'facilfar', 'factryarea', 'firecomp', 'garagearea', 'healtharea', 'healthcenterdistrict', 'irrlotcode', 'landuse', 'latitude', 'longitude', 'lot', 'lotarea', 'lotdepth', 'lotfront', 'lottype', 'mnffar', 'numbldgs', 'numfloors', 'officearea', 'otherarea', 'ownername', 'plutomapid', 'policeprct', 'proxcode', 'resarea', 'residfar', 'retailarea', 'sanborn', 'sanitboro', 'sanitdistrict', 'sanitsub', 'schooldist', 'splitzone', 'strgearea', 'taxmap', 'tract2010', 'transitzone', 'unitsres', 'unitstotal', 'version', 'xcoord', 'ycoord', 'yearalter1', 'yearalter2', 'yearbuilt', 'zipcode', 'zonedist1', 'zonemap']
+pluto fields {'bbl': 'bbl', 'addr': 'address', 'floors': 'numfloors', 'year': 'yearbuilt', 'cls': 'bldgclass', 'lat': 'latitude', 'lon': 'longitude', 'boro': 'borough'}
+lots 8336
+buildings 4614 skipped 26 lots used 3866 named 529
+wrote /tmp/isometro-u_v0pbnx/buildings.json
+wrote buildings.json 457423 bytes
+all done
