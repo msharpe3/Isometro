@@ -104,10 +104,10 @@ function placeRow(p,ref){const c=PCAT[p.c]||PCAT[13];const d=ref?Math.hypot(p.x-
 const exitById=v=>{const[c,i]=v.split('|');return(EXITS[c]||[])[+i];};
 
 // ---------- the building or spot you tapped ----------
-function pickCard(){const I=state.pickI;if(!I||(state.sec!=='home'&&state.sec!=='street'))return'';const X=I.exit;
+function pickCard(){const I=state.pickI;if(!I||(state.sec!=='home'&&state.sec!=='street'))return'';const X=I.exit,same=s=>s.toLowerCase().replace(/[^a-z0-9]/g,''),pl=(I.places||[]).filter(p=>same(p.n)!==same(I.title));
  return`<div class="bcard"><div class="tr1"><b>${esc(I.title)}</b><button data-act="unpick3" aria-label="Close">${ico('x','style="width:16px;height:16px"')}</button></div>${I.sub?`<small>${esc(I.sub)}</small>`:''}
  ${I.facts.length?`<div class="facts">${I.facts.map(f=>`<span>${esc(f)}</span>`).join('')}</div>`:''}
- ${I.places&&I.places.length?`<p class="in">${I.real?'Here':'Close by'}: ${I.places.map(p=>esc(p.n)).join(' · ')}</p>`:''}
+ ${pl.length?`<p class="in">${I.real?'Also here':'Close by'}: ${pl.map(p=>esc(p.n)).join(' · ')}</p>`:''}
  ${X?`<button class="row xr" data-act="exit" data-v="${X.e.cid}|${X.e.i}">${xIco(X.e)}<span class="g"><b>Nearest subway: ${esc(complexName(X.e.cid))}</b><small>${esc(X.e.title)} · about ${walkMin(X.d)} min walk</small></span><span class="et">${X.e.rs.slice(0,4).map(r=>rbul(r==='S'?'GS':r)).join('')}</span></button>`:''}</div>`;}
 // ---------- sheets ----------
 let showAllEx=false;
@@ -124,7 +124,7 @@ function streetSheet(t){
  const e=exitInfo(state.exit||defaultExit()),others=groupExits(exitsFor(e.cid,e.x,e.z).filter(o=>o!==e)).slice(0,8),pl=placesNear(e.x,e.z,260,10),nm=complexName(e.cid)||HERE.name;
  return`<div class="hd">${xIco(e)}<div><h2>${esc(e.title)}</h2><p class="sub">${esc(e.kind)} · ${esc(nm)} ${e.rs.slice(0,8).map(r=>rbul(r==='S'?'GS':r)).join('')}</p></div></div>
  ${e.only?`<p class="note warn">${e.only} at this entrance</p>`:''}${e.bld?`<p class="note">Through ${esc(e.bld)}</p>`:''}
- <p class="note">Named places are from NYC's CommonPlace data. Landmark towers are modelled; other buildings are stand-ins.</p>
+ <p class="note">${BLD?'Tap any building to see what it is. Buildings and lots are from NYC Open Data; named places from CommonPlace.':"Named places are from NYC's CommonPlace data. Landmark towers are modelled; other buildings are stand-ins."}</p>
  <h3>What's here</h3>${pl.length?pl.map(p=>placeRow(p,e)).join(''):'<p class="note">No named places in the city data within a few minutes</p>'}
  ${others.length?`<h3>Other exits at ${esc(nm)}</h3>${others.map(o=>exitRow(o.e,e,'exit',o.n)).join('')}`:''}
  <div class="two"><button class="pri" data-act="go" data-v="map">${ico('map')}Subway map</button><button class="sec" data-act="go" data-v="home">Back to station</button></div>`;}

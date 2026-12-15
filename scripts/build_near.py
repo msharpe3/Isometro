@@ -26,19 +26,7 @@ print('exits',sum(len(v) for v in ex.values()),'complexes',len(ex),'skipped',ski
 # ---- places
 KEEP={'2':2,'3':3,'4':4,'7':7,'8':8,'9':9,'10':10,'13':13}
 NOISE=re.compile(r'\b(HANDBALL|BASKETBALL|TENNIS|BOCCE|COURTS?|FIELD \d+|BALLFIELD|COMFORT STATION|SPRAY|SHOWER|BENCH|BUOY|SUBSTATION|GARAGE|DEPOT|YARD|PUMP|HEAD START SITE|MALL$)\b')
-ACR={'PS','IS','JHS','MS','HS','NYC','NYPD','FDNY','MTA','UN','US','USA','CUNY','SUNY','NYU','YMCA','YWCA','AMC','CVS','AME','NY','II','III','IV','JFK','LIRR','NJ','BMCC','LIU','HSS','NYPL','BAM','PAL','LGBT','AT&T','CBS','NBC','ABC','HBO','IBM','UBS','JP','FIT','SVA','KIPP','DOE','TV','EMS','DMV','IRS','FBI','VA','HQ','NYCHA','SAG','UFT','SUNY','NY1','CCNY','BMW','LIM','PACE'}
-def tc(n):
-    n=re.sub(r'\s+',' ',n.strip())
-    out=[]
-    for w in n.split(' '):
-        if w in ACR or re.fullmatch(r'\d+(ST|ND|RD|TH)?',w): out.append(w.lower() if re.fullmatch(r'\d+(ST|ND|RD|TH)',w) else w)
-        elif w=='MOMA': out.append('MoMA')
-        elif w in('AND','OF','THE','AT','FOR','IN','ON','&') and out: out.append(w.lower() if w!='&' else '&')
-        else: out.append('-'.join(p[:1]+p[1:].lower() for p in w.split('-')))
-    s=' '.join(out)
-    s=re.sub(r"\bSt\b(?= [A-Z][a-z]+ (Church|Rectory|School|Academy|Hospital|Parish|Cathedral))","St.",s)
-    s=re.sub(r"\b(Mcd|Mc)([a-z])",lambda m:m.group(1)[:2].capitalize()+m.group(2).upper(),s)
-    return s
+from names import tc
 pts=[]
 for r in csv.DictReader(open(poi_csv)):
     c=r['FACILITY TYPE']

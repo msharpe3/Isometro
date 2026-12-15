@@ -3,6 +3,7 @@
 # Runs on GitHub Actions (data.cityofnewyork.us isn't reachable from everywhere).
 # usage: python3 fetch_buildings.py <CommonPlace.csv> <out buildings.json>
 import json, math, re, sys, csv, time, datetime, urllib.request, urllib.parse
+from names import tc
 CP_CSV, OUT = sys.argv[1], sys.argv[2]
 LAT0, LON0 = 40.7527, -73.9772
 KX = math.cos(math.radians(LAT0))*111320; KY = 110540; GA = math.radians(29)
@@ -56,11 +57,12 @@ fp_ds, fr = find(['5zhs-2jue', 'nqwf-w8eh', 'qb5r-6dgf'], 'building footprints',
 GEOM = next(k for k, v in fr.items() if isgeom(v))
 HGT = key(fr, r'height_?roof', r'heightroof', r'.*height.*roof.*', r'.*height.*')
 BIN = key(fr, r'bin', r'.*_bin')
-BBL = key(fr, r'base_?bbl', r'mpluto_?bbl', r'bbl')
+BBLS = [k for k in (key(fr, r'm(ap)?_?pluto_?bbl'), key(fr, r'base_?bbl'), key(fr, r'bbl')) if k]   # PLUTO join key first (condos use the billing lot)
+BBLS = list(dict.fromkeys(BBLS))
 YR = key(fr, r'cnstrct_?yr', r'construction_?year', r'.*yr.*', r'.*year.*')
 NM = key(fr, r'name', r'.*_name')
-print('using', dict(geom=GEOM, height=HGT, bin=BIN, bbl=BBL, year=YR, name=NM))
-sel = ','.join(k for k in (GEOM, HGT, BIN, BBL, YR, NM) if k)
+print('using', dict(geom=GEOM, height=HGT, bin=BIN, bbl=BBLS, year=YR, name=NM))
+sel = ','.join(k for k in (GEOM, HGT, BIN, *BBLS, YR, NM) if k)
 rows, off = [], 0
 while True:
     part = soql(fp_ds, {'$select': sel, '$where': f'within_box({GEOM},{LATN},{LONW},{LATS},{LONE})', '$limit': 20000, '$offset': off, '$order': ':id'})
@@ -90,7 +92,7 @@ for r in csv.DictReader(open(CP_CSV, encoding='utf-8-sig')):
     b = (r.get('BIN') or '').strip(); c = r.get('FACILITY TYPE')
     if not b or c not in RANK or b in ('0', '1000000', '2000000', '3000000', '4000000', '5000000'): continue
     nm = r['FEATURE NAME'].strip()
-    if nm and (b not in names or RANK[c] < names[b][0]): names[b] = (RANK[c], nm)
+    if nm and (b not in names or RANK[c] < names[b][0]): names[b] = (RANK[c], tc(nm))
 # ---- outlines in grid metres, simplified, as delta-encoded decimetres
 def rdp(pts, eps):
     if len(pts) < 3: return pts
@@ -123,8 +125,8 @@ for r in rows:
         q = [(round(p[0]*10), round(p[1]*10)) for p in ring]
         flat = [q[0][0], q[0][1]]
         for i in range(1, len(q)): flat += [q[i][0]-q[i-1][0], q[i][1]-q[i-1][1]]
-        b = nb(r.get(BBL)) if BBL else None; li = -1
-        if b and b in lots:
+        b = next((x for x in (nb(r.get(k)) for k in BBLS) if x in lots), None); li = -1
+        if b:
             if b not in lot_ix: lot_ix[b] = len(lot_list); lot_list.append(lots[b])
             li = lot_ix[b]
         nm = names.get(str(r.get(BIN) or ''), (0, None))[1] or (r.get(NM) if NM else None)

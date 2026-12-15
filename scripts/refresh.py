@@ -60,17 +60,21 @@ try:
 except Exception as e:
     print('TIMETABLE FAILED:', repr(e)); failed.append('timetable')
 
-# ---- 3. buildings (monthly, or when FORCE_BUILDINGS is set)
+# ---- 3. buildings (monthly, when the building script changes, or when FORCE_BUILDINGS is set)
 B = os.path.join(ROOT, 'buildings.json')
 try:
-    age = 999
+    import hashlib
+    code = hashlib.sha1(b''.join(open(os.path.join(S, n), 'rb').read() for n in ('fetch_buildings.py', 'names.py'))).hexdigest()[:12]
+    age, old = 999, None
     if os.path.exists(B):
-        f = json.load(open(B)).get('fetched')
-        if f: age = (datetime.date.today()-datetime.date.fromisoformat(f)).days
-    if age > 30 or os.environ.get('FORCE_BUILDINGS'):
+        d = json.load(open(B)); old = d.get('script')
+        if d.get('fetched'): age = (datetime.date.today()-datetime.date.fromisoformat(d['fetched'])).days
+    if age > 30 or old != code or os.environ.get('FORCE_BUILDINGS'):
+        print('buildings: age', age, 'days, script', 'unchanged' if old == code else 'changed')
         tmpb = os.path.join(TMP, 'buildings.json')
         sh(f'python3 "{os.path.join(S, "fetch_buildings.py")}" "{CP}" "{tmpb}"')
-        write_if_changed(B, json.load(open(tmpb)), ignore=('v', 'fetched'))
+        nb = json.load(open(tmpb)); nb['script'] = code
+        write_if_changed(B, nb, ignore=('v', 'fetched'))
     else: print('buildings are', age, 'days old - not refetched')
 except Exception as e:
     print('BUILDINGS FAILED:', repr(e)); failed.append('buildings')

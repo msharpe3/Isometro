@@ -121,7 +121,7 @@ function pickAt(px,py){
  const real=BLD&&!ground?realAt(p.x,p.z):null,lm=ground?-1:inLmkPt(p.x,p.z);
  const I={x:p.x,z:p.z,top:hit.point.y};
  if(real){const b=BLD.b[real.bi],lot=b[2]>=0?BLD.lots[b[2]]:null,nm=b[3]>=0?BLD.names[b[3]]:(real.lm>=0?LMKN[real.lm]:null);
-  I.title=nm||(lot&&lot[0]?titleCase(lot[0]):'Building');I.sub=nm&&lot&&lot[0]?titleCase(lot[0]):'';
+  I.title=nm?(/[a-z]/.test(nm)?nm:titleCase(nm)):(lot&&lot[0]?titleCase(lot[0]):'Building');I.sub=nm&&lot&&lot[0]?titleCase(lot[0]):'';
   const yr=(lot&&lot[2])||b[1];I.facts=[lot&&lot[1]?lot[1]+' floors':null,Math.round(real.h*3.28084).toLocaleString()+' ft tall',yr?'Built '+yr:null,lot&&lot[3]?BCLS[lot[3][0]]:null].filter(Boolean);
   I.real=real;I.top=real.h;I.places=placesNear(real.cx,real.cz,90,12).filter(q=>realAt(q.x,q.z)===real).slice(0,5);}
  else if(lm>=0){I.title=LMKN[lm];I.sub='Landmark';I.facts=[];I.lmBox=LMK[lm];I.places=placesNear(p.x,p.z,40,4);}
