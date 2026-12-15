@@ -273,6 +273,37 @@ details.rs ol{margin:6px 0 2px;padding-left:18px;font-size:14px;color:var(--mute
 #msvg[data-z="1"] .pm:not(.hl) text,#msvg[data-z="2"] .pm:not(.hl) text,#msvg[data-z="3"] .pm:not(.hl){display:none}
 .hd.hs{display:block}.hd.hs .bls{display:flex;flex-wrap:wrap;gap:3px;margin:6px 0 2px}
 .row .g small.arr{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:3px;color:var(--ink);font-weight:600}.row .g small.arr span{display:inline-flex;align-items:center;gap:4px}
+/* base map under the subway (OpenStreetMap) */
+#msvg.bm{background:light-dark(#c6dbe9,#101c26)}
+#msvg .bl-land{fill:light-dark(#f2f0e9,#1f2428)}
+#msvg .bl-wat{fill:light-dark(#c6dbe9,#101c26)}
+#msvg .bl-g.p,#msvg .bl-g.g{fill:light-dark(#d3e6c6,#203428)}
+#msvg .bl-g.w{fill:light-dark(#c4ddb5,#1d3125)}
+#msvg .bl-g.c{fill:light-dark(#dbe5d0,#232f28)}
+#msvg .bl-g.m{fill:light-dark(#d0e3da,#1f322e)}
+#msvg .bl-g.s{fill:light-dark(#f0e7cc,#37332a)}
+#msvg .bl-air{fill:light-dark(#e4e2ea,#282a31)}
+#msvg .bl-rw{fill:none;stroke:light-dark(#cfccd8,#3a3b45);stroke-width:4px}
+#msvg .bl-st{fill:none;stroke:light-dark(#ffffff,#2d3238);stroke-width:1px;stroke-linecap:round}
+#msvg .bl-r{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#msvg .bl-r.sec{stroke:light-dark(#ffffff,#363c42);stroke-width:1.6px}
+#msvg .bl-r.pric{stroke:light-dark(#dcd5c5,#23282d);stroke-width:3.2px}
+#msvg .bl-r.pri{stroke:light-dark(#fffdf7,#41474e);stroke-width:2px}
+#msvg .bl-r.hwc{stroke:light-dark(#dfbb72,#4b3f25);stroke-width:3.8px}
+#msvg .bl-r.hw{stroke:light-dark(#fbe0a0,#66573a);stroke-width:2.5px}
+#msvg #bml text{font-family:Barlow,sans-serif;paint-order:stroke;stroke-linejoin:round;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+#msvg .lb-b{font-size:calc(var(--k)*13px);font-weight:700;letter-spacing:.2em;fill:light-dark(#8d887b,#8c949b);stroke:light-dark(#f2f0e9,#1f2428);stroke-width:calc(var(--k)*3px)}
+#msvg .lb-w{font-size:calc(var(--k)*11px);font-style:italic;font-weight:500;fill:light-dark(#4d7692,#73a0bd);stroke:light-dark(#c6dbe9,#101c26);stroke-width:calc(var(--k)*2.5px)}
+#msvg .lb-p{font-size:calc(var(--k)*9.5px);font-weight:600;fill:light-dark(#857e70,#8d959c);stroke:light-dark(#f2f0e9,#1f2428);stroke-width:calc(var(--k)*3px);text-transform:uppercase;letter-spacing:.07em}
+#msvg .lb-p.p0,#msvg .lb-p.p1{font-size:calc(var(--k)*10.5px);fill:light-dark(#6f695c,#a0a7ad)}
+#msvg .lb-g{font-size:calc(var(--k)*10.5px);font-weight:600;fill:light-dark(#4b7a3d,#7fae6f);stroke:light-dark(#d3e6c6,#203428);stroke-width:calc(var(--k)*2.5px)}
+#msvg .lb-r{font-size:calc(var(--k)*9.5px);font-weight:600;fill:light-dark(#6e685d,#9aa1a8);stroke:light-dark(#ffffff,#2d3238);stroke-width:calc(var(--k)*3px)}
+#msvg .lb-s{font-size:calc(var(--k)*9px);font-weight:500;fill:light-dark(#7d776c,#8f969d);stroke:light-dark(#ffffff,#2d3238);stroke-width:calc(var(--k)*2.5px)}
+#msvg[data-d="0"] :is(.bl-r.sec,.bl-r.pri,.bl-r.pric,#bst,.lb-p,.lb-g,.lb-r,.lb-s),
+#msvg[data-d="1"] :is(.bl-r.sec,#bst,.lb-p.p2,.lb-g.g1,.lb-r,.lb-s),
+#msvg[data-d="2"] :is(.lb-b,.lb-r.r2,.lb-s),
+#msvg[data-d="3"] :is(.lb-b,.lb-s),
+#msvg[data-d="4"] .lb-b{display:none}
 </style>
 <script>{
 // ---------- core helpers ----------
@@ -1775,6 +1806,50 @@ $('#sc').addEventListener('click',e=>{
 });
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#srch').hidden)closeSearch();else if(state.map)closeMap();}});
 
+// ---------- the base map under the subway: land and water, parks, airports, roads, streets and place names ----------
+// From OpenStreetMap (made by the data job into map/base.json and map/t/<tile>.json). Streets and their names are
+// split into tiles that load as you zoom in. Detail levels (svg data-d): 0 whole city ... 4 street names.
+let BM=null,BMP=null,BMTS=null,bmTimer=0;const BMT=new Map();
+function bmLoad(){
+ if(!BMP)BMP=fetch('map/base.json').then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.land)return null;BM=j;BMTS=new Set(j.tiles||[]);if(state.map)bmRedraw();return j;}).catch(()=>null);
+ return BMP;}
+// delta-encoded integers -> path data
+function bmLine(e,q){let s='M'+e[0]/q+' '+e[1]/q;if(e.length>2){s+='l';for(let i=2;i<e.length;i+=2)s+=(i>2?' ':'')+e[i]/q+' '+e[i+1]/q;}return s;}
+const bmPoly=(rings,q)=>rings.map(r=>bmLine(r,q)+'z').join('');
+const bmText=(x,y,txt,cls,ang)=>`<text class="${cls}" transform="translate(${x} ${y})${ang?` rotate(${ang})`:''}">${esc(txt)}</text>`;
+function bmSVG(){
+ const B=BM,q=B.q,P=a=>a.map(r=>bmPoly(r,q)).join(''),L=a=>a.map(e=>bmLine(e,q)).join(''),R=B.roads||{};
+ const gk={};for(const[k,r]of B.green||[])(gk[k]=gk[k]||[]).push(r);
+ let s=`<g id="bm"><path class="bl-land" d="${P(B.land)}"/><path class="bl-wat" d="${P(B.water||[])}"/>`;
+ for(const k of['p','g','c','w','m','s'])if(gk[k])s+=`<path class="bl-g ${k}" d="${P(gk[k])}"/>`;
+ s+=`<path class="bl-air" d="${P(B.air||[])}"/><path class="bl-rw" d="${L(B.rw||[])}"/>`;
+ s+=`<g id="bst">${[...BMT.values()].filter(Boolean).map(m=>m.s).join('')}</g>`;
+ if(R.sec)s+=`<path class="bl-r sec" d="${L(R.sec)}"/>`;
+ if(R.pri){const d=L(R.pri);s+=`<path class="bl-r pric" d="${d}"/><path class="bl-r pri" d="${d}"/>`;}
+ if(R.hw){const d=L(R.hw);s+=`<path class="bl-r hwc" d="${d}"/><path class="bl-r hw" d="${d}"/>`;}
+ s+='</g><g id="bml">';
+ const N=B.names,xy=(a)=>[a[0]/q,a[1]/q];
+ s+=`<g id="bstl">${[...BMT.values()].filter(Boolean).map(m=>m.l).join('')}</g>`;
+ for(const a of B.rl||[]){const[x,y]=xy(a);s+=bmText(x,y,N[a[3]],'lb-r r'+a[4],a[2]);}
+ for(const a of B.gl||[]){const[x,y]=xy(a);s+=bmText(x,y,N[a[2]],'lb-g g'+a[3]);}
+ for(const a of B.pl||[]){const n=N[a[2]];if(/^New York( City)?$/.test(n))continue;const[x,y]=xy(a);s+=bmText(x,y,n,'lb-p p'+a[3]);}
+ for(const a of B.wl||[]){const[x,y]=xy(a);s+=bmText(x,y,N[a[2]],'lb-w');}
+ for(const a of B.bl||[]){const[x,y]=xy(a);s+=bmText(x,y,N[a[2]].toUpperCase(),'lb-b');}
+ return s+'</g>';}
+function bmTileSVG(t){const q=BM.q;
+ return{s:`<path class="bl-st" d="${t.s.map(e=>bmLine(e,q)).join('')}"/>`,
+  l:t.l.map(a=>bmText(a[0]/q,a[1]/q,t.names[a[3]],'lb-s',a[2])).join('')};}
+// the base map goes in first, under the subway lines
+function bmRedraw(){if(!state.map)return;svg.classList.add('bm');const old=svg.querySelector('#bm0');if(old)old.outerHTML=`<g id="bm0">${bmSVG()}</g>`;bmView();}
+function bmDetail(k){return k>=6?0:k>=2.4?1:k>=.9?2:k>=.45?3:4;}
+function bmView(){clearTimeout(bmTimer);bmTimer=setTimeout(bmTiles,140);}
+function bmTiles(){
+ if(!BM||!state.map)return;const v=svg.getAttribute('viewBox');if(!v)return;
+ const[x,y,w,h]=v.split(' ').map(Number);if(w/innerWidth>=2.4)return;
+ const ts=BM.ts,m=ts*.3,i0=Math.floor((x-m)/ts),i1=Math.floor((x+w+m)/ts),j0=Math.floor((y-m)/ts),j1=Math.floor((y+h+m)/ts);
+ for(let i=i0;i<=i1;i++)for(let j=j0;j<=j1;j++){const id=i+'_'+j;if(!BMTS.has(id)||BMT.has(id))continue;BMT.set(id,null);
+  fetch('map/t/'+id+'.json').then(r=>r.json()).then(t=>{const mk=bmTileSVG(t);BMT.set(id,mk);const a=svg.querySelector('#bst'),b=svg.querySelector('#bstl');if(a)a.insertAdjacentHTML('beforeend',mk.s);if(b)b.insertAdjacentHTML('beforeend',mk.l);}).catch(()=>BMT.delete(id));}}
+
 // ---------- the subway map: stations, exits, where each train stops, trip planning ----------
 const MV={key:'subway',net:null,vb:{x:0,y:0,w:800,h:800},pick:null,pdir:0,from:null,to:null,routes:null,ri:0,slot:null,focus:null,raf:0,sel:null,selExit:null,place:null};
 const svg=$('#msvg'),mapv=$('#mapv');
@@ -1811,7 +1886,9 @@ const grpOf=(N,li)=>N.groups.findIndex(g=>g.lines.includes(li));
 const gIdx=id=>MV.net.groups.findIndex(g=>g.id===id);
 function drawMap(){
  const N=MV.net;let s='';
- s+=`<path class="land" d="${ptsD(MANH.map(([a,b])=>{const[x,y]=gp(a,b);return{x,y};}))}Z"/><path class="park" d="${ptsD(CPARK.map(([a,b])=>{const[x,y]=gp(a,b);return{x,y};}))}Z"/>`;
+ // the OpenStreetMap base map when it has loaded, otherwise a rough Manhattan for orientation
+ svg.classList.toggle('bm',!!BM);
+ s+=`<g id="bm0">${BM?bmSVG():`<path class="land" d="${ptsD(MANH.map(([a,b])=>{const[x,y]=gp(a,b);return{x,y};}))}Z"/><path class="park" d="${ptsD(CPARK.map(([a,b])=>{const[x,y]=gp(a,b);return{x,y};}))}Z"/>`}</g>`;
  const order=N.lines.slice().sort((a,b)=>(b.stops.length-a.stops.length));
  order.forEach(L=>{const d=lineD(N,L);s+=`<g class="ln" data-l="${L.i}" data-g="${grpOf(N,L.i)}"><path class="sh" d="${d}" stroke-width="${N.lw+5}"/><path class="st" d="${d}" stroke="${L.c}" stroke-width="${N.lw}"/><path class="hit" d="${d}"/></g>`;});
  s+='<g id="rt" class="rt"></g><g id="vh"></g><g id="nx"></g>';
@@ -1838,7 +1915,8 @@ function fitMap(ids,minW){MV.focus=ids||null;const N=MV.net;
  fitBox(b,.05,8);}
 function refitMap(){refresh(true);}
 let vbAnim=0;
-function applyVB(v){svg.setAttribute('viewBox',v.join(' '));const k=v[2]/innerWidth;svg.style.setProperty('--k',k.toFixed(4));const z=k<.32?0:k<.8?1:k<2.2?2:3;if(svg.dataset.z!==String(z))svg.dataset.z=z;}
+function applyVB(v){svg.setAttribute('viewBox',v.join(' '));const k=v[2]/innerWidth;svg.style.setProperty('--k',k.toFixed(4));const z=k<.32?0:k<.8?1:k<2.2?2:3;if(svg.dataset.z!==String(z))svg.dataset.z=z;
+ const d=bmDetail(k);if(svg.dataset.d!==String(d))svg.dataset.d=d;bmView();}
 function setVB(animate){
  cancelAnimationFrame(vbAnim);const tgt=Object.assign({},MV.vb);
  if(!animate||REDUCE||!svg.getAttribute('viewBox')){applyVB([tgt.x,tgt.y,tgt.w,tgt.h]);return;}
@@ -1846,7 +1924,7 @@ function setVB(animate){
  const st=now=>{const f=Math.min(1,(now-t0)/480),e=easeIO(f);applyVB([lerp(cur[0],tgt.x,e),lerp(cur[1],tgt.y,e),lerp(cur[2],tgt.w,e),lerp(cur[3],tgt.h,e)]);if(f<1)vbAnim=requestAnimationFrame(st);};vbAnim=requestAnimationFrame(st);
 }
 async function openMap(key,pre){
- if(state.busy)return;
+ if(state.busy)return;bmLoad();
  if(state.map){if(pre){Object.assign(MV,{pick:null,routes:null,selExit:null},pre);openSheet();renderSheet();refresh();}return;}
  state.busy=true;
  mapv.style.setProperty('--cx','50%');mapv.style.setProperty('--cy','92%');
@@ -1991,7 +2069,7 @@ function introSheet(){
  const N=MV.net;
  return`<div class="hd"><div><h2>Subway map</h2><p class="sub">Tap a station for its trains, exits and what's nearby. Tap a line to see where it stops.</p></div></div>`+
   N.groups.map((g,i)=>{const L=N.lines[g.main];return`<button class="row" data-act="pickl" data-v="${i}">${grpBul(g)}<span class="g"><b>${esc(g.name)}</b><small>${esc(N.nodes[L.stops[0]].n)} – ${esc(N.nodes[L.stops[L.stops.length-1]].n)}</small></span></button>`;}).join('')+
-  `<p class="note" style="margin-top:8px">${NOTE}</p>`;
+  `<p class="note" style="margin-top:8px">${NOTE}${BM?' Map data © OpenStreetMap contributors.':''}</p>`;
 }
 // a station (complex): which trains stop, next trains each way, exits, what's nearby
 function stationSheet(t){
@@ -2199,6 +2277,7 @@ async function boot(){
  await step('Ready',()=>{settle(VIEW.home());applyCam();renderSheet();setAccent('home');setFade(true);});
  if(renderer.compile)renderer.compile(scene,camera);
  requestAnimationFrame(loop);
+ setTimeout(bmLoad,2500);// fetch the subway map's base map in the background
  if(/^(file:|http:\/\/(localhost|127\.0\.0\.1))/.test(location.href))window.__iso={renderer,scene,camera,state,go,openMap,MV,cam,setSub,applyTod,tapStop,pickLine,closeMap,UND,underG,startTrip,CROWDS,QA,NYC,NETS,subArrivals,STIDX,SUBROWS,hallPt,VIEW,settle,applyCam,setEnv,planNow,look,EXITS,exitsFor,placesNear,goExit,selStation,EXM};
  await sleep(120);const b=$('#boot');b.style.transition='opacity .5s';b.style.opacity=0;setTimeout(()=>b.remove(),520);
 }

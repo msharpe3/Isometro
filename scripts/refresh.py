@@ -1,6 +1,7 @@
 # Rebuilds the app's data. Run from the repo root:  python3 scripts/refresh.py
 #  - nyc.json: subway timetable (MTA GTFS via the mta-gtfs-static npm package), station info, exits, nearby places
 #  - buildings.json: real building outlines, heights and lot details for 3D Midtown (refetched when over 30 days old)
+#  - map/: the subway map's base map from OpenStreetMap (land, water, parks, roads, streets, names; monthly)
 # Only writes files whose content actually changed. Exits non-zero if any part failed (the rest is still kept).
 import json, os, sys, subprocess, tarfile, zipfile, shutil, tempfile, csv, io, datetime, urllib.request, glob
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); S = os.path.join(ROOT, 'scripts'); RAW = os.path.join(ROOT, 'data', 'raw')
@@ -78,6 +79,29 @@ try:
     else: print('buildings are', age, 'days old - not refetched')
 except Exception as e:
     print('BUILDINGS FAILED:', repr(e)); failed.append('buildings')
+
+# ---- 4. the subway map's base map (monthly, when its script changes, or when FORCE_MAP is set)
+MB = os.path.join(ROOT, 'map', 'base.json')
+try:
+    import hashlib
+    code = hashlib.sha1(open(os.path.join(S, 'fetch_map.py'), 'rb').read()).hexdigest()[:12]
+    age, old = 999, None
+    if os.path.exists(MB):
+        d = json.load(open(MB)); old = d.get('script')
+        if d.get('fetched'): age = (datetime.date.today()-datetime.date.fromisoformat(d['fetched'])).days
+    if age > 30 or old != code or os.environ.get('FORCE_MAP'):
+        print('map: age', age, 'days, script', 'unchanged' if old == code else 'changed', flush=True)
+        tmpm = os.path.join(TMP, 'map')
+        sh(f'python3 "{os.path.join(S, "fetch_map.py")}" "{os.path.join(ROOT, "nyc.json")}" "{tmpm}"')
+        nb = json.load(open(os.path.join(tmpm, 'base.json')))
+        assert len(nb['land']) > 5 and len(nb['tiles']) > 100 and len(nb['roads'].get('pri', [])) > 500, 'map looks too small'
+        nb['script'] = code; nb['fetched'] = datetime.date.today().isoformat()
+        json.dump(nb, open(os.path.join(tmpm, 'base.json'), 'w'), separators=(',', ':'))
+        shutil.rmtree(os.path.join(ROOT, 'map'), ignore_errors=True); shutil.copytree(tmpm, os.path.join(ROOT, 'map'))
+        print('wrote map/ with', len(nb['tiles']), 'street tiles', flush=True)
+    else: print('map is', age, 'days old - not refetched')
+except Exception as e:
+    print('MAP FAILED:', repr(e)); failed.append('map')
 
 shutil.rmtree(TMP, ignore_errors=True)
 if failed: print('FAILED:', ', '.join(failed)); sys.exit(1)

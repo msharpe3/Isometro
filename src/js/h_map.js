@@ -34,7 +34,9 @@ const grpOf=(N,li)=>N.groups.findIndex(g=>g.lines.includes(li));
 const gIdx=id=>MV.net.groups.findIndex(g=>g.id===id);
 function drawMap(){
  const N=MV.net;let s='';
- s+=`<path class="land" d="${ptsD(MANH.map(([a,b])=>{const[x,y]=gp(a,b);return{x,y};}))}Z"/><path class="park" d="${ptsD(CPARK.map(([a,b])=>{const[x,y]=gp(a,b);return{x,y};}))}Z"/>`;
+ // the OpenStreetMap base map when it has loaded, otherwise a rough Manhattan for orientation
+ svg.classList.toggle('bm',!!BM);
+ s+=`<g id="bm0">${BM?bmSVG():`<path class="land" d="${ptsD(MANH.map(([a,b])=>{const[x,y]=gp(a,b);return{x,y};}))}Z"/><path class="park" d="${ptsD(CPARK.map(([a,b])=>{const[x,y]=gp(a,b);return{x,y};}))}Z"/>`}</g>`;
  const order=N.lines.slice().sort((a,b)=>(b.stops.length-a.stops.length));
  order.forEach(L=>{const d=lineD(N,L);s+=`<g class="ln" data-l="${L.i}" data-g="${grpOf(N,L.i)}"><path class="sh" d="${d}" stroke-width="${N.lw+5}"/><path class="st" d="${d}" stroke="${L.c}" stroke-width="${N.lw}"/><path class="hit" d="${d}"/></g>`;});
  s+='<g id="rt" class="rt"></g><g id="vh"></g><g id="nx"></g>';
@@ -61,7 +63,8 @@ function fitMap(ids,minW){MV.focus=ids||null;const N=MV.net;
  fitBox(b,.05,8);}
 function refitMap(){refresh(true);}
 let vbAnim=0;
-function applyVB(v){svg.setAttribute('viewBox',v.join(' '));const k=v[2]/innerWidth;svg.style.setProperty('--k',k.toFixed(4));const z=k<.32?0:k<.8?1:k<2.2?2:3;if(svg.dataset.z!==String(z))svg.dataset.z=z;}
+function applyVB(v){svg.setAttribute('viewBox',v.join(' '));const k=v[2]/innerWidth;svg.style.setProperty('--k',k.toFixed(4));const z=k<.32?0:k<.8?1:k<2.2?2:3;if(svg.dataset.z!==String(z))svg.dataset.z=z;
+ const d=bmDetail(k);if(svg.dataset.d!==String(d))svg.dataset.d=d;bmView();}
 function setVB(animate){
  cancelAnimationFrame(vbAnim);const tgt=Object.assign({},MV.vb);
  if(!animate||REDUCE||!svg.getAttribute('viewBox')){applyVB([tgt.x,tgt.y,tgt.w,tgt.h]);return;}
@@ -69,7 +72,7 @@ function setVB(animate){
  const st=now=>{const f=Math.min(1,(now-t0)/480),e=easeIO(f);applyVB([lerp(cur[0],tgt.x,e),lerp(cur[1],tgt.y,e),lerp(cur[2],tgt.w,e),lerp(cur[3],tgt.h,e)]);if(f<1)vbAnim=requestAnimationFrame(st);};vbAnim=requestAnimationFrame(st);
 }
 async function openMap(key,pre){
- if(state.busy)return;
+ if(state.busy)return;bmLoad();
  if(state.map){if(pre){Object.assign(MV,{pick:null,routes:null,selExit:null},pre);openSheet();renderSheet();refresh();}return;}
  state.busy=true;
  mapv.style.setProperty('--cx','50%');mapv.style.setProperty('--cy','92%');
@@ -214,7 +217,7 @@ function introSheet(){
  const N=MV.net;
  return`<div class="hd"><div><h2>Subway map</h2><p class="sub">Tap a station for its trains, exits and what's nearby. Tap a line to see where it stops.</p></div></div>`+
   N.groups.map((g,i)=>{const L=N.lines[g.main];return`<button class="row" data-act="pickl" data-v="${i}">${grpBul(g)}<span class="g"><b>${esc(g.name)}</b><small>${esc(N.nodes[L.stops[0]].n)} – ${esc(N.nodes[L.stops[L.stops.length-1]].n)}</small></span></button>`;}).join('')+
-  `<p class="note" style="margin-top:8px">${NOTE}</p>`;
+  `<p class="note" style="margin-top:8px">${NOTE}${BM?' Map data © OpenStreetMap contributors.':''}</p>`;
 }
 // a station (complex): which trains stop, next trains each way, exits, what's nearby
 function stationSheet(t){

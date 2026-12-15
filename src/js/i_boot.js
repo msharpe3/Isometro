@@ -54,6 +54,7 @@ async function boot(){
  await step('Ready',()=>{settle(VIEW.home());applyCam();renderSheet();setAccent('home');setFade(true);});
  if(renderer.compile)renderer.compile(scene,camera);
  requestAnimationFrame(loop);
+ setTimeout(bmLoad,2500);// fetch the subway map's base map in the background
  if(/^(file:|http:\/\/(localhost|127\.0\.0\.1))/.test(location.href))window.__iso={renderer,scene,camera,state,go,openMap,MV,cam,setSub,applyTod,tapStop,pickLine,closeMap,UND,underG,startTrip,CROWDS,QA,NYC,NETS,subArrivals,STIDX,SUBROWS,hallPt,VIEW,settle,applyCam,setEnv,planNow,look,EXITS,exitsFor,placesNear,goExit,selStation,EXM};
  await sleep(120);const b=$('#boot');b.style.transition='opacity .5s';b.style.opacity=0;setTimeout(()=>b.remove(),520);
 }
