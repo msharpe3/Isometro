@@ -10,14 +10,14 @@ lines 31 [('1', 'Van Cortlandt Park-242 St'), ('2', 'Wakefield-241 St'), ('3', '
 subway timetable bytes 233705
 $ npm pack mta-subway-stations --silent
 mta-subway-stations-1.0.0.tgz
-$ python3 "/home/runner/work/Isometro/Isometro/scripts/add_station_info.py" base.json "/tmp/isometro-f4rs49ha/mta-subway-stations/package/stations.json" sub.json
+$ python3 "/home/runner/work/Isometro/Isometro/scripts/add_station_info.py" base.json "/tmp/isometro-9t1ackzw/mta-subway-stations/package/stations.json" sub.json
 $ python3 "/home/runner/work/Isometro/Isometro/scripts/build_near.py" "/home/runner/work/Isometro/Isometro/data/raw/MTA_Subway_Entrances_and_Exits_2024.csv" "/home/runner/work/Isometro/Isometro/data/raw/CommonPlace.csv" sub.json nyc.json
 exits 2119 complexes 445 skipped 1
 places kept 5899 of 12033
 out bytes 583706
 no change in nyc.json
 buildings: age 0 days, script changed
-$ python3 "/home/runner/work/Isometro/Isometro/scripts/fetch_buildings.py" "/home/runner/work/Isometro/Isometro/data/raw/CommonPlace.csv" "/tmp/isometro-f4rs49ha/buildings.json"
+$ python3 "/home/runner/work/Isometro/Isometro/scripts/fetch_buildings.py" "/home/runner/work/Isometro/Isometro/data/raw/CommonPlace.csv" "/tmp/isometro-9t1ackzw/buildings.json"
 dataset 5zhs-2jue fields: ['base_bbl', 'bin', 'construction_year', 'doitt_id', 'feature_code', 'geom_source', 'ground_elevation', 'height_roof', 'last_edited_date', 'last_status_type', 'mappluto_bbl', 'objectid', 'shape_area', 'shape_length', 'the_geom']
 using {'geom': 'the_geom', 'height': 'height_roof', 'bin': 'bin', 'bbl': ['mappluto_bbl', 'base_bbl'], 'year': 'construction_year', 'name': None}
 footprints 8759
@@ -25,6 +25,9 @@ dataset 64uk-42ks fields: ['address', 'affresfar', 'areasource', 'assessland', '
 pluto fields {'bbl': 'bbl', 'addr': 'address', 'floors': 'numfloors', 'year': 'yearbuilt', 'cls': 'bldgclass', 'lat': 'latitude', 'lon': 'longitude', 'boro': 'borough'}
 lots 8336
 buildings 4614 skipped 26 lots used 4275 named 529
-wrote /tmp/isometro-f4rs49ha/buildings.json
-wrote buildings.json 472589 bytes
+  overpass retry https://overpass-api.de/api/interpreter HTTP Error 502: Bad Gateway
+osm elements 16583
+osm buildings 9011 footprints with colour/material/roof tags 673 with 3D parts 694 parts 5462
+wrote /tmp/isometro-9t1ackzw/buildings.json
+wrote buildings.json 919707 bytes
 all done
