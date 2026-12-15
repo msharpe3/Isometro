@@ -111,10 +111,12 @@ function dragBy(dx,dy){
  else if(cam.kind==='look'){lastDrag=performance.now();cam.yaw+=dx*.004;cam.pitch=clamp(cam.pitch+dy*.003,-.6,.5);}
 }
 function zoomBy(f){if(anim||state.busy)return;if(cam.kind==='look'){cam.fov=clamp(cam.fov*f,30,75);return;}cam.r=clamp(cam.r*f,cam.rmin,cam.rmax);}
-cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);PTR.set(e.pointerId,{x:e.clientX,y:e.clientY});if(PTR.size===2){const[a,b]=[...PTR.values()];pinch0=Math.hypot(a.x-b.x,a.y-b.y);}});
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);PTR.set(e.pointerId,{x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,t:performance.now(),n:PTR.size});if(PTR.size===2){const[a,b]=[...PTR.values()];pinch0=Math.hypot(a.x-b.x,a.y-b.y);}});
 cv.addEventListener('pointermove',e=>{const p=PTR.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
  if(PTR.size===1)dragBy(dx,dy);else if(PTR.size===2){const[a,b]=[...PTR.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch0>0)zoomBy(pinch0/d);pinch0=d;}});
-const up=e=>{PTR.delete(e.pointerId);pinch0=0;if(PTR.size===2){const[a,b]=[...PTR.values()];pinch0=Math.hypot(a.x-b.x,a.y-b.y);}};
+const up=e=>{const p=PTR.get(e.pointerId);PTR.delete(e.pointerId);pinch0=0;
+ // a quick tap (no drag) on the city: what's that building?
+ if(p&&e.type==='pointerup'&&p.n===0&&PTR.size===0&&Math.hypot(e.clientX-p.sx,e.clientY-p.sy)<8&&performance.now()-p.t<450&&!anim&&!state.busy&&!state.map&&(state.sec==='home'||state.sec==='street'))pickAt(e.clientX,e.clientY);if(PTR.size===2){const[a,b]=[...PTR.values()];pinch0=Math.hypot(a.x-b.x,a.y-b.y);}};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 cv.addEventListener('wheel',e=>{e.preventDefault();zoomBy(Math.exp(e.deltaY*.0012));},{passive:false});
 

@@ -16,6 +16,7 @@ const ANI=Math.min(8,renderer.capabilities.getMaxAnisotropy());
 class GB{
  constructor(){this.p=[];this.n=[];this.u=[];}
  quad(P,U,n){for(const i of [0,1,2,0,2,3]){this.p.push(P[i][0],P[i][1],P[i][2]);this.n.push(n[0],n[1],n[2]);this.u.push(U[i][0],U[i][1]);}}
+ tri(P,U,n){for(let i=0;i<3;i++){this.p.push(P[i][0],P[i][1],P[i][2]);this.n.push(n[0],n[1],n[2]);this.u.push(U[i][0],U[i][1]);}}
  mesh(mat,cast=true,recv=true,parent){if(!this.p.length)return null;const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(this.p,3));g.setAttribute('normal',new T.Float32BufferAttribute(this.n,3));g.setAttribute('uv',new T.Float32BufferAttribute(this.u,2));g.computeBoundingSphere();const m=new T.Mesh(g,mat);m.userData.gb=1;m.castShadow=cast;m.receiveShadow=recv;m.matrixAutoUpdate=false;m.updateMatrix();if(parent)parent.add(m);return m;}
 }
 // axis-aligned quad. ax: fixed axis; c: coordinate; dir: normal sign. x-face spans (z,y); z-face spans (x,y); y-face spans (x,z)

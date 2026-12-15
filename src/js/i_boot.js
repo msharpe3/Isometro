@@ -43,7 +43,8 @@ async function boot(){
  const msg=$('#bootMsg'),bar=$('#bootBar');let n=0;const steps=7;
  const step=async(m,f)=>{msg.textContent=m;bar.style.setProperty('--p',Math.round(30+ ++n/steps*70)+'%');await sleep(30);f();};
  try{await Promise.race([document.fonts.ready,sleep(1500)]);}catch(e){}
- NYC=await loadData(bar,msg);
+ const bp=fetch(new URL('buildings.json',location.href)).then(r=>r.ok?r.json():null).catch(()=>null);// real buildings, when the data job has made them
+ NYC=await loadData(bar,msg);BLD=await bp;if(BLD&&!(BLD.b&&BLD.b.length))BLD=null;
  await step('Reading the timetables…',buildIdx);
  await step('Painting facades…',makeMaterials);
  await step('Raising Midtown…',buildCity);

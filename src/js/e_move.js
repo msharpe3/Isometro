@@ -58,6 +58,20 @@ function groupExits(a){const m=new Map();for(const e of a){const k=e.title+'|'+e
 const walkMin=d=>Math.max(1,Math.round(d*1.3/80));
 // the detailed 3D Midtown model (about 30th to 61st St)
 const IN3D=(x,z)=>x>-1300&&x<shoreX(z)-20&&z>-1440&&z<1030;
+// ---------- where an exit sits in the 3D model ----------
+// The MTA coordinates are right, but the model's streets are an approximation, so an exit can land in the
+// roadway or inside a block. Snap it to the sidewalk beside the nearest curb, lined up with that curb.
+function sidewalkSpot(e){
+ if(e.s3)return e.s3;
+ const n=stN(e.z),Z=stZ(n),sw=STW(n)/2,dz=e.z-Z,sz=Math.sign(dz)||1;
+ let av=null,ad=1e9;for(const a of AV){const d=Math.abs(e.x-a[1]);if(d<ad){ad=d;av=a;}}
+ const aw=av[2]/2,dx=e.x-av[1],sx=Math.sign(dx)||1;
+ const ds=Math.abs(dz)-sw,da=Math.abs(dx)-aw;// distance past each curb (negative = in the roadway)
+ const bld=e.t===3||e.t===4||e.t===5,off=bld?4.6:2.3;
+ let x=e.x,z=e.z,ang;
+ if(Math.abs(ds)<=Math.abs(da)){z=Z+sz*(sw+off);ang=PI/2;if(da<off+3)x=av[1]+sx*(aw+off+3);}
+ else{x=av[1]+sx*(aw+off);ang=0;if(ds<off+3)z=Z+sz*(sw+off+3);}
+ return e.s3={x,z,ang};}
 // ---------- 3D exit markers: green globes on posts, plus a railed stairwell for stair entrances ----------
 let EXM=null;
 function buildExitMarkers(){
@@ -66,12 +80,10 @@ function buildExitMarkers(){
  const pit=new T.BoxGeometry(1.6,.04,4.4);pit.translate(0,.28,0);const rail=new T.BoxGeometry(.06,.95,4.4);rail.translate(0,.75,0);
  const np=list.length*2,ip=new T.InstancedMesh(post,MAT.dark,np),ig=new T.InstancedMesh(glb,MAT.globe,np),ipit=new T.InstancedMesh(pit,MAT.dark,Math.max(1,list.length)),ir=new T.InstancedMesh(rail,MAT.railG||MAT.dark,Math.max(1,list.length*2));
  const m=new T.Matrix4(),q=new T.Quaternion(),s=new T.Vector3(1,1,1),p=new T.Vector3(),o=new T.Matrix4();let k=0,kr=0,kp=0;
- for(const e of list){// line the stairwell up with the nearest street or avenue
-  const n=stN(e.z),dz=Math.abs(e.z-stZ(n));let ad=1e9;for(const a of AV)ad=Math.min(ad,Math.abs(e.x-a[1]));
-  const ang=ad<dz?0:PI/2;q.setFromAxisAngle(V(0,1,0),ang);
+ for(const e of list){const S=sidewalkSpot(e);q.setFromAxisAngle(V(0,1,0),S.ang);
   const bld=e.t===3||e.t===4||e.t===5;
-  for(const sd of[-1,1]){p.set(e.x,0,e.z).add(V(sd*(bld?.6:1),0,bld?0:-2.2).applyQuaternion(q));m.compose(p,q,s);ip.setMatrixAt(k,m);ig.setMatrixAt(k,m);k++;}
-  if(!bld&&e.t!==1){p.set(e.x,0,e.z);m.compose(p,q,s);ipit.setMatrixAt(kp++,m);for(const sd of[-1,1]){o.makeTranslation(sd*.83,0,0);m.compose(p,q,s).multiply(o);ir.setMatrixAt(kr++,m);}}}
+  for(const sd of[-1,1]){p.set(S.x,0,S.z).add(V(sd*(bld?.6:1),0,bld?0:-2.2).applyQuaternion(q));m.compose(p,q,s);ip.setMatrixAt(k,m);ig.setMatrixAt(k,m);k++;}
+  if(!bld&&e.t!==1){p.set(S.x,0,S.z);m.compose(p,q,s);ipit.setMatrixAt(kp++,m);for(const sd of[-1,1]){o.makeTranslation(sd*.83,0,0);m.compose(p,q,s).multiply(o);ir.setMatrixAt(kr++,m);}}}
  ip.count=ig.count=k;ipit.count=kp;ir.count=kr;for(const im of[ip,ig,ipit,ir]){im.frustumCulled=false;city.add(im);}
  const ring=new T.Mesh(new T.RingGeometry(2.4,3.2,40),new T.MeshBasicMaterial({color:'#1f6feb',transparent:true,opacity:.9,depthWrite:false}));ring.rotation.x=-PI/2;ring.position.y=.32;ring.visible=false;ring.renderOrder=2;city.add(ring);
  EXM={list,ring};
@@ -82,12 +94,49 @@ function streetLabels(){EXLAB=addLabel('',null,['street'],'ex');for(let i=0;i<9;
 function setStreetTarget(e){
  state.exit=e;const pl=placesNear(e.x,e.z,240,9);
  STLAB.forEach((L,i)=>{const p=pl[i];L.p=p?V(p.x,p.c===13?30:12,p.z):null;L.w=0;if(p)L.el.innerHTML=`<i style="background:${(PCAT[p.c]||PCAT[13])[1]}"></i>${esc(p.n)}`;});
- if(EXLAB){EXLAB.p=V(e.x,4.4,e.z);EXLAB.el.innerHTML=(e.rs||[]).slice(0,6).map(r=>rbul(r==='S'?'GS':r)).join('')+esc(e.short||'Station');}
- if(EXM){EXM.ring.position.set(e.x,.32,e.z);EXM.ring.visible=true;}
+ const S=IN3D(e.x,e.z)&&e.t!=null?sidewalkSpot(e):{x:e.x,z:e.z};
+ if(EXLAB){EXLAB.p=V(S.x,4.4,S.z);EXLAB.el.innerHTML=(e.rs||[]).slice(0,6).map(r=>rbul(r==='S'?'GS':r)).join('')+esc(e.short||'Station');}
+ if(EXM){EXM.ring.position.set(S.x,.32,S.z);EXM.ring.visible=true;}
 }
 // camera across the street from the exit, looking back at it
-function streetPose(e){
+function streetPose(e0){
+ const e=IN3D(e0.x,e0.z)&&e0.t!=null?sidewalkSpot(e0):e0;
  const n=stN(e.z),Z=stZ(n),dz=e.z-Z,sw=WIDE.has(n)?15:9;let av=null,ad=1e9;for(const a of AV){const d=Math.abs(e.x-a[1]);if(d<ad){ad=d;av=a;}}
  let p;if(Math.abs(dz)<sw+20||!av){const sd=Math.sign(dz)||1;p=[e.x-30,9,Z-sd*(sw+2)];}
  else{const sd=Math.sign(e.x-av[1])||1;p=[av[1]-sd*(av[2]/2+2),9,e.z+30];}
  return{kind:'orbit',p,l:[e.x,6,e.z],f:54,o:{rmin:14,rmax:260}};}
+// ---------- tap a building or a spot in 3D to see what it is ----------
+const BCLS={A:'House',B:'Two-family house',C:'Walk-up apartments',D:'Apartment building',E:'Warehouse',F:'Factory',G:'Garage',H:'Hotel',I:'Hospital or health',J:'Theatre',K:'Store',L:'Loft building',M:'Religious building',N:'Institution',O:'Office building',P:'Public assembly or culture',Q:'Park or recreation',R:'Condominium',S:'Homes above stores',T:'Transportation',U:'Utility',V:'Vacant lot',W:'School or college',Y:'Government',Z:'Other'};
+const _rc=new T.Raycaster(),_nd=new T.Vector2();
+let PICKM=null,PICKLAB=null;
+const titleCase=s=>(s||'').toLowerCase().replace(/\b([a-z])/g,c=>c.toUpperCase()).replace(/\b(\d+)(St|Nd|Rd|Th)\b/g,(m,n,x)=>n+x.toLowerCase());
+function nearestExit(x,z){let best=null,bd=1e9;for(const cid in EXITS)for(const e of EXITS[cid]){const d=(e.x-x)**2+(e.z-z)**2;if(d<bd){bd=d;best=e;}}return best?{e:exitInfo(best),d:Math.sqrt(bd)}:null;}
+function clearPick(){state.pickI=null;if(PICKM)PICKM.visible=false;if(PICKLAB)PICKLAB.p=null;}
+function pickAt(px,py){
+ const r=cv.getBoundingClientRect();_nd.set((px-r.left)/r.width*2-1,-((py-r.top)/r.height)*2+1);
+ _rc.setFromCamera(_nd,camera);
+ const hit=_rc.intersectObject(city,true).find(h=>{const o=h.object,m=o.material;if(o.isInstancedMesh||o===PICKM||!o.visible)return false;if(m&&m.transparent&&m.opacity<.5)return false;for(let q=o;q;q=q.parent)if(!q.visible)return false;return true;});
+ if(!hit){clearPick();renderSheet();return;}
+ const p=hit.point.clone().addScaledVector(_rc.ray.direction,.6),ground=hit.point.y<.45;
+ const real=BLD&&!ground?realAt(p.x,p.z):null,lm=ground?-1:inLmkPt(p.x,p.z);
+ const I={x:p.x,z:p.z,top:hit.point.y};
+ if(real){const b=BLD.b[real.bi],lot=b[2]>=0?BLD.lots[b[2]]:null,nm=b[3]>=0?BLD.names[b[3]]:(real.lm>=0?LMKN[real.lm]:null);
+  I.title=nm||(lot&&lot[0]?titleCase(lot[0]):'Building');I.sub=nm&&lot&&lot[0]?titleCase(lot[0]):'';
+  const yr=(lot&&lot[2])||b[1];I.facts=[lot&&lot[1]?lot[1]+' floors':null,Math.round(real.h*3.28084).toLocaleString()+' ft tall',yr?'Built '+yr:null,lot&&lot[3]?BCLS[lot[3][0]]:null].filter(Boolean);
+  I.real=real;I.top=real.h;I.places=placesNear(real.cx,real.cz,90,12).filter(q=>realAt(q.x,q.z)===real).slice(0,5);}
+ else if(lm>=0){I.title=LMKN[lm];I.sub='Landmark';I.facts=[];I.lmBox=LMK[lm];I.places=placesNear(p.x,p.z,40,4);}
+ else if(!ground){I.title='Building';I.sub=BLD?'':'Real building details come with the city building data';I.facts=[];I.places=placesNear(p.x,p.z,35,4);}
+ else{const gsp=gridSpot(p.x,p.z);I.title=gsp?gsp.t.replace(/^([NS][EW]) corner of/,'$1 corner,'):'Street';I.sub='Street level';I.facts=[];I.places=placesNear(p.x,p.z,60,4);I.ground=1;}
+ I.exit=nearestExit(p.x,p.z);
+ state.pickI=I;showPick(I);renderSheet();
+}
+function showPick(I){
+ if(!PICKLAB)PICKLAB=addLabel('',null,['home','street'],'pk');
+ PICKLAB.p=V(I.real?I.real.cx:I.x,(I.real?I.real.h:I.top)+3,I.real?I.real.cz:I.z);PICKLAB.el.textContent=I.title;
+ if(PICKM){PICKM.geometry.dispose();city.remove(PICKM);PICKM=null;}
+ let geo=null;
+ if(I.real){const s=new T.Shape(I.real.pts.map(q=>new T.Vector2(q[0],-q[1])));geo=new T.ExtrudeGeometry(s,{depth:I.real.h+.6,bevelEnabled:false});geo.rotateX(-PI/2);}
+ else if(I.lmBox){const[a,b,c,d]=I.lmBox;geo=new T.BoxGeometry(b-a,2,d-c);geo.translate((a+b)/2,1,(c+d)/2);}
+ else{geo=new T.RingGeometry(3,4.2,32);geo.rotateX(-PI/2);geo.translate(I.x,.35,I.z);}
+ PICKM=new T.Mesh(geo,new T.MeshBasicMaterial({color:'#1f6feb',transparent:true,opacity:I.real?.28:.6,depthWrite:false,side:T.DoubleSide}));PICKM.renderOrder=3;city.add(PICKM);
+}

@@ -23,6 +23,8 @@ let G;
 const TREES=[],LAMPS=[],ROOFS=[],SIG=[],HYD=[],TRASH=[],BILL=[];
 const GHOST=[],FADEM=[];
 // landmark footprints (lots touching these are not generated)
+// names of the modelled landmarks, in LMK order
+const LMKN=['Grand Central Terminal','MetLife Building','One Vanderbilt','Grand Hyatt New York','Chrysler Building','Chanin Building','Empire State Building','New York Public Library','Bryant Park','Bank of America Tower','30 Rockefeller Plaza',"St. Patrick's Cathedral",'Citigroup Center','United Nations Headquarters','One Times Square'];
 const LMK=[[-82,78,-130,60],[-48,52,-240,-168],[-150,-86,0,62],[78,146,0,62],[166,230,0,62],[94,146,90,152],[-456,-330,726,795],[-422,-332,96,224],[-612,-420,88,230],[-746,-640,0,62],[-565,-468,-582,-518],[-305,-176,-642,-574],[170,244,-888,-818],[782,1100,-430,64],[-892,-858,14,62]];
 const inLmk=(x0,x1,z0,z1)=>LMK.some(([a,b,c,d])=>x1>a&&x0<b&&z1>c&&z0<d);
 function tsqZone(x,z){return z>-335&&z<70&&x>Math.min(-913,bwX(z)-14)&&x<Math.max(-883,bwX(z)+14)&&!(z>14&&x>-892&&x<-858);}
@@ -72,6 +74,7 @@ function block(x0,x1,z0,z1){
  const hole=(STAIR.x0>x0&&STAIR.x1<x1&&STAIR.z0>z0&&STAIR.z1<z1)?[STAIR.x0+.2,STAIR.x1-.2,STAIR.z0+.2,STAIR.z1-.2]:null;
  slab(G.walk,x0,x1,z0,z1,.25,4,hole);
  if(det)furniture(x0,x1,z0,z1);
+ if(BLD&&inReal(cx,cz))return;// real buildings go here instead (buildReal)
  const ins=4.5,bx0=x0+ins,bx1=x1-ins,bz0=z0+ins,bz1=z1-ins;if(bx1-bx0<8||bz1-bz0<8)return;
  if(x0<-600&&x1>-420&&z0>80&&z1<240)return;
  const L=bx1-bx0,gp=.4;
@@ -319,7 +322,7 @@ function cityPeople(){
 }
 // tall towers that shape the skyline (grid-aligned footprints from their real positions)
 const SUPER=[[40.7616,-73.9719,28,28,426,5,1],[40.7663,-73.9810,32,55,472,2,2],[40.7646,-73.9775,18,52,435,0,3],[40.7651,-73.9790,30,56,306,3,2],[40.7615,-73.9776,26,40,320,3,3],[40.7538,-74.0010,46,60,387,2,2],[40.7559,-74.0024,36,44,308,4,2],[40.7518,-74.0013,40,52,268,2,1],[40.7535,-73.9997,60,66,300,3,1],[40.7562,-73.9997,44,50,314,2,3],[40.7519,-73.9981,38,48,260,3,1],[40.7522,-73.9967,44,52,303,2,1],[40.7600,-73.9725,34,40,273,2,3],[40.7587,-73.9787,0,0,0,0,0]].filter(s=>s[4]).map(([la,lo,w,d,h,si,tiers])=>{const[x,z]=ll2g(la,lo);return{x0:x-w/2,x1:x+w/2,z0:z-d/2,z1:z+d/2,h,si,tiers};});
-function supertalls(){for(const s of SUPER){LMK.push([s.x0-4,s.x1+4,s.z0-4,s.z1+4]);}}
+function supertalls(){if(BLD){for(let i=SUPER.length-1;i>=0;i--){const s=SUPER[i];if(inReal((s.x0+s.x1)/2,(s.z0+s.z1)/2))SUPER.splice(i,1);}}for(const s of SUPER){LMK.push([s.x0-4,s.x1+4,s.z0-4,s.z1+4]);}}
 function buildSuper(){const su=25.6,sv=27.2;for(const s of SUPER){let{x0,x1,z0,z1}=s;const top=.25+s.h;let b=.25;const fr=s.tiers===1?[1]:s.tiers===2?[.7,1]:[.5,.78,1];
  for(let t=0;t<fr.length;t++){const yt=.25+s.h*fr[t];sides(G.fac[s.si],x0,x1,b,yt,z0,z1,su,sv,0,(b-.25)/sv);aq(G.roof,'y',yt,1,x0,x1,z0,z1,8);b=yt;const ix=(x1-x0)*.12,iz=(z1-z0)*.12;x0+=ix;x1-=ix;z0+=iz;z1-=iz;}
  box(G.dark,(s.x0+s.x1)/2-1.5,(s.x0+s.x1)/2+1.5,top,top+8,(s.z0+s.z1)/2-1.5,(s.z0+s.z1)/2+1.5,4);}}
@@ -341,11 +344,43 @@ function buildFiller(){
  const hw=new T.Mesh(new T.PlaneGeometry(1110,7200),MAT.water);hw.rotation.x=-PI/2;hw.position.set(-2745,-1.1,0);hw.receiveShadow=true;city.add(hw);
  for(let z=3600;z>-3600;z-=60)if(rnd()<.8){const h=R(14,60)*(z>-600&&z<1400?2:1);tower(-3290,-3290+R(30,60),z-R(25,45),z,h,pick([2,3,4,5]),false);}
 }
+// ---------- real buildings (NYC Building Footprints + PLUTO, fetched by the GitHub data job) ----------
+let BLD=null;const REALB=[],RGRID=new Map(),RCELL=60;
+const inReal=(x,z)=>!!BLD&&x>BLD.box[0]+40&&x<BLD.box[1]-40&&z>BLD.box[2]+30&&z<BLD.box[3]-30&&x>XW-10;
+function inLmkPt(x,z){for(let i=0;i<15;i++){const[a,b,c,d]=LMK[i];if(x>a&&x<b&&z>c&&z<d)return i;}return -1;}
+function realStyle(h,yr,cls,cx){const c=(cls||'')[0];
+ if(yr&&yr<1946)return h>80?(rnd()<.5?1:4):pick([0,0,1,1,4]);
+ if(h>120)return yr>1985?pick([2,2,3,4]):pick([3,4,2,5]);
+ if(c==='D'||c==='R'||c==='C'||c==='S')return yr>1990?pick([2,5,1,4]):pick([0,5,4,1]);
+ return yr>1985?pick([2,3,5,4]):pick([4,5,1,3]);}
+function buildReal(){
+ const su=25.6,sv=27.2,V2=T.Vector2;
+ BLD.b.forEach((b,bi)=>{
+  const h=b[0]/10,yr=b[1],lot=b[2]>=0?BLD.lots[b[2]]:null,f=b[4],pts=[];let x=f[0]/10,z=f[1]/10;pts.push([x,z]);for(let i=2;i<f.length;i+=2){x+=f[i]/10;z+=f[i+1]/10;pts.push([x,z]);}
+  let cx=0,cz=0,x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const p of pts){cx+=p[0];cz+=p[1];x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);z0=Math.min(z0,p[1]);z1=Math.max(z1,p[1]);}cx/=pts.length;cz/=pts.length;
+  const rb={pts,h,bi,cx,cz,box:[x0,x1,z0,z1],lm:inLmkPt(cx,cz)};REALB.push(rb);
+  for(let i=Math.floor(x0/RCELL);i<=Math.floor(x1/RCELL);i++)for(let j=Math.floor(z0/RCELL);j<=Math.floor(z1/RCELL);j++){const k=i+','+j;let a=RGRID.get(k);if(!a)RGRID.set(k,a=[]);a.push(rb);}
+  if(rb.lm>=0||!inReal(cx,cz))return;// the modelled landmark stands here
+  const fd=inFade(cx,cz),gs=fd?G.F:G,det=DET(cx,cz),si=realStyle(h,yr,lot&&lot[3],cx),top=.25+h,uo=Math.floor(rnd()*8)/8,vo=Math.floor(rnd()*8)/8;
+  const base=det&&h>10?4.85:.25;
+  // walls: outward normal of each edge (outlines are wound so the inside is on the left)
+  let u=0;for(let i=0;i<pts.length;i++){const a=pts[i],c=pts[(i+1)%pts.length],dx=c[0]-a[0],dz=c[1]-a[1],L=Math.hypot(dx,dz);if(L<.05)continue;const n=[dz/L,0,-dx/L];
+   if(base>.25)gs.store.quad([[c[0],.25,c[1]],[a[0],.25,a[1]],[a[0],base,a[1]],[c[0],base,c[1]]],[[(u+L)/su+uo,0],[u/su+uo,0],[u/su+uo,1],[(u+L)/su+uo,1]],n);
+   gs.fac[si].quad([[c[0],base,c[1]],[a[0],base,a[1]],[a[0],top,a[1]],[c[0],top,c[1]]],[[(u+L)/su+uo,vo],[u/su+uo,vo],[u/su+uo,vo+(top-base)/sv],[(u+L)/su+uo,vo+(top-base)/sv]],n);u+=L;}
+  // flat roof
+  const tri=T.ShapeUtils.triangulateShape(pts.map(p=>new V2(p[0],p[1])),[]);
+  for(const[i0,i1,i2]of tri){let A=pts[i0],B=pts[i1],Cc=pts[i2];if((B[1]-A[1])*(Cc[0]-A[0])-(B[0]-A[0])*(Cc[1]-A[1])<0){const t=B;B=Cc;Cc=t;}
+   gs.roof.tri([[A[0],top,A[1]],[B[0],top,B[1]],[Cc[0],top,Cc[1]]],[[A[0]/8,A[1]/8],[B[0]/8,B[1]/8],[Cc[0]/8,Cc[1]/8]],[0,1,0]);}
+  if(det&&x1-x0>14&&z1-z0>14){const ix=(x1-x0)*.3,iz=(z1-z0)*.3;ROOFS.push([x0+ix,x1-ix,z0+iz,z1-iz,top,si,true,h]);}
+ });
+}
+// the real building at a point (any building, including ones a landmark model stands in for)
+function realAt(x,z){const a=RGRID.get(Math.floor(x/RCELL)+','+Math.floor(z/RCELL));if(!a)return null;for(const b of a){const[x0,x1,z0,z1]=b.box;if(x<x0||x>x1||z<z0||z>z1)continue;let inside=false;const P=b.pts;for(let i=0,j=P.length-1;i<P.length;j=i++){const[xi,zi]=P[i],[xj,zj]=P[j];if((zi>z)!==(zj>z)&&x<(xj-xi)*(z-zi)/(zj-zi)+xi)inside=!inside;}if(inside)return b;}return null;}
 function buildCity(){
  seed=4242;supertalls();
  const mk=()=>({fac:STY.map(()=>new GB()),store:new GB(),roof:new GB()});
  G=Object.assign(mk(),{walk:new GB(),grass:new GB(),plaza:new GB(),road:new GB(),bway:new GB(),white:new GB(),yellow:new GB(),conc:new GB(),far:new GB(),grassE:new GB(),dark:new GB(),tkts:new GB(),F:mk()});
- buildGrid();buildFiller();buildSuper();buildWater();buildLandmarks();buildStreetBits();
+ buildGrid();if(BLD)buildReal();buildFiller();buildSuper();buildWater();buildLandmarks();buildStreetBits();
  STY.forEach((s,i)=>G.fac[i].mesh(s.mat,true,true,city));
  G.store.mesh(MAT.store,true,true,city);G.roof.mesh(MAT.roof,false,true,city);G.walk.mesh(MAT.walk,true,true,city);G.grass.mesh(MAT.grass,false,true,city);G.plaza.mesh(MAT.plaza,false,true,city);
  G.road.mesh(MAT.road,false,true,city);G.bway.mesh(MAT.road,false,true,city);G.white.mesh(MAT.white,false,true,city);G.yellow.mesh(MAT.yellow,false,true,city);G.conc.mesh(MAT.conc,true,true,city);G.far.mesh(MAT.far,false,true,city);

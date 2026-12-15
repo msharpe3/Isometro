@@ -1,6 +1,9 @@
-import json, math, collections, statistics, sys
-exec(open('proj.py').read())
-G='/home/claude/nyc/gtfs/gtfs_json/'
+import json, math, collections, statistics, sys, os
+# Turns the MTA subway GTFS (as JSON, from the mta-gtfs-static npm package) into the app's compact timetable.
+# env: GTFS_JSON = folder holding subway/*.json ; SUBWAY_OUT = output file
+HERE=os.path.dirname(os.path.abspath(__file__))
+exec(open(os.path.join(HERE,'proj.py')).read())
+G=os.environ.get('GTFS_JSON','/home/claude/nyc/gtfs/gtfs_json/').rstrip('/')+'/'
 def tsec(t): h,m,s=map(int,t.split(':')); return h*3600+m*60+s
 def rdp(pts,eps):
     if len(pts)<3: return pts
@@ -105,5 +108,5 @@ for t in json.load(open(S+'transfers.json')):
     if a!=b and a in sidx and b in sidx: xf.add(tuple(sorted((sidx[a],sidx[b]))))
 OUT['xfer']=sorted(xf)
 OUT['svcx']={c['date']:c['service_id'] for c in json.load(open(S+'calendar_dates.json')) if c['exception_type']=='1'}
-json.dump(OUT,open('subway.json','w'),separators=(',',':'))
-import os; print('subway.json',os.path.getsize('subway.json'))
+json.dump(OUT,open(os.environ.get('SUBWAY_OUT','subway.json'),'w'),separators=(',',':'))
+print('subway timetable bytes',os.path.getsize(os.environ.get('SUBWAY_OUT','subway.json')))

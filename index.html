@@ -262,6 +262,14 @@ details.rs ol{margin:6px 0 2px;padding-left:18px;font-size:14px;color:var(--mute
 #msvg .pm text{fill:var(--mute);font-family:Barlow,sans-serif;font-weight:600;font-size:calc(var(--k)*11.5px);paint-order:stroke;stroke:var(--map);stroke-width:calc(var(--k)*3px);pointer-events:none}
 #msvg .pm.nt:not(.hl) text{display:none}
 #msvg .pm.hl path{stroke-width:14}#msvg .pm.hl text{fill:var(--ink);font-weight:700;font-size:calc(var(--k)*13px)}
+.bcard{background:var(--panel);border:2px solid #1f6feb;border-radius:14px;padding:10px 12px 6px;margin:0 0 12px}
+.bcard .tr1{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.bcard .tr1 b{font-size:19px;line-height:1.2}
+.bcard .tr1 button{width:32px;height:32px;border-radius:16px;background:var(--chip,rgba(0,0,0,.06));display:grid;place-items:center;flex:none}
+.bcard>small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.bcard .facts{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}.bcard .facts span{background:rgba(31,111,235,.1);color:var(--ink);border-radius:8px;padding:3px 8px;font-size:13px;font-weight:600}
+.bcard .in{font-size:14px;color:var(--mute);margin:6px 0 2px}
+.bcard .row{border-bottom:0}
+.lb.pk{background:#1f6feb;color:#fff;z-index:4}.lb.pk::after{border-top-color:#1f6feb}
 #msvg[data-z="1"] .pm:not(.hl) text,#msvg[data-z="2"] .pm:not(.hl) text,#msvg[data-z="3"] .pm:not(.hl){display:none}
 .hd.hs{display:block}.hd.hs .bls{display:flex;flex-wrap:wrap;gap:3px;margin:6px 0 2px}
 .row .g small.arr{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:3px;color:var(--ink);font-weight:600}.row .g small.arr span{display:inline-flex;align-items:center;gap:4px}
@@ -379,6 +387,7 @@ const ANI=Math.min(8,renderer.capabilities.getMaxAnisotropy());
 class GB{
  constructor(){this.p=[];this.n=[];this.u=[];}
  quad(P,U,n){for(const i of [0,1,2,0,2,3]){this.p.push(P[i][0],P[i][1],P[i][2]);this.n.push(n[0],n[1],n[2]);this.u.push(U[i][0],U[i][1]);}}
+ tri(P,U,n){for(let i=0;i<3;i++){this.p.push(P[i][0],P[i][1],P[i][2]);this.n.push(n[0],n[1],n[2]);this.u.push(U[i][0],U[i][1]);}}
  mesh(mat,cast=true,recv=true,parent){if(!this.p.length)return null;const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(this.p,3));g.setAttribute('normal',new T.Float32BufferAttribute(this.n,3));g.setAttribute('uv',new T.Float32BufferAttribute(this.u,2));g.computeBoundingSphere();const m=new T.Mesh(g,mat);m.userData.gb=1;m.castShadow=cast;m.receiveShadow=recv;m.matrixAutoUpdate=false;m.updateMatrix();if(parent)parent.add(m);return m;}
 }
 // axis-aligned quad. ax: fixed axis; c: coordinate; dir: normal sign. x-face spans (z,y); z-face spans (x,y); y-face spans (x,z)
@@ -583,6 +592,8 @@ let G;
 const TREES=[],LAMPS=[],ROOFS=[],SIG=[],HYD=[],TRASH=[],BILL=[];
 const GHOST=[],FADEM=[];
 // landmark footprints (lots touching these are not generated)
+// names of the modelled landmarks, in LMK order
+const LMKN=['Grand Central Terminal','MetLife Building','One Vanderbilt','Grand Hyatt New York','Chrysler Building','Chanin Building','Empire State Building','New York Public Library','Bryant Park','Bank of America Tower','30 Rockefeller Plaza',"St. Patrick's Cathedral",'Citigroup Center','United Nations Headquarters','One Times Square'];
 const LMK=[[-82,78,-130,60],[-48,52,-240,-168],[-150,-86,0,62],[78,146,0,62],[166,230,0,62],[94,146,90,152],[-456,-330,726,795],[-422,-332,96,224],[-612,-420,88,230],[-746,-640,0,62],[-565,-468,-582,-518],[-305,-176,-642,-574],[170,244,-888,-818],[782,1100,-430,64],[-892,-858,14,62]];
 const inLmk=(x0,x1,z0,z1)=>LMK.some(([a,b,c,d])=>x1>a&&x0<b&&z1>c&&z0<d);
 function tsqZone(x,z){return z>-335&&z<70&&x>Math.min(-913,bwX(z)-14)&&x<Math.max(-883,bwX(z)+14)&&!(z>14&&x>-892&&x<-858);}
@@ -632,6 +643,7 @@ function block(x0,x1,z0,z1){
  const hole=(STAIR.x0>x0&&STAIR.x1<x1&&STAIR.z0>z0&&STAIR.z1<z1)?[STAIR.x0+.2,STAIR.x1-.2,STAIR.z0+.2,STAIR.z1-.2]:null;
  slab(G.walk,x0,x1,z0,z1,.25,4,hole);
  if(det)furniture(x0,x1,z0,z1);
+ if(BLD&&inReal(cx,cz))return;// real buildings go here instead (buildReal)
  const ins=4.5,bx0=x0+ins,bx1=x1-ins,bz0=z0+ins,bz1=z1-ins;if(bx1-bx0<8||bz1-bz0<8)return;
  if(x0<-600&&x1>-420&&z0>80&&z1<240)return;
  const L=bx1-bx0,gp=.4;
@@ -879,7 +891,7 @@ function cityPeople(){
 }
 // tall towers that shape the skyline (grid-aligned footprints from their real positions)
 const SUPER=[[40.7616,-73.9719,28,28,426,5,1],[40.7663,-73.9810,32,55,472,2,2],[40.7646,-73.9775,18,52,435,0,3],[40.7651,-73.9790,30,56,306,3,2],[40.7615,-73.9776,26,40,320,3,3],[40.7538,-74.0010,46,60,387,2,2],[40.7559,-74.0024,36,44,308,4,2],[40.7518,-74.0013,40,52,268,2,1],[40.7535,-73.9997,60,66,300,3,1],[40.7562,-73.9997,44,50,314,2,3],[40.7519,-73.9981,38,48,260,3,1],[40.7522,-73.9967,44,52,303,2,1],[40.7600,-73.9725,34,40,273,2,3],[40.7587,-73.9787,0,0,0,0,0]].filter(s=>s[4]).map(([la,lo,w,d,h,si,tiers])=>{const[x,z]=ll2g(la,lo);return{x0:x-w/2,x1:x+w/2,z0:z-d/2,z1:z+d/2,h,si,tiers};});
-function supertalls(){for(const s of SUPER){LMK.push([s.x0-4,s.x1+4,s.z0-4,s.z1+4]);}}
+function supertalls(){if(BLD){for(let i=SUPER.length-1;i>=0;i--){const s=SUPER[i];if(inReal((s.x0+s.x1)/2,(s.z0+s.z1)/2))SUPER.splice(i,1);}}for(const s of SUPER){LMK.push([s.x0-4,s.x1+4,s.z0-4,s.z1+4]);}}
 function buildSuper(){const su=25.6,sv=27.2;for(const s of SUPER){let{x0,x1,z0,z1}=s;const top=.25+s.h;let b=.25;const fr=s.tiers===1?[1]:s.tiers===2?[.7,1]:[.5,.78,1];
  for(let t=0;t<fr.length;t++){const yt=.25+s.h*fr[t];sides(G.fac[s.si],x0,x1,b,yt,z0,z1,su,sv,0,(b-.25)/sv);aq(G.roof,'y',yt,1,x0,x1,z0,z1,8);b=yt;const ix=(x1-x0)*.12,iz=(z1-z0)*.12;x0+=ix;x1-=ix;z0+=iz;z1-=iz;}
  box(G.dark,(s.x0+s.x1)/2-1.5,(s.x0+s.x1)/2+1.5,top,top+8,(s.z0+s.z1)/2-1.5,(s.z0+s.z1)/2+1.5,4);}}
@@ -901,11 +913,43 @@ function buildFiller(){
  const hw=new T.Mesh(new T.PlaneGeometry(1110,7200),MAT.water);hw.rotation.x=-PI/2;hw.position.set(-2745,-1.1,0);hw.receiveShadow=true;city.add(hw);
  for(let z=3600;z>-3600;z-=60)if(rnd()<.8){const h=R(14,60)*(z>-600&&z<1400?2:1);tower(-3290,-3290+R(30,60),z-R(25,45),z,h,pick([2,3,4,5]),false);}
 }
+// ---------- real buildings (NYC Building Footprints + PLUTO, fetched by the GitHub data job) ----------
+let BLD=null;const REALB=[],RGRID=new Map(),RCELL=60;
+const inReal=(x,z)=>!!BLD&&x>BLD.box[0]+40&&x<BLD.box[1]-40&&z>BLD.box[2]+30&&z<BLD.box[3]-30&&x>XW-10;
+function inLmkPt(x,z){for(let i=0;i<15;i++){const[a,b,c,d]=LMK[i];if(x>a&&x<b&&z>c&&z<d)return i;}return -1;}
+function realStyle(h,yr,cls,cx){const c=(cls||'')[0];
+ if(yr&&yr<1946)return h>80?(rnd()<.5?1:4):pick([0,0,1,1,4]);
+ if(h>120)return yr>1985?pick([2,2,3,4]):pick([3,4,2,5]);
+ if(c==='D'||c==='R'||c==='C'||c==='S')return yr>1990?pick([2,5,1,4]):pick([0,5,4,1]);
+ return yr>1985?pick([2,3,5,4]):pick([4,5,1,3]);}
+function buildReal(){
+ const su=25.6,sv=27.2,V2=T.Vector2;
+ BLD.b.forEach((b,bi)=>{
+  const h=b[0]/10,yr=b[1],lot=b[2]>=0?BLD.lots[b[2]]:null,f=b[4],pts=[];let x=f[0]/10,z=f[1]/10;pts.push([x,z]);for(let i=2;i<f.length;i+=2){x+=f[i]/10;z+=f[i+1]/10;pts.push([x,z]);}
+  let cx=0,cz=0,x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const p of pts){cx+=p[0];cz+=p[1];x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);z0=Math.min(z0,p[1]);z1=Math.max(z1,p[1]);}cx/=pts.length;cz/=pts.length;
+  const rb={pts,h,bi,cx,cz,box:[x0,x1,z0,z1],lm:inLmkPt(cx,cz)};REALB.push(rb);
+  for(let i=Math.floor(x0/RCELL);i<=Math.floor(x1/RCELL);i++)for(let j=Math.floor(z0/RCELL);j<=Math.floor(z1/RCELL);j++){const k=i+','+j;let a=RGRID.get(k);if(!a)RGRID.set(k,a=[]);a.push(rb);}
+  if(rb.lm>=0||!inReal(cx,cz))return;// the modelled landmark stands here
+  const fd=inFade(cx,cz),gs=fd?G.F:G,det=DET(cx,cz),si=realStyle(h,yr,lot&&lot[3],cx),top=.25+h,uo=Math.floor(rnd()*8)/8,vo=Math.floor(rnd()*8)/8;
+  const base=det&&h>10?4.85:.25;
+  // walls: outward normal of each edge (outlines are wound so the inside is on the left)
+  let u=0;for(let i=0;i<pts.length;i++){const a=pts[i],c=pts[(i+1)%pts.length],dx=c[0]-a[0],dz=c[1]-a[1],L=Math.hypot(dx,dz);if(L<.05)continue;const n=[dz/L,0,-dx/L];
+   if(base>.25)gs.store.quad([[c[0],.25,c[1]],[a[0],.25,a[1]],[a[0],base,a[1]],[c[0],base,c[1]]],[[(u+L)/su+uo,0],[u/su+uo,0],[u/su+uo,1],[(u+L)/su+uo,1]],n);
+   gs.fac[si].quad([[c[0],base,c[1]],[a[0],base,a[1]],[a[0],top,a[1]],[c[0],top,c[1]]],[[(u+L)/su+uo,vo],[u/su+uo,vo],[u/su+uo,vo+(top-base)/sv],[(u+L)/su+uo,vo+(top-base)/sv]],n);u+=L;}
+  // flat roof
+  const tri=T.ShapeUtils.triangulateShape(pts.map(p=>new V2(p[0],p[1])),[]);
+  for(const[i0,i1,i2]of tri){let A=pts[i0],B=pts[i1],Cc=pts[i2];if((B[1]-A[1])*(Cc[0]-A[0])-(B[0]-A[0])*(Cc[1]-A[1])<0){const t=B;B=Cc;Cc=t;}
+   gs.roof.tri([[A[0],top,A[1]],[B[0],top,B[1]],[Cc[0],top,Cc[1]]],[[A[0]/8,A[1]/8],[B[0]/8,B[1]/8],[Cc[0]/8,Cc[1]/8]],[0,1,0]);}
+  if(det&&x1-x0>14&&z1-z0>14){const ix=(x1-x0)*.3,iz=(z1-z0)*.3;ROOFS.push([x0+ix,x1-ix,z0+iz,z1-iz,top,si,true,h]);}
+ });
+}
+// the real building at a point (any building, including ones a landmark model stands in for)
+function realAt(x,z){const a=RGRID.get(Math.floor(x/RCELL)+','+Math.floor(z/RCELL));if(!a)return null;for(const b of a){const[x0,x1,z0,z1]=b.box;if(x<x0||x>x1||z<z0||z>z1)continue;let inside=false;const P=b.pts;for(let i=0,j=P.length-1;i<P.length;j=i++){const[xi,zi]=P[i],[xj,zj]=P[j];if((zi>z)!==(zj>z)&&x<(xj-xi)*(z-zi)/(zj-zi)+xi)inside=!inside;}if(inside)return b;}return null;}
 function buildCity(){
  seed=4242;supertalls();
  const mk=()=>({fac:STY.map(()=>new GB()),store:new GB(),roof:new GB()});
  G=Object.assign(mk(),{walk:new GB(),grass:new GB(),plaza:new GB(),road:new GB(),bway:new GB(),white:new GB(),yellow:new GB(),conc:new GB(),far:new GB(),grassE:new GB(),dark:new GB(),tkts:new GB(),F:mk()});
- buildGrid();buildFiller();buildSuper();buildWater();buildLandmarks();buildStreetBits();
+ buildGrid();if(BLD)buildReal();buildFiller();buildSuper();buildWater();buildLandmarks();buildStreetBits();
  STY.forEach((s,i)=>G.fac[i].mesh(s.mat,true,true,city));
  G.store.mesh(MAT.store,true,true,city);G.roof.mesh(MAT.roof,false,true,city);G.walk.mesh(MAT.walk,true,true,city);G.grass.mesh(MAT.grass,false,true,city);G.plaza.mesh(MAT.plaza,false,true,city);
  G.road.mesh(MAT.road,false,true,city);G.bway.mesh(MAT.road,false,true,city);G.white.mesh(MAT.white,false,true,city);G.yellow.mesh(MAT.yellow,false,true,city);G.conc.mesh(MAT.conc,true,true,city);G.far.mesh(MAT.far,false,true,city);
@@ -1162,6 +1206,20 @@ function groupExits(a){const m=new Map();for(const e of a){const k=e.title+'|'+e
 const walkMin=d=>Math.max(1,Math.round(d*1.3/80));
 // the detailed 3D Midtown model (about 30th to 61st St)
 const IN3D=(x,z)=>x>-1300&&x<shoreX(z)-20&&z>-1440&&z<1030;
+// ---------- where an exit sits in the 3D model ----------
+// The MTA coordinates are right, but the model's streets are an approximation, so an exit can land in the
+// roadway or inside a block. Snap it to the sidewalk beside the nearest curb, lined up with that curb.
+function sidewalkSpot(e){
+ if(e.s3)return e.s3;
+ const n=stN(e.z),Z=stZ(n),sw=STW(n)/2,dz=e.z-Z,sz=Math.sign(dz)||1;
+ let av=null,ad=1e9;for(const a of AV){const d=Math.abs(e.x-a[1]);if(d<ad){ad=d;av=a;}}
+ const aw=av[2]/2,dx=e.x-av[1],sx=Math.sign(dx)||1;
+ const ds=Math.abs(dz)-sw,da=Math.abs(dx)-aw;// distance past each curb (negative = in the roadway)
+ const bld=e.t===3||e.t===4||e.t===5,off=bld?4.6:2.3;
+ let x=e.x,z=e.z,ang;
+ if(Math.abs(ds)<=Math.abs(da)){z=Z+sz*(sw+off);ang=PI/2;if(da<off+3)x=av[1]+sx*(aw+off+3);}
+ else{x=av[1]+sx*(aw+off);ang=0;if(ds<off+3)z=Z+sz*(sw+off+3);}
+ return e.s3={x,z,ang};}
 // ---------- 3D exit markers: green globes on posts, plus a railed stairwell for stair entrances ----------
 let EXM=null;
 function buildExitMarkers(){
@@ -1170,12 +1228,10 @@ function buildExitMarkers(){
  const pit=new T.BoxGeometry(1.6,.04,4.4);pit.translate(0,.28,0);const rail=new T.BoxGeometry(.06,.95,4.4);rail.translate(0,.75,0);
  const np=list.length*2,ip=new T.InstancedMesh(post,MAT.dark,np),ig=new T.InstancedMesh(glb,MAT.globe,np),ipit=new T.InstancedMesh(pit,MAT.dark,Math.max(1,list.length)),ir=new T.InstancedMesh(rail,MAT.railG||MAT.dark,Math.max(1,list.length*2));
  const m=new T.Matrix4(),q=new T.Quaternion(),s=new T.Vector3(1,1,1),p=new T.Vector3(),o=new T.Matrix4();let k=0,kr=0,kp=0;
- for(const e of list){// line the stairwell up with the nearest street or avenue
-  const n=stN(e.z),dz=Math.abs(e.z-stZ(n));let ad=1e9;for(const a of AV)ad=Math.min(ad,Math.abs(e.x-a[1]));
-  const ang=ad<dz?0:PI/2;q.setFromAxisAngle(V(0,1,0),ang);
+ for(const e of list){const S=sidewalkSpot(e);q.setFromAxisAngle(V(0,1,0),S.ang);
   const bld=e.t===3||e.t===4||e.t===5;
-  for(const sd of[-1,1]){p.set(e.x,0,e.z).add(V(sd*(bld?.6:1),0,bld?0:-2.2).applyQuaternion(q));m.compose(p,q,s);ip.setMatrixAt(k,m);ig.setMatrixAt(k,m);k++;}
-  if(!bld&&e.t!==1){p.set(e.x,0,e.z);m.compose(p,q,s);ipit.setMatrixAt(kp++,m);for(const sd of[-1,1]){o.makeTranslation(sd*.83,0,0);m.compose(p,q,s).multiply(o);ir.setMatrixAt(kr++,m);}}}
+  for(const sd of[-1,1]){p.set(S.x,0,S.z).add(V(sd*(bld?.6:1),0,bld?0:-2.2).applyQuaternion(q));m.compose(p,q,s);ip.setMatrixAt(k,m);ig.setMatrixAt(k,m);k++;}
+  if(!bld&&e.t!==1){p.set(S.x,0,S.z);m.compose(p,q,s);ipit.setMatrixAt(kp++,m);for(const sd of[-1,1]){o.makeTranslation(sd*.83,0,0);m.compose(p,q,s).multiply(o);ir.setMatrixAt(kr++,m);}}}
  ip.count=ig.count=k;ipit.count=kp;ir.count=kr;for(const im of[ip,ig,ipit,ir]){im.frustumCulled=false;city.add(im);}
  const ring=new T.Mesh(new T.RingGeometry(2.4,3.2,40),new T.MeshBasicMaterial({color:'#1f6feb',transparent:true,opacity:.9,depthWrite:false}));ring.rotation.x=-PI/2;ring.position.y=.32;ring.visible=false;ring.renderOrder=2;city.add(ring);
  EXM={list,ring};
@@ -1186,15 +1242,52 @@ function streetLabels(){EXLAB=addLabel('',null,['street'],'ex');for(let i=0;i<9;
 function setStreetTarget(e){
  state.exit=e;const pl=placesNear(e.x,e.z,240,9);
  STLAB.forEach((L,i)=>{const p=pl[i];L.p=p?V(p.x,p.c===13?30:12,p.z):null;L.w=0;if(p)L.el.innerHTML=`<i style="background:${(PCAT[p.c]||PCAT[13])[1]}"></i>${esc(p.n)}`;});
- if(EXLAB){EXLAB.p=V(e.x,4.4,e.z);EXLAB.el.innerHTML=(e.rs||[]).slice(0,6).map(r=>rbul(r==='S'?'GS':r)).join('')+esc(e.short||'Station');}
- if(EXM){EXM.ring.position.set(e.x,.32,e.z);EXM.ring.visible=true;}
+ const S=IN3D(e.x,e.z)&&e.t!=null?sidewalkSpot(e):{x:e.x,z:e.z};
+ if(EXLAB){EXLAB.p=V(S.x,4.4,S.z);EXLAB.el.innerHTML=(e.rs||[]).slice(0,6).map(r=>rbul(r==='S'?'GS':r)).join('')+esc(e.short||'Station');}
+ if(EXM){EXM.ring.position.set(S.x,.32,S.z);EXM.ring.visible=true;}
 }
 // camera across the street from the exit, looking back at it
-function streetPose(e){
+function streetPose(e0){
+ const e=IN3D(e0.x,e0.z)&&e0.t!=null?sidewalkSpot(e0):e0;
  const n=stN(e.z),Z=stZ(n),dz=e.z-Z,sw=WIDE.has(n)?15:9;let av=null,ad=1e9;for(const a of AV){const d=Math.abs(e.x-a[1]);if(d<ad){ad=d;av=a;}}
  let p;if(Math.abs(dz)<sw+20||!av){const sd=Math.sign(dz)||1;p=[e.x-30,9,Z-sd*(sw+2)];}
  else{const sd=Math.sign(e.x-av[1])||1;p=[av[1]-sd*(av[2]/2+2),9,e.z+30];}
  return{kind:'orbit',p,l:[e.x,6,e.z],f:54,o:{rmin:14,rmax:260}};}
+// ---------- tap a building or a spot in 3D to see what it is ----------
+const BCLS={A:'House',B:'Two-family house',C:'Walk-up apartments',D:'Apartment building',E:'Warehouse',F:'Factory',G:'Garage',H:'Hotel',I:'Hospital or health',J:'Theatre',K:'Store',L:'Loft building',M:'Religious building',N:'Institution',O:'Office building',P:'Public assembly or culture',Q:'Park or recreation',R:'Condominium',S:'Homes above stores',T:'Transportation',U:'Utility',V:'Vacant lot',W:'School or college',Y:'Government',Z:'Other'};
+const _rc=new T.Raycaster(),_nd=new T.Vector2();
+let PICKM=null,PICKLAB=null;
+const titleCase=s=>(s||'').toLowerCase().replace(/\b([a-z])/g,c=>c.toUpperCase()).replace(/\b(\d+)(St|Nd|Rd|Th)\b/g,(m,n,x)=>n+x.toLowerCase());
+function nearestExit(x,z){let best=null,bd=1e9;for(const cid in EXITS)for(const e of EXITS[cid]){const d=(e.x-x)**2+(e.z-z)**2;if(d<bd){bd=d;best=e;}}return best?{e:exitInfo(best),d:Math.sqrt(bd)}:null;}
+function clearPick(){state.pickI=null;if(PICKM)PICKM.visible=false;if(PICKLAB)PICKLAB.p=null;}
+function pickAt(px,py){
+ const r=cv.getBoundingClientRect();_nd.set((px-r.left)/r.width*2-1,-((py-r.top)/r.height)*2+1);
+ _rc.setFromCamera(_nd,camera);
+ const hit=_rc.intersectObject(city,true).find(h=>{const o=h.object,m=o.material;if(o.isInstancedMesh||o===PICKM||!o.visible)return false;if(m&&m.transparent&&m.opacity<.5)return false;for(let q=o;q;q=q.parent)if(!q.visible)return false;return true;});
+ if(!hit){clearPick();renderSheet();return;}
+ const p=hit.point.clone().addScaledVector(_rc.ray.direction,.6),ground=hit.point.y<.45;
+ const real=BLD&&!ground?realAt(p.x,p.z):null,lm=ground?-1:inLmkPt(p.x,p.z);
+ const I={x:p.x,z:p.z,top:hit.point.y};
+ if(real){const b=BLD.b[real.bi],lot=b[2]>=0?BLD.lots[b[2]]:null,nm=b[3]>=0?BLD.names[b[3]]:(real.lm>=0?LMKN[real.lm]:null);
+  I.title=nm||(lot&&lot[0]?titleCase(lot[0]):'Building');I.sub=nm&&lot&&lot[0]?titleCase(lot[0]):'';
+  const yr=(lot&&lot[2])||b[1];I.facts=[lot&&lot[1]?lot[1]+' floors':null,Math.round(real.h*3.28084).toLocaleString()+' ft tall',yr?'Built '+yr:null,lot&&lot[3]?BCLS[lot[3][0]]:null].filter(Boolean);
+  I.real=real;I.top=real.h;I.places=placesNear(real.cx,real.cz,90,12).filter(q=>realAt(q.x,q.z)===real).slice(0,5);}
+ else if(lm>=0){I.title=LMKN[lm];I.sub='Landmark';I.facts=[];I.lmBox=LMK[lm];I.places=placesNear(p.x,p.z,40,4);}
+ else if(!ground){I.title='Building';I.sub=BLD?'':'Real building details come with the city building data';I.facts=[];I.places=placesNear(p.x,p.z,35,4);}
+ else{const gsp=gridSpot(p.x,p.z);I.title=gsp?gsp.t.replace(/^([NS][EW]) corner of/,'$1 corner,'):'Street';I.sub='Street level';I.facts=[];I.places=placesNear(p.x,p.z,60,4);I.ground=1;}
+ I.exit=nearestExit(p.x,p.z);
+ state.pickI=I;showPick(I);renderSheet();
+}
+function showPick(I){
+ if(!PICKLAB)PICKLAB=addLabel('',null,['home','street'],'pk');
+ PICKLAB.p=V(I.real?I.real.cx:I.x,(I.real?I.real.h:I.top)+3,I.real?I.real.cz:I.z);PICKLAB.el.textContent=I.title;
+ if(PICKM){PICKM.geometry.dispose();city.remove(PICKM);PICKM=null;}
+ let geo=null;
+ if(I.real){const s=new T.Shape(I.real.pts.map(q=>new T.Vector2(q[0],-q[1])));geo=new T.ExtrudeGeometry(s,{depth:I.real.h+.6,bevelEnabled:false});geo.rotateX(-PI/2);}
+ else if(I.lmBox){const[a,b,c,d]=I.lmBox;geo=new T.BoxGeometry(b-a,2,d-c);geo.translate((a+b)/2,1,(c+d)/2);}
+ else{geo=new T.RingGeometry(3,4.2,32);geo.rotateX(-PI/2);geo.translate(I.x,.35,I.z);}
+ PICKM=new T.Mesh(geo,new T.MeshBasicMaterial({color:'#1f6feb',transparent:true,opacity:I.real?.28:.6,depthWrite:false,side:T.DoubleSide}));PICKM.renderOrder=3;city.add(PICKM);
+}
 
 // ---------- light, sky, time of day ----------
 const hemi=new T.HemisphereLight(0xffffff,0x444444,.6);scene.add(hemi);
@@ -1309,10 +1402,12 @@ function dragBy(dx,dy){
  else if(cam.kind==='look'){lastDrag=performance.now();cam.yaw+=dx*.004;cam.pitch=clamp(cam.pitch+dy*.003,-.6,.5);}
 }
 function zoomBy(f){if(anim||state.busy)return;if(cam.kind==='look'){cam.fov=clamp(cam.fov*f,30,75);return;}cam.r=clamp(cam.r*f,cam.rmin,cam.rmax);}
-cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);PTR.set(e.pointerId,{x:e.clientX,y:e.clientY});if(PTR.size===2){const[a,b]=[...PTR.values()];pinch0=Math.hypot(a.x-b.x,a.y-b.y);}});
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);PTR.set(e.pointerId,{x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,t:performance.now(),n:PTR.size});if(PTR.size===2){const[a,b]=[...PTR.values()];pinch0=Math.hypot(a.x-b.x,a.y-b.y);}});
 cv.addEventListener('pointermove',e=>{const p=PTR.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
  if(PTR.size===1)dragBy(dx,dy);else if(PTR.size===2){const[a,b]=[...PTR.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch0>0)zoomBy(pinch0/d);pinch0=d;}});
-const up=e=>{PTR.delete(e.pointerId);pinch0=0;if(PTR.size===2){const[a,b]=[...PTR.values()];pinch0=Math.hypot(a.x-b.x,a.y-b.y);}};
+const up=e=>{const p=PTR.get(e.pointerId);PTR.delete(e.pointerId);pinch0=0;
+ // a quick tap (no drag) on the city: what's that building?
+ if(p&&e.type==='pointerup'&&p.n===0&&PTR.size===0&&Math.hypot(e.clientX-p.sx,e.clientY-p.sy)<8&&performance.now()-p.t<450&&!anim&&!state.busy&&!state.map&&(state.sec==='home'||state.sec==='street'))pickAt(e.clientX,e.clientY);if(PTR.size===2){const[a,b]=[...PTR.values()];pinch0=Math.hypot(a.x-b.x,a.y-b.y);}};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 cv.addEventListener('wheel',e=>{e.preventDefault();zoomBy(Math.exp(e.deltaY*.0012));},{passive:false});
 
@@ -1444,6 +1539,7 @@ async function go(sec,force){
  const same=sec===state.sec&&!force;
  setDock(sec);setAccent(sec);
  if(sec==='street')setStreetTarget(state.exit||defaultExit());
+ if(sec!=='home'&&sec!=='street')clearPick();
  if(!same)caption(...capFor(sec));
  const from=state.sec;state.sec=sec;if(sec==='subway'&&from!=='subway')state.sub='platform';
  renderSheet();
@@ -1487,6 +1583,12 @@ function exitRow(e,ref,act='exit',n=1){exitInfo(e);const d=ref?Math.hypot(e.x-re
 function placeRow(p,ref){const c=PCAT[p.c]||PCAT[13];const d=ref?Math.hypot(p.x-ref.x,p.z-ref.z):p.d;return`<div class="row pr"><i class="pd" style="background:${c[1]}"></i><span class="g"><b>${esc(p.n)}</b><small>${c[0]}</small></span><span class="et"><b>${d<60?'here':walkMin(d)+' min'}</b><small>${d<60?'':'walk'}</small></span></div>`;}
 const exitById=v=>{const[c,i]=v.split('|');return(EXITS[c]||[])[+i];};
 
+// ---------- the building or spot you tapped ----------
+function pickCard(){const I=state.pickI;if(!I||(state.sec!=='home'&&state.sec!=='street'))return'';const X=I.exit;
+ return`<div class="bcard"><div class="tr1"><b>${esc(I.title)}</b><button data-act="unpick3" aria-label="Close">${ico('x','style="width:16px;height:16px"')}</button></div>${I.sub?`<small>${esc(I.sub)}</small>`:''}
+ ${I.facts.length?`<div class="facts">${I.facts.map(f=>`<span>${esc(f)}</span>`).join('')}</div>`:''}
+ ${I.places&&I.places.length?`<p class="in">${I.real?'Here':'Close by'}: ${I.places.map(p=>esc(p.n)).join(' · ')}</p>`:''}
+ ${X?`<button class="row xr" data-act="exit" data-v="${X.e.cid}|${X.e.i}">${xIco(X.e)}<span class="g"><b>Nearest subway: ${esc(complexName(X.e.cid))}</b><small>${esc(X.e.title)} · about ${walkMin(X.d)} min walk</small></span><span class="et">${X.e.rs.slice(0,4).map(r=>rbul(r==='S'?'GS':r)).join('')}</span></button>`:''}</div>`;}
 // ---------- sheets ----------
 let showAllEx=false;
 function homeSheet(t){
@@ -1514,7 +1616,7 @@ function subSheet(t){
  <button class="pri" data-act="go" data-v="map">${ico('map')}Subway map &amp; routes</button>`;}
 function renderSheet(){
  const t=nowS();let h;
- if(state.map)h=mapSheet(t);else h=tripCard()+(state.sec==='home'?homeSheet(t):state.sec==='street'?streetSheet(t):subSheet(t));
+ if(state.map)h=mapSheet(t);else h=tripCard()+pickCard()+(state.sec==='home'?homeSheet(t):state.sec==='street'?streetSheet(t):subSheet(t));
  const sc=$('#sc');sc.innerHTML=h;sc.scrollTop=0;tick();requestAnimationFrame(setViewOffset);
 }
 function tick(){
@@ -1564,6 +1666,7 @@ $('#sc').addEventListener('click',e=>{
  else if(a==='allex'){showAllEx=!showAllEx;renderSheet();}
  else if(a==='exit'&&!state.map){const ex=exitById(v);if(ex)goExit(ex);}
  else if(a==='endtrip'){state.trip=null;setTripLabel();renderSheet();}
+ else if(a==='unpick3'){clearPick();renderSheet();}
  else mapAct(a,v);
 });
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#srch').hidden)closeSearch();else if(state.map)closeMap();}});
@@ -1981,7 +2084,8 @@ async function boot(){
  const msg=$('#bootMsg'),bar=$('#bootBar');let n=0;const steps=7;
  const step=async(m,f)=>{msg.textContent=m;bar.style.setProperty('--p',Math.round(30+ ++n/steps*70)+'%');await sleep(30);f();};
  try{await Promise.race([document.fonts.ready,sleep(1500)]);}catch(e){}
- NYC=await loadData(bar,msg);
+ const bp=fetch(new URL('buildings.json',location.href)).then(r=>r.ok?r.json():null).catch(()=>null);// real buildings, when the data job has made them
+ NYC=await loadData(bar,msg);BLD=await bp;if(BLD&&!(BLD.b&&BLD.b.length))BLD=null;
  await step('Reading the timetables…',buildIdx);
  await step('Painting facades…',makeMaterials);
  await step('Raising Midtown…',buildCity);

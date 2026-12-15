@@ -59,6 +59,7 @@ async function go(sec,force){
  const same=sec===state.sec&&!force;
  setDock(sec);setAccent(sec);
  if(sec==='street')setStreetTarget(state.exit||defaultExit());
+ if(sec!=='home'&&sec!=='street')clearPick();
  if(!same)caption(...capFor(sec));
  const from=state.sec;state.sec=sec;if(sec==='subway'&&from!=='subway')state.sub='platform';
  renderSheet();
@@ -102,6 +103,12 @@ function exitRow(e,ref,act='exit',n=1){exitInfo(e);const d=ref?Math.hypot(e.x-re
 function placeRow(p,ref){const c=PCAT[p.c]||PCAT[13];const d=ref?Math.hypot(p.x-ref.x,p.z-ref.z):p.d;return`<div class="row pr"><i class="pd" style="background:${c[1]}"></i><span class="g"><b>${esc(p.n)}</b><small>${c[0]}</small></span><span class="et"><b>${d<60?'here':walkMin(d)+' min'}</b><small>${d<60?'':'walk'}</small></span></div>`;}
 const exitById=v=>{const[c,i]=v.split('|');return(EXITS[c]||[])[+i];};
 
+// ---------- the building or spot you tapped ----------
+function pickCard(){const I=state.pickI;if(!I||(state.sec!=='home'&&state.sec!=='street'))return'';const X=I.exit;
+ return`<div class="bcard"><div class="tr1"><b>${esc(I.title)}</b><button data-act="unpick3" aria-label="Close">${ico('x','style="width:16px;height:16px"')}</button></div>${I.sub?`<small>${esc(I.sub)}</small>`:''}
+ ${I.facts.length?`<div class="facts">${I.facts.map(f=>`<span>${esc(f)}</span>`).join('')}</div>`:''}
+ ${I.places&&I.places.length?`<p class="in">${I.real?'Here':'Close by'}: ${I.places.map(p=>esc(p.n)).join(' · ')}</p>`:''}
+ ${X?`<button class="row xr" data-act="exit" data-v="${X.e.cid}|${X.e.i}">${xIco(X.e)}<span class="g"><b>Nearest subway: ${esc(complexName(X.e.cid))}</b><small>${esc(X.e.title)} · about ${walkMin(X.d)} min walk</small></span><span class="et">${X.e.rs.slice(0,4).map(r=>rbul(r==='S'?'GS':r)).join('')}</span></button>`:''}</div>`;}
 // ---------- sheets ----------
 let showAllEx=false;
 function homeSheet(t){
@@ -129,7 +136,7 @@ function subSheet(t){
  <button class="pri" data-act="go" data-v="map">${ico('map')}Subway map &amp; routes</button>`;}
 function renderSheet(){
  const t=nowS();let h;
- if(state.map)h=mapSheet(t);else h=tripCard()+(state.sec==='home'?homeSheet(t):state.sec==='street'?streetSheet(t):subSheet(t));
+ if(state.map)h=mapSheet(t);else h=tripCard()+pickCard()+(state.sec==='home'?homeSheet(t):state.sec==='street'?streetSheet(t):subSheet(t));
  const sc=$('#sc');sc.innerHTML=h;sc.scrollTop=0;tick();requestAnimationFrame(setViewOffset);
 }
 function tick(){
@@ -179,6 +186,7 @@ $('#sc').addEventListener('click',e=>{
  else if(a==='allex'){showAllEx=!showAllEx;renderSheet();}
  else if(a==='exit'&&!state.map){const ex=exitById(v);if(ex)goExit(ex);}
  else if(a==='endtrip'){state.trip=null;setTripLabel();renderSheet();}
+ else if(a==='unpick3'){clearPick();renderSheet();}
  else mapAct(a,v);
 });
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#srch').hidden)closeSearch();else if(state.map)closeMap();}});
