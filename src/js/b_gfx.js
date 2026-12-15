@@ -19,6 +19,15 @@ class GB{
  tri(P,U,n){for(let i=0;i<3;i++){this.p.push(P[i][0],P[i][1],P[i][2]);this.n.push(n[0],n[1],n[2]);this.u.push(U[i][0],U[i][1]);}}
  mesh(mat,cast=true,recv=true,parent){if(!this.p.length)return null;const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(this.p,3));g.setAttribute('normal',new T.Float32BufferAttribute(this.n,3));g.setAttribute('uv',new T.Float32BufferAttribute(this.u,2));g.computeBoundingSphere();const m=new T.Mesh(g,mat);m.userData.gb=1;m.castShadow=cast;m.receiveShadow=recv;m.matrixAutoUpdate=false;m.updateMatrix();if(parent)parent.add(m);return m;}
 }
+// geometry with a colour per vertex: set cc (linear rgb) before adding faces
+class CGB extends GB{
+ constructor(){super();this.c=[];this.cc=[1,1,1];}
+ quad(P,U,n){super.quad(P,U,n);const c=this.cc;for(let i=0;i<6;i++)this.c.push(c[0],c[1],c[2]);}
+ tri(P,U,n){super.tri(P,U,n);const c=this.cc;for(let i=0;i<3;i++)this.c.push(c[0],c[1],c[2]);}
+ mesh(mat,cast=true,recv=true,parent){const m=super.mesh(mat,cast,recv,parent);if(m)m.geometry.setAttribute('color',new T.Float32BufferAttribute(this.c,3));return m;}
+}
+// sRGB hex (number or '#rrggbb') to linear rgb for vertex colours
+function linRGB(h){const v=typeof h==='number'?h:parseInt(h.slice(1),16);return[(v>>16)&255,(v>>8)&255,v&255].map(c=>Math.pow(c/255,2.2));}
 // axis-aligned quad. ax: fixed axis; c: coordinate; dir: normal sign. x-face spans (z,y); z-face spans (x,y); y-face spans (x,z)
 function aq(g,ax,c,dir,a0,a1,b0,b1,uv){
  let C;
@@ -73,6 +82,16 @@ function noise(g,w,h,base,amt,n,sz){g.fillStyle=base;g.fillRect(0,0,w,h);for(let
 function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();g.fill();}
 const FONT='Barlow, "Helvetica Neue", Arial, sans-serif';
 
+// neutral (white-walled) facades for the real buildings; each building's real colour is applied as a vertex colour
+// 0 brick, 1 stone, 2 art deco piers, 3 glass curtain wall, 4 ribbon windows, 5 modern grid, 6 balconies
+const NVS=[
+ {wall:'#ffffff',frame:'#f3f0ea',gT:'#a4b0ba',gB:'#2b3138',type:'punch',lit:.5,rough:.92,metal:0,brick:1},
+ {wall:'#ffffff',frame:'#e6e2da',gT:'#a7b3bd',gB:'#2e353d',type:'punch',lit:.45,rough:.88,metal:0,joint:1},
+ {wall:'#ffffff',gT:'#9aa6b1',gB:'#262c33',type:'deco',lit:.45,rough:.86,metal:0,joint:1},
+ {wall:'#c9c9c9',gT:'#ffffff',gB:'#8a8a8a',type:'curtain',lit:.42,rough:.1,metal:.6,mull:'#e4e4e4'},
+ {wall:'#ffffff',gT:'#9eb0be',gB:'#2f3c48',type:'ribbon',lit:.5,rough:.8,metal:0},
+ {wall:'#ffffff',gT:'#9fb0bd',gB:'#28313a',type:'grid',lit:.5,rough:.7,metal:.05},
+ {wall:'#ffffff',gT:'#a9bccb',gB:'#34424f',type:'balc',lit:.55,rough:.8,metal:0}];
 const STY=[
  {wall:'#8b4a37',frame:'#ddd3c2',gT:'#8fa3b5',gB:'#2b3540',type:'punch',lit:.5,rough:.92,metal:0,brick:1},
  {wall:'#cbbd9c',frame:'#9b8e72',gT:'#a2b4c4',gB:'#2e3946',type:'punch',lit:.45,rough:.9,metal:0,joint:1},
@@ -92,13 +111,15 @@ function drawFacade(s){
    if(s.type==='punch'){g.fillStyle=s.frame;g.fillRect(X+17,Y+10,30,44);const gr=g.createLinearGradient(0,Y+12,0,Y+52);gr.addColorStop(0,s.gT);gr.addColorStop(1,s.gB);g.fillStyle=gr;g.fillRect(X+19,Y+12,26,40);g.fillStyle=s.frame;g.fillRect(X+19,Y+30,26,2);g.fillStyle='rgba(0,0,0,.28)';g.fillRect(X+15,Y+55,34,3);g.fillStyle='rgba(255,255,255,.2)';g.fillRect(X+15,Y+54,34,1);if(rnd()<.3){g.fillStyle='rgba(232,226,210,.6)';g.fillRect(X+19,Y+12,26,6+rnd()*16);}}
    else if(s.type==='curtain'){const gr=g.createLinearGradient(0,Y,0,Y+54);gr.addColorStop(0,s.gT);gr.addColorStop(1,s.gB);g.fillStyle=gr;g.fillRect(X,Y,64,54);g.fillStyle=s.wall;g.fillRect(X,Y+54,64,10);g.fillStyle=s.mull;g.fillRect(X,Y,2,64);g.fillRect(X+32,Y,1,54);g.fillStyle='rgba(255,255,255,.1)';g.fillRect(X,Y+52,64,2);}
    else if(s.type==='ribbon'){const gr=g.createLinearGradient(0,Y+16,0,Y+46);gr.addColorStop(0,s.gT);gr.addColorStop(1,s.gB);g.fillStyle=gr;g.fillRect(X,Y+16,64,30);g.fillStyle='#7d7c78';for(let m=0;m<64;m+=16)g.fillRect(X+m,Y+16,2,30);g.fillStyle='rgba(0,0,0,.22)';g.fillRect(X,Y+46,64,2);}
+   else if(s.type==='deco'){g.fillStyle='rgba(0,0,0,.16)';g.fillRect(X+13,Y,38,64);const gr=g.createLinearGradient(0,Y+6,0,Y+52);gr.addColorStop(0,s.gT);gr.addColorStop(1,s.gB);g.fillStyle=gr;g.fillRect(X+16,Y+6,32,46);g.fillStyle='rgba(0,0,0,.22)';g.fillRect(X+16,Y+52,32,12);g.fillStyle='rgba(255,255,255,.35)';g.fillRect(X+31,Y+6,2,46);g.fillStyle='rgba(0,0,0,.3)';g.fillRect(X+12,Y,1.5,64);g.fillStyle='rgba(255,255,255,.25)';g.fillRect(X+51,Y,1.5,64);}
+   else if(s.type==='grid'){g.fillStyle='rgba(0,0,0,.25)';g.fillRect(X+8,Y+8,48,46);const gr=g.createLinearGradient(0,Y+10,0,Y+52);gr.addColorStop(0,s.gT);gr.addColorStop(1,s.gB);g.fillStyle=gr;g.fillRect(X+10,Y+10,44,42);g.fillStyle='rgba(255,255,255,.3)';g.fillRect(X+31,Y+10,2,42);g.fillStyle='rgba(0,0,0,.12)';g.fillRect(X,Y+60,64,4);}
    else{const gr=g.createLinearGradient(0,Y+8,0,Y+50);gr.addColorStop(0,s.gT);gr.addColorStop(1,s.gB);g.fillStyle=gr;g.fillRect(X+6,Y+8,52,42);g.fillStyle='#cfcac0';g.fillRect(X+30,Y+8,3,42);g.fillStyle='rgba(40,50,60,.45)';g.fillRect(X+2,Y+36,60,14);g.fillStyle='#f4f1ea';g.fillRect(X,Y+50,64,5);g.fillStyle='rgba(0,0,0,.25)';g.fillRect(X,Y+55,64,2);}
   }}
  });
  const em=canv(512,512,g=>{g.fillStyle='#000';g.fillRect(0,0,512,512);
   for(let r=0;r<8;r++)for(let c=0;c<8;c++){if(!lit[r][c])continue;const X=c*64,Y=r*64;const a=.55+rnd()*.45;
    g.fillStyle=rnd()<.75?`rgba(255,${(195+rnd()*40)|0},${(125+rnd()*50)|0},${a})`:`rgba(${(195+rnd()*30)|0},${(215+rnd()*20)|0},255,${a})`;
-   if(s.type==='punch')g.fillRect(X+19,Y+12,26,40);else if(s.type==='curtain')g.fillRect(X+2,Y,62,54);else if(s.type==='ribbon')g.fillRect(X,Y+16,64,30);else g.fillRect(X+6,Y+8,52,42);}});
+   if(s.type==='punch')g.fillRect(X+19,Y+12,26,40);else if(s.type==='curtain')g.fillRect(X+2,Y,62,54);else if(s.type==='ribbon')g.fillRect(X,Y+16,64,30);else if(s.type==='deco')g.fillRect(X+16,Y+6,32,46);else if(s.type==='grid')g.fillRect(X+10,Y+10,44,42);else g.fillRect(X+6,Y+8,52,42);}});
  return{col:tex(col),em:tex(em)};
 }
 
@@ -148,6 +169,7 @@ const TX={};
 function makeMaterials(){
  seed=777;
  STY.forEach(s=>{const f=drawFacade(s);s.mat=std({map:f.col,emissiveMap:f.em,emissive:0xffffff,emissiveIntensity:0,roughness:s.rough,metalness:s.metal});});
+ NVS.forEach(s=>{const f=drawFacade(s);s.mat=std({map:f.col,emissiveMap:f.em,emissive:0xffffff,emissiveIntensity:0,roughness:s.rough,metalness:s.metal,vertexColors:true});});
  const st=canv(512,128,g=>{g.fillStyle='#3a3530';g.fillRect(0,0,512,128);const cols=['#b8322a','#1f5e8c','#2d6b4f','#c58b2a','#5a3d7a','#26292c','#8a5a3a','#1b6f74'];for(let c=0;c<8;c++){const X=c*64,sc=pick(cols);g.fillStyle=sc;g.fillRect(X,6,64,20);g.fillStyle='rgba(255,255,255,.8)';g.fillRect(X+10,13,16+rnd()*28,6);const gr=g.createLinearGradient(0,30,0,128);gr.addColorStop(0,'#a6b8c6');gr.addColorStop(1,'#26313a');g.fillStyle=gr;g.fillRect(X+3,30,58,98);g.fillStyle='#2a2522';g.fillRect(X,30,3,98);g.fillRect(X+61,30,3,98);if(c%3===1){g.fillStyle='#1d1a18';g.fillRect(X+22,62,20,66);}if(rnd()<.5){g.fillStyle=sc;g.globalAlpha=.88;g.beginPath();g.moveTo(X+2,26);g.lineTo(X+62,26);g.lineTo(X+58,42);g.lineTo(X+6,42);g.fill();g.globalAlpha=1;}}});
  const stE=canv(512,128,g=>{g.fillStyle='#000';g.fillRect(0,0,512,128);for(let c=0;c<8;c++){const X=c*64;g.fillStyle=`rgba(255,${(200+rnd()*40)|0},150,.95)`;g.fillRect(X+3,44,58,84);g.fillStyle='rgba(255,255,255,.95)';g.fillRect(X+10,13,30,6);}});
  MAT.store=std({map:tex(st),emissiveMap:tex(stE),emissive:0xffffff,emissiveIntensity:0,roughness:.6});
@@ -159,6 +181,7 @@ function makeMaterials(){
  MAT.far=std({map:tex(canv(256,256,(g,w,h)=>{noise(g,w,h,'#6b7064',.18,9000,3);})),roughness:1});
  MAT.plaza=std({map:tex(canv(256,256,(g,w,h)=>{noise(g,w,h,'#c9c2b4',.1,5000,2);g.fillStyle='rgba(90,70,50,.16)';for(let i=0;i<=256;i+=32){g.fillRect(i,0,1.5,256);g.fillRect(0,i,256,1.5);}})),roughness:.85});
  MAT.roof=std({map:tex(canv(128,128,(g,w,h)=>noise(g,w,h,'#77797b',.25,4000,1.5))),roughness:.95});
+ MAT.roofV=std({map:tex(canv(128,128,(g,w,h)=>noise(g,w,h,'#ffffff',.25,4000,1.5))),roughness:.9,vertexColors:true});
  MAT.conc=std({map:tex(canv(128,128,(g,w,h)=>noise(g,w,h,'#a9a7a1',.14,3000,2))),roughness:.9});
  MAT.white=std({color:'#ecebe5',roughness:.8,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
  MAT.yellow=std({color:'#e7b72c',roughness:.8,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});

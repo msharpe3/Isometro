@@ -11,8 +11,8 @@ function placesNear(x,z,r=250,n=8){const out=[],P=NYC.near?NYC.near.poi:[],c=Mat
  for(let i=cx-c;i<=cx+c;i++)for(let j=cz-c;j<=cz+c;j++)for(const k of PIDX.get(i+','+j)||[]){const p=P[k],d=Math.hypot(p[0]-x,p[1]-z);if(d<=r)out.push({i:k,x:p[0],z:p[1],n:p[2],c:p[3],d,s:(d+25)/(PW[p[3]]||.6)});}
  out.sort((a,b)=>a.s-b.s);return out.slice(0,n);}
 // ---------- naming a spot on the Manhattan grid ----------
-const MAV=[[-2011,'11 Av','West End Av',null],[-1731,'10 Av','Amsterdam Av','Amsterdam Av'],[-1451,'9 Av','Columbus Av',null],[-1171,'8 Av','Central Park West','Frederick Douglass Blvd'],[-898,'7 Av',null,'Adam Clayton Powell Jr Blvd'],[-624,'6 Av',null,'Malcolm X Blvd'],[-315,'5 Av','5 Av','5 Av'],[-160,'Madison Av','Madison Av','Madison Av'],[-5,'Park Av','Park Av','Park Av'],[154,'Lexington Av','Lexington Av','Lexington Av'],[309,'3 Av','3 Av','3 Av'],[538,'2 Av','2 Av','2 Av'],[767,'1 Av','1 Av','1 Av'],[990,null,'York Av',null]];
-const stZ=n=>76-(n-42)*80.47,stN=z=>Math.round(42-(z-76)/80.47);
+const MAV=[[-2011,'11 Av','West End Av',null],[-1731,'10 Av','Amsterdam Av','Amsterdam Av'],[-1451,'9 Av','Columbus Av',null],[-1172,'8 Av','Central Park West','Frederick Douglass Blvd'],[-898,'7 Av',null,'Adam Clayton Powell Jr Blvd'],[-624,'6 Av',null,'Malcolm X Blvd'],[-313.5,'5 Av','5 Av','5 Av'],[-159.5,'Madison Av','Madison Av','Madison Av'],[-5,'Park Av','Park Av','Park Av'],[152.5,'Lexington Av','Lexington Av','Lexington Av'],[306.5,'3 Av','3 Av','3 Av'],[523,'2 Av','2 Av','2 Av'],[751.5,'1 Av','1 Av','1 Av'],[990,null,'York Av',null]];
+const stZ=STZ,stN=STN;
 let BWY=null;
 function broadway(){if(BWY)return BWY;const ids=['112','113','114','115','116','117','118','119','120','121','122','123','124','125','126','127','R17','R18','R19','R20','R21','R22','R23','R24','R25','R26','R27'];
  const pts=ids.map(id=>NYC.sub.st[STIDX[id]]).filter(Boolean).map(s=>[s[2],s[3]]).sort((a,b)=>a[1]-b[1]);return BWY=polyInfo(pts);}
@@ -59,18 +59,18 @@ const walkMin=d=>Math.max(1,Math.round(d*1.3/80));
 // the detailed 3D Midtown model (about 30th to 61st St)
 const IN3D=(x,z)=>x>-1300&&x<shoreX(z)-20&&z>-1440&&z<1030;
 // ---------- where an exit sits in the 3D model ----------
-// The MTA coordinates are right, but the model's streets are an approximation, so an exit can land in the
-// roadway or inside a block. Snap it to the sidewalk beside the nearest curb, lined up with that curb.
+// The MTA coordinates are close but not exact, so snap each exit onto the sidewalk beside the nearest street:
+// stairs just inside the curb, building entrances against the building line, and clear of the crosswalks.
 function sidewalkSpot(e){
  if(e.s3)return e.s3;
- const n=stN(e.z),Z=stZ(n),sw=STW(n)/2,dz=e.z-Z,sz=Math.sign(dz)||1;
+ const n=stN(e.z),Z=stZ(n),hl=STW(n)/2,ssw=SSW(n),dz=e.z-Z,sz=Math.sign(dz)||1;
  let av=null,ad=1e9;for(const a of AV){const d=Math.abs(e.x-a[1]);if(d<ad){ad=d;av=a;}}
- const aw=av[2]/2,dx=e.x-av[1],sx=Math.sign(dx)||1;
- const ds=Math.abs(dz)-sw,da=Math.abs(dx)-aw;// distance past each curb (negative = in the roadway)
- const bld=e.t===3||e.t===4||e.t===5,off=bld?4.6:2.3;
+ const al=av[2]/2,asw=av[4],dx=e.x-av[1],sx=Math.sign(dx)||1;
+ const ds=Math.abs(dz)-hl,da=Math.abs(dx)-al;// distance past each building line (negative = in the street)
+ const bld=e.t===3||e.t===4||e.t===5;
  let x=e.x,z=e.z,ang;
- if(Math.abs(ds)<=Math.abs(da)){z=Z+sz*(sw+off);ang=PI/2;if(da<off+3)x=av[1]+sx*(aw+off+3);}
- else{x=av[1]+sx*(aw+off);ang=0;if(ds<off+3)z=Z+sz*(sw+off+3);}
+ if(Math.abs(ds)<=Math.abs(da)){z=Z+sz*(bld?hl-.7:hl-ssw+1.15);ang=PI/2;if(Math.abs(dx)<al+3.2)x=av[1]+sx*(al+3.2);}
+ else{x=av[1]+sx*(bld?al-.7:al-asw+1.15);ang=0;if(Math.abs(dz)<hl+3.2)z=Z+sz*(hl+3.2);}
  return e.s3={x,z,ang};}
 // ---------- 3D exit markers: green globes on posts, plus a railed stairwell for stair entrances ----------
 let EXM=null;
@@ -101,9 +101,9 @@ function setStreetTarget(e){
 // camera across the street from the exit, looking back at it
 function streetPose(e0){
  const e=IN3D(e0.x,e0.z)&&e0.t!=null?sidewalkSpot(e0):e0;
- const n=stN(e.z),Z=stZ(n),dz=e.z-Z,sw=WIDE.has(n)?15:9;let av=null,ad=1e9;for(const a of AV){const d=Math.abs(e.x-a[1]);if(d<ad){ad=d;av=a;}}
- let p;if(Math.abs(dz)<sw+20||!av){const sd=Math.sign(dz)||1;p=[e.x-30,9,Z-sd*(sw+2)];}
- else{const sd=Math.sign(e.x-av[1])||1;p=[av[1]-sd*(av[2]/2+2),9,e.z+30];}
+ const n=stN(e.z),Z=stZ(n),dz=e.z-Z,sw=STW(n)/2;let av=null,ad=1e9;for(const a of AV){const d=Math.abs(e.x-a[1]);if(d<ad){ad=d;av=a;}}
+ let p;if(Math.abs(dz)<sw+20||!av){const sd=Math.sign(dz)||1;p=[e.x-30,9,Z-sd*(sw-1.5)];}
+ else{const sd=Math.sign(e.x-av[1])||1;p=[av[1]-sd*(av[2]/2-1.5),9,e.z+30];}
  return{kind:'orbit',p,l:[e.x,6,e.z],f:54,o:{rmin:14,rmax:260}};}
 // ---------- tap a building or a spot in 3D to see what it is ----------
 const BCLS={A:'House',B:'Two-family house',C:'Walk-up apartments',D:'Apartment building',E:'Warehouse',F:'Factory',G:'Garage',H:'Hotel',I:'Hospital or health',J:'Theatre',K:'Store',L:'Loft building',M:'Religious building',N:'Institution',O:'Office building',P:'Public assembly or culture',Q:'Park or recreation',R:'Condominium',S:'Homes above stores',T:'Transportation',U:'Utility',V:'Vacant lot',W:'School or college',Y:'Government',Z:'Other'};

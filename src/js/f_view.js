@@ -46,7 +46,7 @@ function applyTod(){
   if(key!==envKey){envKey=key;const old=envRT;envRT=envFrom(P.top,P.hor,P.gnd,P.sunC,moon?null:SUNDIR);if(old)old.dispose();}
   scene.environment=envRT.texture;
  }
- STY.forEach(s=>s.mat.emissiveIntensity=P.win*1.15);MAT.store.emissiveIntensity=P.win*1.5;FADEM.forEach((m,i)=>{if(i<STY.length)m.emissiveIntensity=P.win*1.15;else if(m.emissive&&i===STY.length)m.emissiveIntensity=P.win*1.5;});
+ STY.forEach(s=>s.mat.emissiveIntensity=P.win*1.15);WINM.forEach(m=>m.emissiveIntensity=P.win*1.15);MAT.store.emissiveIntensity=P.win*1.5;FADEM.forEach((m,i)=>{if(i<STY.length)m.emissiveIntensity=P.win*1.15;else if(m.emissive&&i===STY.length)m.emissiveIntensity=P.win*1.5;});
  MAT.lampHead.emissiveIntensity=P.lamps*3;MAT.pool.opacity=P.lamps*.5;MAT.poolMesh.visible=P.lamps>.05;
  MAT.ksign.emissiveIntensity=.15+P.win*.9;MAT.ad.emissiveIntensity=.2+P.win*1.1;MAT.globe.emissiveIntensity=.4+P.win*2.4;
  MAT.gcm.forEach(m=>m.emissiveIntensity=P.win*1.1);MAT.chrysler.emissiveIntensity=P.win*.5;MAT.crown.emissiveIntensity=P.win*1.6;MAT.esbTop.emissiveIntensity=P.win*2.2;MAT.un.emissiveIntensity=P.win*.6;
@@ -160,7 +160,7 @@ const trainLabs=[];
 function buildLabels(){
  const L16='style="width:16px;height:16px"';
  addLabel('You',YOU.clone().setY(2.6),['home'],'you');
- addLabel(['4','5','6','7','GS'].map(rbul).join('')+'Grand Central-42 St',V(70,36,93.2),['home']);
+ addLabel(['4','5','6','7','GS'].map(rbul).join('')+'Grand Central-42 St',V(70,36,STAIR.zc),['home']);
  addLabel('Grand Central Terminal',V(-5,52,-30),['home']);addLabel('Chrysler Building',V(183,330,35),['home']);
  streetLabels();
  for(const Ln of UND.lines)for(const st of Ln.stations){if(!st.g)continue;const p=st.g.position;if(Math.hypot(p.x-40,p.z-60)>900)continue;const rs=NYC.sub.st[st.i][4].split(' ').filter(r=>!/X$/.test(r));addLabel(rs.map(rbul).join('')+esc(st.name),V(p.x,Ln.y+10,p.z),['xray']);}

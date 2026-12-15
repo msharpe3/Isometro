@@ -14,7 +14,7 @@ Times are scheduled times from the MTA timetable, not live tracking.
 ## Files
 - `index.html`: the app (built; don't edit by hand)
 - `nyc.json`: the timetable, exits and places the app loads
-- `buildings.json`: real building outlines and details for 3D Midtown (made by the data job)
+- `buildings.json`: real building outlines, details and 3D shapes for Midtown (made by the data job)
 - `src/`: source. Edit `src/shell.html` and `src/js/*.js`, then run `python3 src/build.py` to rebuild `index.html`.
 - `scripts/`: how the data is made. `python3 scripts/refresh.py` rebuilds everything.
 - `.github/workflows/data.yml`: runs that refresh on GitHub every night (and whenever `scripts/` changes)
@@ -26,5 +26,7 @@ Times are scheduled times from the MTA timetable, not live tracking.
 - Exits: MTA Subway Entrances and Exits: 2024 (data.ny.gov)
 - Places: NYC CommonPlace (NYC Open Data)
 - Buildings: NYC Building Footprints and PLUTO (NYC Open Data), refreshed monthly
+- 3D building shapes (setbacks, crowns, spires, roof shapes), facade colours and materials: © OpenStreetMap contributors (ODbL), via the Overpass API, where mappers have recorded them
+- Street and avenue positions in 3D are measured from the building footprints, so the streets, sidewalks and buildings line up
 
-Until `buildings.json` exists, the 3D buildings other than the landmark towers are stand-ins.
+Every building in 3D Midtown is drawn from its real outline and height. Where OpenStreetMap has no colour or material for a building, its look comes from its age, height and use (pre-war brick and limestone, post-war glass and grid facades), with windows spaced to its real floor count. Grand Central, the Chrysler Building and the Empire State Building keep hand-built models fitted to their real outlines. Until `buildings.json` exists, the other buildings are stand-ins.

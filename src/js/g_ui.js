@@ -14,7 +14,7 @@ const hp=(u,l,y)=>{const p=hallPt(u,l,y);return[p.x,p.y,p.z];};
 // your station: Grand Central-42 St (complex 610)
 const HERE={cid:'610',name:'Grand Central-42 St'};
 let DEFEXIT=null;
-function defaultExit(){if(DEFEXIT)return DEFEXIT;const ex=exitsFor(HERE.cid,YOU.x,YOU.z);DEFEXIT=ex.find(e=>e.t===0)||ex[0]||{x:68.5,z:93.15,t:0,f:3,sid:'631',cid:HERE.cid,title:'E 42 St stairs',kind:'Stairs',short:'Stairs',rs:['4','5','6'],near:[],desc:1};return DEFEXIT;}
+function defaultExit(){if(DEFEXIT)return DEFEXIT;const ex=exitsFor(HERE.cid,YOU.x,YOU.z);DEFEXIT=ex.find(e=>e.t===0)||ex[0]||{x:68.5,z:STAIR.zc,t:0,f:3,sid:'631',cid:HERE.cid,title:'E 42 St stairs',kind:'Stairs',short:'Stairs',rs:['4','5','6'],near:[],desc:1};return DEFEXIT;}
 const VIEW={
  home:()=>{const P=isoPose([20,0,40],1,innerWidth<600?190:265);return{kind:'pan',p:P.p,l:P.l,f:14,o:{rmin:P.r*.35,rmax:P.r*2.2,bounds:[-1100,900,-1300,900]}};},
  xray:()=>{const P=isoPose([40,-18,60],1,innerWidth<600?300:400);return{kind:'pan',p:P.p,l:P.l,f:14,o:{rmin:P.r*.4,rmax:P.r*2,bounds:[-700,700,-900,700]}};},
@@ -30,14 +30,14 @@ function setDock(sec){$$('.dock button').forEach(b=>b.setAttribute('aria-pressed
 // down the E 42 St stairs, through the Lexington Av tunnel, onto the uptown platform
 async function dive(){
  setFade(false);
- await fly([{p:[-60,120,84],l:[60,0,90],f:40,t:.26},{p:[22,14,85],l:[64,1,92],f:48,t:.5},{p:[54,1.95,93.15],l:[64,.6,93.15],f:52,t:.64},{p:[63,1.2,93.15],l:[70,-3,93.15],f:58,t:.78},{p:[68,-2.2,93.15],l:[76,-6.5,93.15],f:60,t:.89},{p:[72,-4.9,93.15],l:[80,-8.6,93.15],f:62,t:1}],4.2);
+ await fly([{p:[-60,120,STAIR.zc-9],l:[60,0,STAIR.zc-3],f:40,t:.26},{p:[22,14,STAIR.zc-8],l:[64,1,STAIR.zc-1],f:48,t:.5},{p:[54,1.95,STAIR.zc],l:[64,.6,STAIR.zc],f:52,t:.64},{p:[63,1.2,STAIR.zc],l:[70,-3,STAIR.zc],f:58,t:.78},{p:[68,-2.2,STAIR.zc],l:[76,-6.5,STAIR.zc],f:60,t:.89},{p:[72,-4.9,STAIR.zc],l:[80,-8.6,STAIR.zc],f:62,t:1}],4.2);
  await fade(1,260);
  setEnv('under');const u0=UND.gc.u;
  camera.position.set(...linePt(u0+270,8.6,3.4));look.set(...linePt(u0+200,8.6,3.0));camera.lookAt(look);camera.fov=64;
  const f2=fly([{p:linePt(u0+150,8.6,3.3),l:linePt(u0+90,8.6,3),f:64,t:.42},{p:linePt(u0+82,8.6,3.2),l:linePt(u0+20,8.4,2.8),f:62,t:.78},{p:hp(42,8.6,2.95),l:hp(-12,8.1,2.4),f:64,t:1}],3.6);
  fade(0,340);await f2;settle(VIEW.platform());
 }
-async function surface(){await fade(1,240);setEnv('city');camera.position.set(66,-.6,93.15);look.set(55,2,93.15);camera.lookAt(look);camera.fov=55;await fade(0,260);}
+async function surface(){await fade(1,240);setEnv('city');camera.position.set(66,-.6,STAIR.zc);look.set(55,2,STAIR.zc);camera.lookAt(look);camera.fov=55;await fade(0,260);}
 // fly to street level at an exit: rise a little, glide over, drop in across the street
 async function toStreet(){setFade(false);const e=state.exit||defaultExit(),v=VIEW.street(),c=camera.position,far=Math.hypot(c.x-e.x,c.z-e.z);
  const mid=[(c.x+e.x)/2,Math.max(90,Math.min(260,far*.35)),(c.z+e.z)/2+40];
@@ -124,7 +124,7 @@ function streetSheet(t){
  const e=exitInfo(state.exit||defaultExit()),others=groupExits(exitsFor(e.cid,e.x,e.z).filter(o=>o!==e)).slice(0,8),pl=placesNear(e.x,e.z,260,10),nm=complexName(e.cid)||HERE.name;
  return`<div class="hd">${xIco(e)}<div><h2>${esc(e.title)}</h2><p class="sub">${esc(e.kind)} · ${esc(nm)} ${e.rs.slice(0,8).map(r=>rbul(r==='S'?'GS':r)).join('')}</p></div></div>
  ${e.only?`<p class="note warn">${e.only} at this entrance</p>`:''}${e.bld?`<p class="note">Through ${esc(e.bld)}</p>`:''}
- <p class="note">${BLD?'Tap any building to see what it is. Buildings and lots are from NYC Open Data; named places from CommonPlace.':"Named places are from NYC's CommonPlace data. Landmark towers are modelled; other buildings are stand-ins."}</p>
+ <p class="note">${BLD?'Tap any building to see what it is. Buildings and lots: NYC Open Data'+(/OpenStreetMap/.test(BLD.v||'')?'; 3D shapes, colours and materials © OpenStreetMap contributors':'')+'; named places: CommonPlace.':"Named places are from NYC's CommonPlace data. Landmark towers are modelled; other buildings are stand-ins."}</p>
  <h3>What's here</h3>${pl.length?pl.map(p=>placeRow(p,e)).join(''):'<p class="note">No named places in the city data within a few minutes</p>'}
  ${others.length?`<h3>Other exits at ${esc(nm)}</h3>${others.map(o=>exitRow(o.e,e,'exit',o.n)).join('')}`:''}
  <div class="two"><button class="pri" data-act="go" data-v="map">${ico('map')}Subway map</button><button class="sec" data-act="go" data-v="home">Back to station</button></div>`;}
