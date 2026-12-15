@@ -2,7 +2,7 @@ unchanged MTA_Subway_Entrances_and_Exits_2024.csv
 unchanged CommonPlace.csv
 $ npm pack mta-gtfs-static --silent
 mta-gtfs-static-0.0.202612151818.tgz
-/home/runner/work/Isometro/Isometro/scripts/refresh.py:14: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+/home/runner/work/Isometro/Isometro/scripts/refresh.py:15: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
   d = os.path.join(TMP, name); tarfile.open(tgz).extractall(d)
 $ python3 "/home/runner/work/Isometro/Isometro/scripts/extract.py"
 patterns 214 trips 20310
@@ -10,24 +10,36 @@ lines 31 [('1', 'Van Cortlandt Park-242 St'), ('2', 'Wakefield-241 St'), ('3', '
 subway timetable bytes 233705
 $ npm pack mta-subway-stations --silent
 mta-subway-stations-1.0.0.tgz
-$ python3 "/home/runner/work/Isometro/Isometro/scripts/add_station_info.py" base.json "/tmp/isometro-9t1ackzw/mta-subway-stations/package/stations.json" sub.json
+$ python3 "/home/runner/work/Isometro/Isometro/scripts/add_station_info.py" base.json "/tmp/isometro-ovn6s09q/mta-subway-stations/package/stations.json" sub.json
 $ python3 "/home/runner/work/Isometro/Isometro/scripts/build_near.py" "/home/runner/work/Isometro/Isometro/data/raw/MTA_Subway_Entrances_and_Exits_2024.csv" "/home/runner/work/Isometro/Isometro/data/raw/CommonPlace.csv" sub.json nyc.json
 exits 2119 complexes 445 skipped 1
 places kept 5899 of 12033
 out bytes 583706
 no change in nyc.json
-buildings: age 0 days, script changed
-$ python3 "/home/runner/work/Isometro/Isometro/scripts/fetch_buildings.py" "/home/runner/work/Isometro/Isometro/data/raw/CommonPlace.csv" "/tmp/isometro-9t1ackzw/buildings.json"
-dataset 5zhs-2jue fields: ['base_bbl', 'bin', 'construction_year', 'doitt_id', 'feature_code', 'geom_source', 'ground_elevation', 'height_roof', 'last_edited_date', 'last_status_type', 'mappluto_bbl', 'objectid', 'shape_area', 'shape_length', 'the_geom']
-using {'geom': 'the_geom', 'height': 'height_roof', 'bin': 'bin', 'bbl': ['mappluto_bbl', 'base_bbl'], 'year': 'construction_year', 'name': None}
-footprints 8759
-dataset 64uk-42ks fields: ['address', 'affresfar', 'areasource', 'assessland', 'assesstot', 'bbl', 'bct2020', 'bctcb2020', 'bldgarea', 'bldgclass', 'bldgdepth', 'bldgfront', 'block', 'borocode', 'borough', 'bsmtcode', 'builtfar', 'cb2010', 'cd', 'comarea', 'commfar', 'council', 'ct2010', 'easements', 'exempttot', 'ext', 'facilfar', 'factryarea', 'firecomp', 'garagearea', 'healtharea', 'healthcenterdistrict', 'irrlotcode', 'landuse', 'latitude', 'longitude', 'lot', 'lotarea', 'lotdepth', 'lotfront', 'lottype', 'mnffar', 'numbldgs', 'numfloors', 'officearea', 'otherarea', 'ownername', 'plutomapid', 'policeprct', 'proxcode', 'resarea', 'residfar', 'retailarea', 'sanborn', 'sanitboro', 'sanitdistrict', 'sanitsub', 'schooldist', 'splitzone', 'strgearea', 'taxmap', 'tract2010', 'transitzone', 'unitsres', 'unitstotal', 'version', 'xcoord', 'ycoord', 'yearalter1', 'yearalter2', 'yearbuilt', 'zipcode', 'zonedist1', 'zonemap']
-pluto fields {'bbl': 'bbl', 'addr': 'address', 'floors': 'numfloors', 'year': 'yearbuilt', 'cls': 'bldgclass', 'lat': 'latitude', 'lon': 'longitude', 'boro': 'borough'}
-lots 8336
-buildings 4614 skipped 26 lots used 4275 named 529
+buildings are 0 days old - not refetched
+map: age 999 days, script changed
+$ python3 "/home/runner/work/Isometro/Isometro/scripts/fetch_map.py" "/home/runner/work/Isometro/Isometro/nyc.json" "/tmp/isometro-ovn6s09q/map"
+20:27:11 base query
   overpass retry https://overpass-api.de/api/interpreter HTTP Error 502: Bad Gateway
-osm elements 16583
-osm buildings 9011 footprints with colour/material/roof tags 673 with 3D parts 694 parts 5462
-wrote /tmp/isometro-9t1ackzw/buildings.json
-wrote buildings.json 919707 bytes
+  overpass retry https://overpass-api.de/api/interpreter HTTP Error 502: Bad Gateway
+20:29:31 base elements 87023
+20:29:33 coastline ways 736, water 593, green 8278, airports 6, roads 35953, places 470
+20:29:34 land from the coastline: 1380 km2 of 2270 km2
+20:29:35 street tiles near the subway: 306
+20:30:15   streets batch 1/8: 7431 ways, 7431 total
+  overpass retry https://overpass-api.de/api/interpreter HTTP Error 504: Gateway Timeout
+  overpass retry https://overpass-api.de/api/interpreter HTTP Error 502: Bad Gateway
+20:33:03   streets batch 2/8: 8518 ways, 14105 total
+  overpass retry https://overpass-api.de/api/interpreter HTTP Error 502: Bad Gateway
+  overpass retry https://overpass-api.de/api/interpreter HTTP Error 502: Bad Gateway
+20:34:48   streets batch 3/8: 9733 ways, 21205 total
+  overpass retry https://overpass-api.de/api/interpreter HTTP Error 502: Bad Gateway
+20:35:51   streets batch 4/8: 8748 ways, 27318 total
+20:36:36   streets batch 5/8: 7872 ways, 33389 total
+20:37:32   streets batch 6/8: 9548 ways, 41138 total
+  overpass retry https://overpass-api.de/api/interpreter HTTP Error 502: Bad Gateway
+20:38:37   streets batch 7/8: 6699 ways, 46280 total
+20:39:15   streets batch 8/8: 1756 ways, 47962 total
+20:39:19 wrote base.json 2145 KB, 270 street tiles 1494 KB
+wrote map/ with 270 street tiles
 all done
