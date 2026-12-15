@@ -30,7 +30,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 #boot i{display:block;width:220px;height:6px;border-radius:3px;background:var(--rule);margin:18px auto 0;overflow:hidden}
 #boot i::after{content:'';display:block;height:100%;width:var(--p,8%);background:var(--ink);transition:width .3s}
 </style>
-<div id="boot"><div><svg viewBox="0 0 28 28" width="64" height="64" aria-hidden="true"><path d="M14 3l10 5.5L14 14 4 8.5z" fill="#d7263d"/><path d="M4 8.5L14 14v11L4 19.5z" fill="#f28c28"/><path d="M24 8.5L14 14v11l10-5.5z" fill="#12a0ae"/></svg><b>Isometro</b><p id="bootMsg">Loading the 3D engine…</p><i id="bootBar"></i></div></div>
+<div id="boot"><div><svg viewBox="0 0 28 28" width="64" height="64" aria-hidden="true"><path d="M14 3l10 5.5L14 14 4 8.5z" fill="#d7263d"/><path d="M4 8.5L14 14v11L4 19.5z" fill="#f28c28"/><path d="M24 8.5L14 14v11l10-5.5z" fill="#12a0ae"/></svg><b>Isometro</b><p id="bootMsg">Loading the 3D engine…</p><p style="font-size:14px">New York subway · Grand Central</p><i id="bootBar"></i></div></div>
 
 <canvas id="cv" aria-label="3D isometric city view"></canvas>
 <div id="fade" style="position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:3;transition:opacity .28s"></div>
@@ -58,7 +58,7 @@ body.mapping .top{display:none}
 </style>
 <header class="top">
  <div class="brand"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 3l10 5.5L14 14 4 8.5z" fill="#d7263d"/><path d="M4 8.5L14 14v11L4 19.5z" fill="#f28c28"/><path d="M24 8.5L14 14v11l10-5.5z" fill="#12a0ae"/></svg><span>Isometro</span></div>
- <button id="where" aria-label="Search for a destination"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Where to?</button>
+ <button id="where" aria-label="Search stations and places"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Station or place</button>
  <button id="tod" aria-label="Lighting"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>Auto</b></button>
 </header>
 
@@ -212,11 +212,11 @@ h3{font:700 19px/1.2 'Barlow Condensed',sans-serif;margin:14px 0 2px}
 </style>
 <style>@media(max-width:899px){body.mapping .dock{display:none}body.mapping .sheet{bottom:0;padding-bottom:var(--sb);max-height:min(46%,420px)}body.mapping .sheet.min{max-height:calc(118px + var(--sb))}}</style>
 <section class="sheet" id="sheet" aria-label="Details"><button id="grip" aria-label="Expand or collapse panel"></button><div id="sc"></div></section>
-<nav class="dock" aria-label="Travel modes">
- <button data-go="home" aria-pressed="true"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 1 1 13 0c0 5.3-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Here</button>
- <button data-go="subway" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="4"/><path d="M5 11h14M8.5 21l2-4M15.5 21l-2-4"/><circle cx="9" cy="14" r=".7"/><circle cx="15" cy="14" r=".7"/></svg>Subway</button>
- <button data-go="street" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M7 21v-3M17 21v-3"/><circle cx="8" cy="14.5" r=".8"/><circle cx="16" cy="14.5" r=".8"/></svg>Street</button>
- <button data-go="air" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M21 15.5v-2l-8-4.5V4a1 1 0 0 0-2 0v5L3 13.5v2l8-2.5V18l-2 1.5V21l3-1 3 1v-1.5L13 18v-5z"/></svg>Air</button>
+<nav class="dock" aria-label="Views">
+ <button data-go="home" aria-pressed="true"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 1 1 13 0c0 5.3-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Station</button>
+ <button data-go="street" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M4 21V9l5-3v15M9 21V4l7 3v14M16 21v-9l4 2v7M2 21h20"/></svg>Street</button>
+ <button data-go="subway" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="4"/><path d="M5 11h14M8.5 21l2-4M15.5 21l-2-4"/><circle cx="9" cy="14" r=".7"/><circle cx="15" cy="14" r=".7"/></svg>Platform</button>
+ <button data-go="map" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Map</button>
 </nav>
 
 <style>
@@ -228,9 +228,44 @@ h3{font:700 19px/1.2 'Barlow Condensed',sans-serif;margin:14px 0 2px}
 #qr{overflow-y:auto;background:var(--panel);border-radius:18px;padding:0 14px}
 #qr .row:first-child{border-top:0}
 </style>
-<div id="srch" hidden><div class="sbox"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Stations, stops, flights, helipads" autocomplete="off"><button id="qx">Cancel</button></div><div id="qr"></div></div>
+<div id="srch" hidden><div class="sbox"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Stations and places" autocomplete="off"><button id="qx">Cancel</button></div><div id="qr"></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<style>
+/* subway-app additions */
+.xi{width:26px;height:26px;flex:none;stroke:#00933c;stroke-width:2;fill:none}
+.hd .xi{width:34px;height:34px}
+.pd{width:12px;height:12px;border-radius:6px;flex:none;display:inline-block;margin:0 7px}
+.row.pr{padding:8px 0}.row.pr .et b{font-size:20px}
+.row .g small .bl{min-width:18px;height:18px;font-size:11px;vertical-align:-3px;margin-left:1px}
+.row .g small em{font-style:normal;color:#d9480f;font-weight:700}
+h3 .cnt{font:600 14px Barlow,sans-serif;color:var(--mute);margin-left:4px}
+.note.warn{color:#d9480f;font-weight:700}
+.note .bl{min-width:18px;height:18px;font-size:11px;vertical-align:-3px}
+.tipc{background:color-mix(in srgb,#1f6feb 10%,var(--panel));border-radius:12px;padding:10px 12px;margin:4px 0 10px}.tipc b{display:block}.tipc small{color:var(--mute);font-size:14px}
+details.rs summary{cursor:pointer;color:var(--acc);font-weight:600;font-size:14px;margin-top:3px;list-style:none}details.rs summary::-webkit-details-marker{display:none}details.rs summary::after{content:' ▾'}details.rs[open] summary::after{content:' ▴'}
+details.rs ol{margin:6px 0 2px;padding-left:18px;font-size:14px;color:var(--mute)}details.rs li{display:list-item;border:0;padding:1px 0}details.rs li.end{color:var(--ink);font-weight:700}
+.stops small.tm{font:600 13px Barlow,sans-serif;color:var(--mute);margin-left:6px}
+.stops li.skip{font-size:13px;color:var(--mute);padding:2px 0 2px 46px;position:relative;font-style:italic;line-height:1.3}
+.stops li.skip::before{content:'';position:absolute;left:16px;top:0;bottom:0;width:6px;background:var(--c);opacity:.35}
+.lb.pl{font-size:12px;padding:4px 8px;gap:0}.lb.pl i{width:8px;height:8px;border-radius:4px;margin-right:6px;flex:none}
+.lb.ex{background:#00933c;color:#fff;font-size:13px;z-index:3}.lb.ex::after{border-top-color:#00933c}.lb.ex .bl{box-shadow:0 0 0 1.5px #fff}
+#msvg .sn.cs .o{stroke:#00933c;stroke-width:14}#msvg .sn.cs .i{stroke-width:8}
+#msvg.sel .ln{opacity:.55}
+#msvg .sn.skip .o{stroke:var(--mute);stroke-width:7}#msvg .sn.skip .i{stroke-width:4.5}
+#msvg.pk .sn.skip{opacity:.7}
+#msvg .xm path{fill:none;stroke-linecap:square}#msvg .xm .h{stroke:transparent;stroke-width:22;pointer-events:stroke}
+#msvg .xm .o{stroke:#fff;stroke-width:12}#msvg .xm .i{stroke:#00933c;stroke-width:8}
+#msvg .xm.el .i{stroke:#1f6feb}#msvg .xm.hl .o{stroke:#00933c;stroke-width:18}#msvg .xm.hl .i{stroke:#fff;stroke-width:6}
+#msvg .xm{cursor:pointer}
+#msvg .pm path{fill:none;stroke-linecap:round;stroke-width:8}
+#msvg .pm text{fill:var(--mute);font-family:Barlow,sans-serif;font-weight:600;font-size:calc(var(--k)*11.5px);paint-order:stroke;stroke:var(--map);stroke-width:calc(var(--k)*3px);pointer-events:none}
+#msvg .pm.nt:not(.hl) text{display:none}
+#msvg .pm.hl path{stroke-width:14}#msvg .pm.hl text{fill:var(--ink);font-weight:700;font-size:calc(var(--k)*13px)}
+#msvg[data-z="1"] .pm:not(.hl) text,#msvg[data-z="2"] .pm:not(.hl) text,#msvg[data-z="3"] .pm:not(.hl){display:none}
+.hd.hs{display:block}.hd.hs .bls{display:flex;flex-wrap:wrap;gap:3px;margin:6px 0 2px}
+.row .g small.arr{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:3px;color:var(--ink);font-weight:600}.row .g small.arr span{display:inline-flex;align-items:center;gap:4px}
+</style>
 <script>{
 // ---------- core helpers ----------
 const $=(s,r=document)=>r.querySelector(s);
@@ -256,7 +291,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const HW=k=>k===0?9:7;
 const keep={get(k,d){try{const v=localStorage.getItem('isometro.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('isometro.'+k,JSON.stringify(v))}catch(e){}}};
 
-const state={sec:'home',env:'city',sub:'platform',sTab:'bus',aTab:'taxi',rTab:'subway',map:null,tod:keep.get('tod','auto'),busy:false,skip:false,P:null};
+const state={sec:'home',env:'city',sub:'platform',map:null,exit:null,tod:keep.get('tod','auto'),busy:false,skip:false,P:null};
 
 // ---------- icons ----------
 const IC={
@@ -275,6 +310,7 @@ const IC={
  dusk:'<path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 7v3M5.6 11.6L7 13M18.4 11.6L17 13"/>',
  auto:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
  play:'<path d="M7 5l12 7-12 7z"/>',
+ street:'<path d="M4 21V9l5-3v15M9 21V4l7 3v14M16 21v-9l4 2v7M2 21h20"/>',
  x:'<path d="M6 6l12 12M18 6L6 18"/>'
 };
 const ico=(k,s='')=>`<svg class="i" viewBox="0 0 24 24" ${s}>${IC[k]}</svg>`;
@@ -282,7 +318,7 @@ const bul=(id,c,sq,tc)=>`<span class="bl${sq?' sq':''}${id&&String(id).length>2?
 
 // ---------- New York data (MTA GTFS static, loaded from nyc.json) ----------
 let NYC=null;
-const ACC={home:null,subway:'#009952',street:'#0039a6',air:'#2d7ff9'};
+const ACC={home:null,subway:'#009952',street:'#1f6feb'};
 // map units: grid metres / 8 (grid = Manhattan street grid, x east along streets, z south along avenues)
 const MS=1/8;
 // New York local clock
@@ -298,24 +334,13 @@ const rn=r=>RNAME[r]||r;
 const rcol=r=>NYC.sub.routes[r]?NYC.sub.routes[r][0]:'#808183';
 const rtc=r=>NYC.sub.routes[r]?NYC.sub.routes[r][1]:'#fff';
 const rbul=r=>bul(rn(r),rcol(r),0,rtc(r));
-const bcol=r=>{const c=NYC.bus.routes[r];return c&&c[0]!=='#'?c[0]:'#0039a6';};
-const bbul=r=>bul(r.replace('+',''),r.endsWith('+')?'#1d6fb8':'#0039a6',1);
 // subway service for a given date
 function subSvc(date){const x=NYC.sub.svcx[date];if(x)return x;const d=dowOf(date);return d===6?'Saturday':d===0?'Sunday':'Weekday';}
-// bus services active on a date
-const _busAct={};
-function busActive(date){if(_busAct[date])return _busAct[date];const d=dowOf(date),bit=(d+6)%7,ex=NYC.bus.ex[date]||{},act=new Set();
- NYC.bus.cal.forEach(([sid,mask,s,e],i)=>{let on=mask[bit]==='1'&&(!s||date>=s)&&(!e||date<=e);if(ex[i]===1)on=true;if(ex[i]===2)on=false;if(on)act.add(i);});
- if(!act.size&&date!==refDate(date))return _busAct[date]=busActive(refDate(date));return _busAct[date]=act;}
-// a date in the data's reference week with the same weekday (used once the bundled timetable runs out)
-const REFWEEK='20261214';function refDate(date){return ymd(REFWEEK,(dowOf(date)+6)%7);}
-function lb(a,v){let lo=0,hi=a.length;while(lo<hi){const m=(lo+hi)>>1;if(a[m]<v)lo=m+1;else hi=m;}return lo;}
-// index: station -> [[pattern, position]]
-let SUBIDX=null,BUSIDX=null;
+// first index in sorted a with a[i]>=x
+function lb(a,x){let l=0,h=a.length;while(l<h){const m=(l+h)>>1;if(a[m]<x)l=m+1;else h=m;}return l;}
+let SUBIDX=null;
 function buildIdx(){
  SUBIDX=NYC.sub.st.map(()=>[]);NYC.sub.pats.forEach((p,pi)=>p.s.forEach((s,k)=>SUBIDX[s].push([pi,k])));
- BUSIDX=NYC.bus.stops.map(()=>[]);NYC.bus.pats.forEach((p,pi)=>p.s.forEach((s,k)=>BUSIDX[s].push([pi,k])));
- NYC.bus.tripsS={};for(const k in NYC.bus.trips)NYC.bus.tripsS[k]=NYC.bus.trips[k].map(a=>a[0]);
 }
 // service days that can have trips running now: [service starts (sorted), day offset seconds]
 function subDays(t){const n=nyNow(t),y=ymd(n.date,-1);return[[NYC.sub.trips[subSvc(n.date)],n.mid],[NYC.sub.trips[subSvc(y)],n.mid-86400]];}
@@ -324,35 +349,17 @@ function subArrivals(si,t,opt={}){
  for(const[tr,mid]of subDays(t))for(const[pi,k]of SUBIDX[si]){const p=NYC.sub.pats[pi];if(opt.r&&!opt.r.includes(p.r))continue;if(opt.d!=null&&p.d!==opt.d)continue;if(k===p.s.length-1&&!opt.end)continue;if(opt.to!=null&&p.s.indexOf(opt.to,k+1)<0)continue;
   const st=tr[pi];if(!st)continue;const o=p.o[k];let i=lb(st,t-mid-o-30);for(let c=0;c<n&&i<st.length;c++,i++)out.push({t:mid+st[i]+o,r:p.r,d:p.d,to:NYC.sub.st[p.s[p.s.length-1]][1],pi});}
  out.sort((a,b)=>a.t-b.t);return out;}
-function busArrivals(si,t,opt={}){
- const n=nyNow(t),out=[];
- for(const[date,mid]of[[n.date,n.mid],[ymd(n.date,-1),n.mid-86400]]){const act=busActive(date);
-  for(const[pi,k]of BUSIDX[si]){const p=NYC.bus.pats[pi];if(opt.r&&!opt.r.includes(p.r))continue;if(opt.d!=null&&p.d!==opt.d)continue;if(k===p.s.length-1)continue;if(opt.to!=null&&p.s.indexOf(opt.to,k+1)<0)continue;
-   const tl=NYC.bus.trips[pi],ss=NYC.bus.tripsS[pi];if(!tl)continue;const o=p.o[k];let i=lb(ss,t-mid-o-30),c=0;
-   for(;i<tl.length&&c<(opt.n||3);i++){if(!act.has(tl[i][1]))continue;out.push({t:mid+tl[i][0]+o,r:p.r,d:p.d,to:p.h,pi});c++;}}}
- out.sort((a,b)=>a.t-b.t);return out;}
-// all subway trains running now: {pi,k,f (0..1 between stop k and k+1, or dwell), s (elapsed)}
 function subRunning(t){const out=[];
  for(const[tr,mid]of subDays(t)){const s=t-mid;for(const pi in tr){const p=NYC.sub.pats[pi],st=tr[pi],L=p.o[p.o.length-1];let i=lb(st,s-L);for(;i<st.length&&st[i]<=s;i++){const e=s-st[i];out.push({pi:+pi,e});}}}
- return out;}
-function busRunning(t){const n=nyNow(t),out=[];
- for(const[date,mid]of[[n.date,n.mid],[ymd(n.date,-1),n.mid-86400]]){const act=busActive(date),s=t-mid;
-  for(const pi in NYC.bus.trips){const p=NYC.bus.pats[pi],tl=NYC.bus.trips[pi],ss=NYC.bus.tripsS[pi],L=p.o[p.o.length-1];let i=lb(ss,s-L);for(;i<tl.length&&tl[i][0]<=s;i++)if(act.has(tl[i][1]))out.push({pi:+pi,e:s-tl[i][0]});}}
  return out;}
 // where along a pattern a vehicle is after e seconds: {k, f} with a short dwell at each stop
 function patPos(p,e,dw=12){const o=p.o;let k=lb(o,e+1e-6)-1;if(k<0)k=0;if(k>=o.length-1)return{k:o.length-1,f:0};const a=o[k]+dw,b=o[k+1]-dw;return{k,f:e<a?0:e>b?1:smoother((e-a)/Math.max(1,b-a))};}
 function fmtEta(dt,D=0){if(dt<=0&&dt>-D)return'Boarding';if(dt<40)return'Due';return Math.round(dt/60)+' min';}
 const hm=m=>m<60?Math.round(m)+' min':Math.floor(m/60)+'h '+String(Math.round(m%60)).padStart(2,'0')+'m';
-const tidyHead=h=>h.replace(/^(Limited|Ltd|Select Bus)\s+/i,'').split(/\s+Via\s+/i)[0].replace(/\bU N\b/g,'UN').replace(/\s+Crosstown$/i,'').replace(/\s+/g,' ').trim();
+const tidyHead=h=>h.replace(/\s+/g,' ').trim();
 // lat/lon to grid metres (same projection as the data build)
 const LAT0=40.7527,LON0=-73.9772,KX=Math.cos(LAT0*PI/180)*111320,KY=110540,GA=29*PI/180;
 function ll2g(lat,lon){const E=(lon-LON0)*KX,N=(lat-LAT0)*KY;return[Math.round(E*Math.cos(GA)-N*Math.sin(GA)),Math.round(-(E*Math.sin(GA)+N*Math.cos(GA)))];}
-// Metro-North departures from Grand Central: [{t,line,c,to,track,no,dur}]
-let MNRD=null;
-function mnrDeps(t,n=6){const N=nyNow(t),M=NYC.mnr;if(!MNRD){MNRD={};for(const d of M.deps)(MNRD[d[0]]=MNRD[d[0]]||[]).push(d);}
- const out=[];for(const k of[-1,0,1]){const date=ymd(N.date,k),mid=N.mid+k*86400;const src=MNRD[date]||MNRD[refDate(date)]||[];
-  for(const d of src){const tt=mid+d[1];if(tt>=t-60)out.push({t:tt,line:M.lines[d[2]][0],c:M.lines[d[2]][1],to:M.heads[d[3]],track:d[4],no:d[5],dur:d[6]});}}
- out.sort((a,b)=>a.t-b.t);return out.slice(0,n);}
 
 // ---------- renderer & geometry helpers ----------
 T.ColorManagement.legacyMode=false;
@@ -1095,176 +1102,99 @@ function updateTrains(t){
   if(L.leaves){L.leaves.count=nd;L.leaves.instanceMatrix.needsUpdate=true;}}
 }
 
-// ---------- moving things: traffic on the real one-way grid, MTA buses from the timetable, aircraft ----------
-const TRAF={lanes:[],cars:[],ims:[]};
-const _m=new T.Matrix4();
-const TBOX=[-700,650,-560,640];
-function laneSegs(ax,c,a0,a1){// split a lane where it would pass through a landmark (Grand Central, MetLife, the library...)
- let segs=[[a0,a1]];for(const[x0,x1,z0,z1]of LMK){const hit=ax==='x'?(c>z0-2&&c<z1+2):(c>x0-2&&c<x1+2);if(!hit)continue;const b0=ax==='x'?x0-6:z0-6,b1=ax==='x'?x1+6:z1+6;
-  segs=segs.flatMap(([a,b])=>b<=b0||a>=b1?[[a,b]]:[[a,b0],[b1,b]].filter(([p,q])=>q-p>40));}
- return segs;}
-function buildTraffic(){
- seed=5151;const lanes=[];
- const avs=AV.filter(a=>a[1]>TBOX[0]&&a[1]<TBOX[1]),sts=[];for(let n=ST0+1;n<ST1;n++){const z=STZ(n);if(z>TBOX[2]&&z<TBOX[3])sts.push(n);}
- const zCross=sts.map(n=>[STZ(n),STW(n)/2]),xCross=avs.map(a=>[a[1],a[2]/2]);
- const add=(ax,c,dir,a0,a1,cr,sp)=>{for(const[a,b]of laneSegs(ax,c,a0,a1))lanes.push({ax,c,dir,min:a,max:b,cr:cr.filter(([p])=>p>a+8&&p<b-8),sp});};
- for(const[,X,w,d]of avs){
-  if(d==='B'){for(const o of[5,8.4]){add('z',X+o,-1,66,TBOX[3],zCross,130);add('z',X+o,-1,TBOX[2],-132,zCross,130);add('z',X-o,1,66,TBOX[3],zCross,130);add('z',X-o,1,TBOX[2],-132,zCross,130);}}
-  else{const dir=d==='N'?-1:1,os=w>26?[-5,-1.6,1.8]:[-3.4,0];for(const o of os)add('z',X+o,dir,TBOX[2],TBOX[3],zCross,125);}}
- for(const n of sts){const Z=STZ(n);
-  if(STW(n)>20){for(const o of[3.7,7.1]){add('x',Z+o,1,TBOX[0],TBOX[1],xCross,160);add('x',Z-o,-1,TBOX[0],TBOX[1],xCross,160);}}
-  else{const dir=n%2===0?1:-1;for(const o of[-1.7,1.7])add('x',Z+o,dir,TBOX[0],TBOX[1],xCross,230);}}
- const cols=['#f2f2f0','#f2f2f0','#d9dcdf','#a7adb3','#5d6369','#2a2e33','#16181b','#16181b','#1f3a5f','#7a1f24','#2f4f6a','#f2b705','#f2b705','#f2b705','#f2b705'];
- const cars=[];
- lanes.forEach(L=>{L.cars=[];const len=L.max-L.min,n=Math.max(1,Math.round(len/L.sp));for(let i=0;i<n;i++){const col=pick(cols);const c={L,s:L.min+len*(i+rnd()*.6)/n,v:R(4,8),vmax:R(8,12.5),col,cab:col==='#f2b705'};L.cars.push(c);cars.push(c);}});
- TRAF.lanes=lanes;TRAF.cars=cars;
- const ex=(pts,d)=>{const g=new T.ExtrudeGeometry(wingShape(pts),{depth:d,bevelEnabled:false});g.translate(0,0,-d/2);return g;};
- const body=ex([[-2.25,.32],[2.25,.32],[2.3,.62],[2.12,.92],[1.25,1.0],[-1.6,1.0],[-2.2,.95],[-2.3,.6]],1.76);
- const cab=ex([[-1.55,.98],[1.24,.98],[.6,1.47],[-1.0,1.47]],1.66);
- const roofG=ex([[-.99,1.45],[.58,1.45],[.54,1.53],[-.95,1.53]],1.68);
- const wh=[];for(const x of[-1.35,1.38])for(const z of[-.84,.84]){const c=new T.CylinderGeometry(.34,.34,.24,7);c.rotateX(PI/2);c.translate(x,.34,z);wh.push(c);}
- const und=mergeGeos(wh);
- const hl=new T.BoxGeometry(.1,.16,1.4);hl.translate(2.3,.78,0);const tl=new T.BoxGeometry(.1,.16,1.5);tl.translate(-2.32,.84,0);
- const sign=new T.BoxGeometry(.8,.28,.3);sign.translate(-.2,1.67,0);
- const n=cars.length;
- MAT.head=new T.MeshBasicMaterial({color:'#fff6e0'});MAT.tail=new T.MeshBasicMaterial({color:'#ff2a1a'});MAT.taxiSign=new T.MeshStandardMaterial({color:'#f4f1e6',emissive:'#fff6d8',emissiveIntensity:0,roughness:.4});
- const paint=std({color:'#ffffff',roughness:.3,metalness:.5});
- const ib=new T.InstancedMesh(body,paint,n),ic=new T.InstancedMesh(cab,std({color:'#141b22',roughness:.06,metalness:.7}),n),ir=new T.InstancedMesh(roofG,paint,n),iu=new T.InstancedMesh(und,MAT.rubber,n),ih=new T.InstancedMesh(hl,MAT.head,n),it=new T.InstancedMesh(tl,MAT.tail,n);
- const nt=cars.filter(c=>c.cab).length,is=new T.InstancedMesh(sign,MAT.taxiSign,Math.max(1,nt));
- const col=new T.Color();cars.forEach((c,i)=>{col.set(c.col);ib.setColorAt(i,col);ir.setColorAt(i,col);});
- for(const im of[ib,ic,ir,iu,ih,it,is]){im.instanceMatrix.setUsage(T.DynamicDrawUsage);deco.add(im);}
- ib.castShadow=true;ib.receiveShadow=true;
- TRAF.ims=[ib,ic,ir,iu,ih,it];TRAF.sign=is;TRAF.lights=[ih,it];TRAF.geo={paint,glass:ic.material};
+// ---------- station exits, nearby places and the street view at an exit ----------
+// exits: MTA Subway Entrances and Exits 2024 · places: NYC CommonPlace (both bundled in nyc.json)
+const EXT={types:['Stairs','Elevator','Escalator','Building entrance','Passage through a building','Station house','Ramp','Stairs and escalator','Stairs and ramp','Underpass','Walkway','Overpass','Stairs, ramp and walkway'],
+ short:['Stairs','Elevator','Escalator','Building','Passage','Station house','Ramp','Stairs + escalator','Stairs + ramp','Underpass','Walkway','Overpass','Stairs + ramp']};
+const PCAT={2:['School','#6b5bd6'],3:['Culture','#d6338a'],4:['Park','#2f9e44'],7:['Business & hotels','#b5651d'],8:['Government','#5f6b73'],9:['Worship','#8a6d3b'],10:['Health','#e03131'],13:['Landmark','#1f6feb']};
+const PW={13:1.25,3:1.15,4:.9,7:.9,10:.95,2:.7,9:.7,8:.6};
+let PIDX=null;const PCELL=150;
+function buildPlaces(){PIDX=new Map();(NYC.near?NYC.near.poi:[]).forEach((p,i)=>{const k=Math.floor(p[0]/PCELL)+','+Math.floor(p[1]/PCELL);let a=PIDX.get(k);if(!a)PIDX.set(k,a=[]);a.push(i);});}
+// places near a point, best first (landmarks and culture float up a little)
+function placesNear(x,z,r=250,n=8){const out=[],P=NYC.near?NYC.near.poi:[],c=Math.ceil(r/PCELL),cx=Math.floor(x/PCELL),cz=Math.floor(z/PCELL);
+ for(let i=cx-c;i<=cx+c;i++)for(let j=cz-c;j<=cz+c;j++)for(const k of PIDX.get(i+','+j)||[]){const p=P[k],d=Math.hypot(p[0]-x,p[1]-z);if(d<=r)out.push({i:k,x:p[0],z:p[1],n:p[2],c:p[3],d,s:(d+25)/(PW[p[3]]||.6)});}
+ out.sort((a,b)=>a.s-b.s);return out.slice(0,n);}
+// ---------- naming a spot on the Manhattan grid ----------
+const MAV=[[-2011,'11 Av','West End Av',null],[-1731,'10 Av','Amsterdam Av','Amsterdam Av'],[-1451,'9 Av','Columbus Av',null],[-1171,'8 Av','Central Park West','Frederick Douglass Blvd'],[-898,'7 Av',null,'Adam Clayton Powell Jr Blvd'],[-624,'6 Av',null,'Malcolm X Blvd'],[-315,'5 Av','5 Av','5 Av'],[-160,'Madison Av','Madison Av','Madison Av'],[-5,'Park Av','Park Av','Park Av'],[154,'Lexington Av','Lexington Av','Lexington Av'],[309,'3 Av','3 Av','3 Av'],[538,'2 Av','2 Av','2 Av'],[767,'1 Av','1 Av','1 Av'],[990,null,'York Av',null]];
+const stZ=n=>76-(n-42)*80.47,stN=z=>Math.round(42-(z-76)/80.47);
+let BWY=null;
+function broadway(){if(BWY)return BWY;const ids=['112','113','114','115','116','117','118','119','120','121','122','123','124','125','126','127','R17','R18','R19','R20','R21','R22','R23','R24','R25','R26','R27'];
+ const pts=ids.map(id=>NYC.sub.st[STIDX[id]]).filter(Boolean).map(s=>[s[2],s[3]]).sort((a,b)=>a[1]-b[1]);return BWY=polyInfo(pts);}
+const WIDE=new Set([14,23,34,42,57,72,79,86,96,110,116,125,135,145,155]);
+function nextAv(x,dir,zone){let best=null;for(const a of MAV){const nm=a[zone];if(!nm)continue;if((a[0]-x)*dir>20&&(!best||Math.abs(a[0]-x)<Math.abs(best[0]-x)))best=[a[0],nm];}return best?best[1]:null;}
+function gridSpot(x,z){
+ if(z>stZ(14)+40||z<stZ(155)-40||x<-2300||x>1200)return null;
+ const n=stN(z),Z=stZ(n),zone=n<59?1:n<110?2:3;
+ let av=null,ad=1e9;for(const a of MAV){const nm=a[zone];if(!nm)continue;const d=Math.abs(x-a[0]);if(d<ad){ad=d;av={x:a[0],n:nm};}}
+ const bw=polyProj(broadway(),x,z);if(bw.d<ad&&bw.d<45){const q=polyAt(broadway(),bw.u);av={x:q.x,n:'Broadway'};ad=bw.d;}
+ if(!av)return null;
+ const ew=x>-315?'E':'W',st=`${ew} ${n} St`,dz=z-Z,dx=x-av.x,sw=WIDE.has(n)?15:9;
+ const ns=dz<0?'N':'S',ewc=dx>0?'E':'W';
+ if(Math.abs(dz)<sw+16&&ad<24)return{t:`${ns}${ewc} corner of ${st} & ${av.n}`};
+ if(Math.abs(dz)<sw+16){const n2=nextAv(av.x,dx>0?1:-1,zone);return{t:`${st}, ${dz<0?'north':'south'} side${n2?`, between ${dx>0?av.n:n2} & ${dx>0?n2:av.n}`:''}`};}
+ if(ad<24){const s2=dz<0?n+1:n-1;return{t:`${av.n}, ${dx>0?'east':'west'} side, between ${Math.min(n,s2)} & ${Math.max(n,s2)} Sts`};}
+ return{t:`Mid-block off ${st}, near ${av.n}`};}
+// compass direction (true north outside Manhattan, the grid's "uptown" inside it)
+function compass(dx,dz,grid){let E,N;if(grid){E=dx;N=-dz;}else{const c=Math.cos(29*PI/180),s=Math.sin(29*PI/180);E=dx*c-dz*s;N=-dx*s-dz*c;}
+ const a=(Math.atan2(E,N)*180/PI+360)%360;return['North','Northeast','East','Southeast','South','Southwest','West','Northwest'][Math.round(a/45)%8];}
+// ---------- exits ----------
+let EXITS=null;// complex id -> [{x,z,t,f,sid,cid,i}]
+function buildExits(){EXITS={};const ex=NYC.near?NYC.near.ex:{};for(const cid in ex)EXITS[cid]=ex[cid].map((e,i)=>({x:e[0],z:e[1],t:e[2],f:e[3],sid:e[4],cid,i}));}
+const cidOf=id=>(NYC.sub.meta[id]||[id])[0];
+let CPX=null;
+function complexStops(cid){if(!CPX){CPX={};for(const s of NYC.sub.st)(CPX[cidOf(s[0])]=CPX[cidOf(s[0])]||[]).push(s[0]);}return CPX[cid]||[];}
+function complexName(cid){const c={};for(const id of complexStops(cid)){const n=NYC.sub.st[STIDX[id]][1];c[n]=(c[n]||0)+1;}return Object.keys(c).sort((a,b)=>c[b]-c[a]||a.length-b.length)[0]||'';}
+const grpR=r=>({'6X':'6','7X':'7','FX':'F'})[r]||r;
+function stopRoutes(id){const m=NYC.sub.meta[id];const s=NYC.sub.st[STIDX[id]];const g=((s&&s[4])||'').split(' ').filter(Boolean);const sh=g.find(r=>r==='GS'||r==='FS'||r==='H');
+ const rs=((m&&m[5])||(s&&s[4])||'').split(' ').filter(Boolean).map(r=>r==='S'?(sh||'GS'):r);return[...new Set(rs.map(grpR))];}
+function complexRoutes(cid){const o=[];for(const id of complexStops(cid))for(const r of stopRoutes(id))if(!o.includes(r))o.push(r);return o.sort((a,b)=>SUBORDER.indexOf(a)-SUBORDER.indexOf(b));}
+function exitInfo(e){if(e.desc)return e;const s=NYC.sub.st[STIDX[e.sid]]||NYC.sub.st[STIDX[complexStops(e.cid)[0]]];
+ const man=(NYC.sub.meta[e.sid]||[])[3]==='M',g=man?gridSpot(e.x,e.z):null;
+ const pl=placesNear(e.x,e.z,180,4);e.near=pl;
+ const bld=(e.t===3||e.t===4||e.t===5)?placesNear(e.x,e.z,45,4).find(p=>p.c===13||p.c===7||p.c===3):null;
+ e.title=g?g.t:`${compass(e.x-s[2],e.z-s[3],man)} side of the station`;
+ if(!g&&pl[0]&&pl[0].d<120)e.title+=`, by ${pl[0].n}`;
+ e.kind=EXT.types[e.t]||'Entrance';e.short=EXT.short[e.t]||'Entrance';e.bld=bld?bld.n:null;
+ e.only=e.f===1?'Entry only':e.f===2?'Exit only':'';e.desc=1;e.rs=stopRoutes(e.sid);e.in3d=IN3D(e.x,e.z);return e;}
+function exitsFor(cid,x,z){const a=(EXITS[cid]||[]).map(exitInfo);if(x!=null)a.sort((p,q)=>Math.hypot(p.x-x,p.z-z)-Math.hypot(q.x-x,q.z-z));return a;}
+// one row per distinct exit description ("2 entrances" when several share it)
+function groupExits(a){const m=new Map();for(const e of a){const k=e.title+'|'+e.t+'|'+e.f+'|'+e.rs.join();const g=m.get(k);if(g)g.n++;else m.set(k,{e,n:1});}return[...m.values()];}
+const walkMin=d=>Math.max(1,Math.round(d*1.3/80));
+// the detailed 3D Midtown model (about 30th to 61st St)
+const IN3D=(x,z)=>x>-1300&&x<shoreX(z)-20&&z>-1440&&z<1030;
+// ---------- 3D exit markers: green globes on posts, plus a railed stairwell for stair entrances ----------
+let EXM=null;
+function buildExitMarkers(){
+ const list=[];for(const cid in EXITS)for(const e of EXITS[cid])if(IN3D(e.x,e.z))list.push(e);
+ const post=new T.CylinderGeometry(.05,.07,2.7,6);post.translate(0,1.35,0);const glb=new T.SphereGeometry(.24,12,8);glb.translate(0,2.85,0);
+ const pit=new T.BoxGeometry(1.6,.04,4.4);pit.translate(0,.28,0);const rail=new T.BoxGeometry(.06,.95,4.4);rail.translate(0,.75,0);
+ const np=list.length*2,ip=new T.InstancedMesh(post,MAT.dark,np),ig=new T.InstancedMesh(glb,MAT.globe,np),ipit=new T.InstancedMesh(pit,MAT.dark,Math.max(1,list.length)),ir=new T.InstancedMesh(rail,MAT.railG||MAT.dark,Math.max(1,list.length*2));
+ const m=new T.Matrix4(),q=new T.Quaternion(),s=new T.Vector3(1,1,1),p=new T.Vector3(),o=new T.Matrix4();let k=0,kr=0,kp=0;
+ for(const e of list){// line the stairwell up with the nearest street or avenue
+  const n=stN(e.z),dz=Math.abs(e.z-stZ(n));let ad=1e9;for(const a of AV)ad=Math.min(ad,Math.abs(e.x-a[1]));
+  const ang=ad<dz?0:PI/2;q.setFromAxisAngle(V(0,1,0),ang);
+  const bld=e.t===3||e.t===4||e.t===5;
+  for(const sd of[-1,1]){p.set(e.x,0,e.z).add(V(sd*(bld?.6:1),0,bld?0:-2.2).applyQuaternion(q));m.compose(p,q,s);ip.setMatrixAt(k,m);ig.setMatrixAt(k,m);k++;}
+  if(!bld&&e.t!==1){p.set(e.x,0,e.z);m.compose(p,q,s);ipit.setMatrixAt(kp++,m);for(const sd of[-1,1]){o.makeTranslation(sd*.83,0,0);m.compose(p,q,s).multiply(o);ir.setMatrixAt(kr++,m);}}}
+ ip.count=ig.count=k;ipit.count=kp;ir.count=kr;for(const im of[ip,ig,ipit,ir]){im.frustumCulled=false;city.add(im);}
+ const ring=new T.Mesh(new T.RingGeometry(2.4,3.2,40),new T.MeshBasicMaterial({color:'#1f6feb',transparent:true,opacity:.9,depthWrite:false}));ring.rotation.x=-PI/2;ring.position.y=.32;ring.visible=false;ring.renderOrder=2;city.add(ring);
+ EXM={list,ring};
 }
-// parked cars along the curbs of the side streets (simple shapes, no shadows)
-function buildParked(){
- seed=6161;const spots=[];
- for(let n=ST0+1;n<ST1;n++){const Z=STZ(n);if(STW(n)>20||Math.abs(Z-40)>430)continue;
-  for(const sd of[-1,1]){const z=Z+sd*7.7;for(let x=-560;x<560;x+=6.2){if(Math.hypot(x-20,z-40)>430||rnd()>.55)continue;if(AV.some(a=>Math.abs(x-a[1])<a[2]/2+9))continue;if(LMK.some(([a,b,c,d])=>x>a-6&&x<b+6&&z>c-4&&z<d+4))continue;if(blocked(x,z))continue;spots.push([x,z,sd>0?0:PI]);}}}
- const body=new T.BoxGeometry(4.4,.72,1.74);body.translate(0,.62,0);const cab=new T.ExtrudeGeometry(wingShape([[-1.5,0],[1.2,0],[.6,.5],[-1,.5]]),{depth:1.6,bevelEnabled:false});cab.translate(0,.98,-.8);
- const cols=['#f2f2f0','#d9dcdf','#a7adb3','#5d6369','#2a2e33','#16181b','#1f3a5f','#7a1f24','#2f4f6a','#c9b26b'];
- const ib=new T.InstancedMesh(body,std({color:'#ffffff',roughness:.35,metalness:.45}),spots.length),ic=new T.InstancedMesh(cab,TRAF.geo.glass,spots.length);
- const col=new T.Color();spots.forEach(([x,z,a],i)=>{_m.makeRotationY(a);_m.setPosition(x,0,z);ib.setMatrixAt(i,_m);ic.setMatrixAt(i,_m);col.set(pick(cols));ib.setColorAt(i,col);});
- ib.receiveShadow=true;deco.add(ib,ic);
+// ---------- street view at an exit ----------
+const STLAB=[];let EXLAB=null;
+function streetLabels(){EXLAB=addLabel('',null,['street'],'ex');for(let i=0;i<9;i++){const L=addLabel('',null,['street'],'pl');L.avoid=true;STLAB.push(L);}}
+function setStreetTarget(e){
+ state.exit=e;const pl=placesNear(e.x,e.z,240,9);
+ STLAB.forEach((L,i)=>{const p=pl[i];L.p=p?V(p.x,p.c===13?30:12,p.z):null;L.w=0;if(p)L.el.innerHTML=`<i style="background:${(PCAT[p.c]||PCAT[13])[1]}"></i>${esc(p.n)}`;});
+ if(EXLAB){EXLAB.p=V(e.x,4.4,e.z);EXLAB.el.innerHTML=(e.rs||[]).slice(0,6).map(r=>rbul(r==='S'?'GS':r)).join('')+esc(e.short||'Station');}
+ if(EXM){EXM.ring.position.set(e.x,.32,e.z);EXM.ring.visible=true;}
 }
-function lightPhase(t){const u=t%30;return{ns:u<11?'g':u<14?'y':'r',ew:(u>=15&&u<26)?'g':(u>=26&&u<29)?'y':'r'};}
-function stopAhead(L,s){let best=null;for(const[p,hw]of L.cr){const st=p-L.dir*(hw+3.6),d=(st-s)*L.dir;if(d>-1&&(best===null||d<best))best=d;}return best;}
-const SIGC={g:'#3dff7a',y:'#ffb020',r:'#ff3030'};
-function updateTraffic(dt,t){
- const ph=lightPhase(t);
- for(const L of TRAF.lanes){const cs=L.cars,len=L.max-L.min,sig=L.ax==='x'?ph.ew:ph.ns;
-  cs.sort((a,b)=>(a.s-b.s)*L.dir);
-  for(let i=0;i<cs.length;i++){const c=cs[i],nx=cs[(i+1)%cs.length];let gap=cs.length>1?(nx.s-c.s)*L.dir:len;if(gap<=0)gap+=len;gap-=6;
-   let tg=Math.min(c.vmax,Math.max(0,gap*.7));
-   if(sig!=='g'){const d=stopAhead(L,c.s);if(d!==null){const dd=d-2.4;if(dd>-.5&&dd<55&&!(sig==='y'&&dd<9))tg=Math.min(tg,Math.max(0,dd*.55));}}
-   c.v+=(tg-c.v)*Math.min(1,dt*(tg<c.v?4:1.4));c.s+=L.dir*c.v*dt;
-   if(c.s>L.max)c.s-=len;else if(c.s<L.min)c.s+=len;}}
- let si=0;
- TRAF.cars.forEach((c,i)=>{const L=c.L;let x,z,a;if(L.ax==='x'){x=c.s;z=L.c;a=L.dir>0?0:PI;}else{x=L.c;z=c.s;a=L.dir<0?PI/2:-PI/2;}_m.makeRotationY(a);_m.setPosition(x,0,z);for(const im of TRAF.ims)im.setMatrixAt(i,_m);if(c.cab)TRAF.sign.setMatrixAt(si++,_m);});
- for(const im of TRAF.ims)im.instanceMatrix.needsUpdate=true;TRAF.sign.instanceMatrix.needsUpdate=true;
- MAT.sigNS.emissive.set(SIGC[ph.ns]);MAT.sigEW.emissive.set(SIGC[ph.ew]);
-}
-
-// ---------- MTA buses (positions from the bus timetable) ----------
-const BUS3={lines:{},pool:[],mats:{},vis:[]};
-// project stops onto a route polyline in order
-function projSeq(P,pts){let u0=-1e9;return pts.map(([x,z])=>{let best=null;for(const s of P.seg){if(s.u0+s.l<u0-30)continue;const t=clamp((x-s.ax)*s.dx+(z-s.az)*s.dz,0,s.l),d=Math.hypot(s.ax+s.dx*t-x,s.az+s.dz*t-z);if(!best||d<best[0]-1)best=[d,s.u0+t];}if(!best||best[0]>90)return null;u0=best[1];return best[1];});}
-function buildBuses(){
- const B=NYC.bus;
- for(const ln of B.lines){const pts=ln.p.map(q=>Array.isArray(q)?q:[B.stops[q][2],B.stops[q][3]]);BUS3.lines[ln.r+'|'+ln.d]={P:polyInfo(pts)};}
- B.pats.forEach(p=>{const L=BUS3.lines[p.r+'|'+p.d];if(!L)return;p.L=L;p.u=projSeq(L.P,p.s.map(si=>[B.stops[si][2],B.stops[si][3]]));});
- const geo=new T.BoxGeometry(12.2,3.05,2.6),wheel=new T.CylinderGeometry(.52,.52,.36,10),ac=new T.BoxGeometry(3,.42,2.1);wheel.rotateX(PI/2);
- const roof=std({color:'#e9ebec',roughness:.5});
- for(const r in B.routes){const tx=busTex('#0039a6',r,B.routes[r][1].split(' - ')[0]);
-  const mk=(t,e)=>std({map:t[0],emissiveMap:t[1],emissive:'#ffffff',emissiveIntensity:e,roughness:.4,metalness:.15});
-  const side=mk(tx.side,0),front=mk(tx.front,1),rear=mk(tx.rear,1);(MAT.busSides=MAT.busSides||[]).push(side);BUS3.mats[r]=[front,rear,roof,MAT.rubber,side,side];}
- for(let i=0;i<34;i++){const g=new T.Group();const m=new T.Mesh(geo,BUS3.mats[Object.keys(B.routes)[0]]);m.position.y=2.07;m.castShadow=true;g.add(m);g.userData.body=m;
-  for(const x of[-4.1,3.6])for(const z of[-1.17,1.17]){const w=new T.Mesh(wheel,MAT.rubber);w.position.set(x,.52,z);g.add(w);}
-  const a=new T.Mesh(ac,roof);a.position.set(-1,3.8,0);g.add(a);g.visible=false;deco.add(g);BUS3.pool.push(g);}
-}
-// keep buses in the curb lane of the avenue or street they run along
-function busSnap(x,z,dx,dz){
- if(Math.abs(dz)>.8){let best=null;for(const a of AV)if(Math.abs(a[1]-x)<a[2]/2+14&&(!best||Math.abs(a[1]-x)<Math.abs(best[1]-x)))best=a;if(best)return[best[1]-Math.sign(dz)*(best[2]/2-2.3),z];}
- if(Math.abs(dx)>.8){const n=Math.round(42-(z-76)/80.47),Z=STZ(n);if(Math.abs(Z-z)<24)return[x,Z+Math.sign(dx)*(STW(n)/2-2.3)];}
- return[x+(-dz)*3,z+dx*3];}
-function busAt(p,e){if(!p.L)return null;const ps=patPos(p,e,16),k=ps.k,u1=p.u[k],u2=p.u[Math.min(k+1,p.u.length-1)];if(u1==null||u2==null)return null;
- const u=lerp(u1,u2,ps.f),q=polyAt(p.L.P,u),[x,z]=busSnap(q.x,q.z,q.dx,q.dz);return{x,z,dx:q.dx,dz:q.dz,stop:ps.f===0||ps.f===1};}
-function updateBuses(t,dt){
- BUS3.vis.length=0;let n=0;const run=busRunning(t);
- for(const r of run){const p=NYC.bus.pats[r.pi],b=busAt(p,r.e);if(!b)continue;if(b.x<-1290||b.x>shoreX(b.z)-30||b.z<-1450||b.z>1040)continue;if(n>=BUS3.pool.length)break;
-  const g=BUS3.pool[n++];g.visible=true;if(g.userData.r!==p.r){g.userData.r=p.r;g.userData.body.material=BUS3.mats[p.r];}
-  const yaw=Math.atan2(-b.dz,b.dx);
-  g.position.set(b.x,0,b.z);g.rotation.y=yaw;g.userData.pi=r.pi;g.userData.e=r.e;
-  BUS3.vis.push({g,r:p.r,d:p.d,pi:r.pi,e:r.e,to:p.h});}
- for(;n<BUS3.pool.length;n++)BUS3.pool[n].visible=false;
-}
-
-// ---------- aircraft ----------
-function wingShape(pts){const s=new T.Shape();s.moveTo(pts[0][0],pts[0][1]);for(const p of pts.slice(1))s.lineTo(p[0],p[1]);s.closePath();return s;}
-let PLANEG=null;
-function makePlane(tail){
- if(!PLANEG){
-  const wg=new T.ExtrudeGeometry(wingShape([[0,0],[16.5,7.5],[16.5,9.6],[0,8.2]]),{depth:.45,bevelEnabled:false});wg.rotateX(PI/2);
-  const hg=new T.ExtrudeGeometry(wingShape([[0,0],[7,4],[7,5.6],[0,4.6]]),{depth:.3,bevelEnabled:false});hg.rotateX(PI/2);
-  const fg=new T.ExtrudeGeometry(wingShape([[0,0],[5.5,8.5],[8.6,8.5],[8.2,0]]),{depth:.4,bevelEnabled:false});fg.rotateY(-PI/2);
-  const eg=new T.CylinderGeometry(1.15,1,4.6,16);eg.rotateX(PI/2);
-  PLANEG={wg,hg,fg,eg,fus:new T.CylinderGeometry(2,2,30,20),nose:new T.SphereGeometry(2,20,14),tl:new T.ConeGeometry(2,9,20),win:new T.BoxGeometry(.06,.32,24),leg:new T.CylinderGeometry(.2,.2,1.8,6),tyre:new T.BoxGeometry(.6,.9,.9)};
- }
- const P=PLANEG,g=new T.Group(),W=MAT.planeW,tc=std({color:tail,roughness:.45,metalness:.2,side:T.DoubleSide});
- const add=(geo,mat,x,y,z,f)=>{const m=new T.Mesh(geo,mat);m.position.set(x,y,z);if(f)f(m);m.castShadow=true;g.add(m);return m;};
- add(P.fus,W,0,0,0,m=>m.rotation.x=PI/2);add(P.nose,W,0,0,-15,m=>m.scale.set(1,1,2.3));add(P.tl,W,0,.4,19.4,m=>m.rotation.x=PI/2);
- add(P.wg,MAT.planeG,1.6,-1.1,-4);add(P.wg,MAT.planeG,-1.6,-1.1,-4,m=>m.scale.x=-1);
- add(P.hg,MAT.planeG,1,.7,14.5);add(P.hg,MAT.planeG,-1,.7,14.5,m=>m.scale.x=-1);
- add(P.fg,tc,.2,1.6,11.5);add(P.eg,tc,6.3,-2.3,-3);add(P.eg,tc,-6.3,-2.3,-3);
- add(P.win,MAT.dark,2.0,.55,-1);add(P.win,MAT.dark,-2.0,.55,-1);
- const gear=new T.Group();for(const[x,z]of[[0,-11],[2.6,0],[-2.6,0]]){const l=new T.Mesh(P.leg,MAT.dark);l.position.set(x,-2.4,z);const t=new T.Mesh(P.tyre,MAT.rubber);t.position.set(x,-3.0,z);gear.add(l,t);}
- g.add(gear);g.userData.gear=gear;return g;
-}
-const AIR={planes:[],helis:[]};
-// grid positions of the New York heliports and airports
-const AIRP={e34:[1016,752],dmh:[415,6279],w30:[-2291,1068],lga:[6315,-6559],jfk:[20655,2630],ewr:[-11165,14176]};
-function toward(a,b,d){const A=AIRP[a],B=AIRP[b],dx=B[0]-A[0],dz=B[1]-A[1],l=Math.hypot(dx,dz);return[A[0]+dx/l*d,A[1]+dz/l*d];}
-function buildAircraft(){
- AIR.lga=makePlane('#d7263d');deco.add(AIR.lga);
- AIR.high=makePlane('#2f62d8');AIR.high.userData.gear.visible=false;deco.add(AIR.high);
- const heli=c=>{const g=new T.Group(),m=std({color:c,roughness:.35,metalness:.4});
-  const b=new T.Mesh(new T.SphereGeometry(1.6,18,12),m);b.scale.set(1,1,1.7);b.castShadow=true;
-  const w=new T.Mesh(new T.SphereGeometry(1.1,16,10),std({color:'#16222c',roughness:.05,metalness:.7}));w.position.set(0,.35,-1.6);w.scale.set(1.15,.9,1.1);
-  const boom=new T.Mesh(new T.CylinderGeometry(.18,.32,6.5,8),m);boom.rotation.x=PI/2;boom.position.set(0,.35,4.7);boom.castShadow=true;
-  const fin=new T.Mesh(new T.BoxGeometry(.15,1.5,.9),m);fin.position.set(0,1,7.8);
-  const rotor=new T.Group();rotor.position.y=2.0;rotor.add(new T.Mesh(new T.BoxGeometry(11,.06,.32),MAT.dark),new T.Mesh(new T.BoxGeometry(.32,.06,11),MAT.dark));
-  g.add(b,w,boom,fin,rotor);for(const x of[-1.1,1.1]){const s=new T.Mesh(new T.BoxGeometry(.15,.15,4.2),MAT.dark);s.position.set(x,-1.75,0);g.add(s);}
-  g.userData.rot=[rotor];return g;};
- const evtol=()=>{const g=new T.Group();const b=new T.Mesh(new T.SphereGeometry(1.3,18,12),MAT.planeW);b.scale.set(1,.8,2);b.castShadow=true;
-  const w=new T.Mesh(new T.SphereGeometry(.9,16,10),std({color:'#16222c',roughness:.05,metalness:.7}));w.position.set(0,.3,-1.5);
-  g.add(b,w);const arm=new T.Mesh(new T.BoxGeometry(8,.2,.35),MAT.dark);arm.position.y=.9;g.add(arm);const arm2=new T.Mesh(new T.BoxGeometry(.35,.2,6),MAT.dark);arm2.position.y=.9;g.add(arm2);
-  const rots=[];for(const[x,z]of[[-4,0],[4,0],[0,-3],[0,3]]){const r=new T.Group();r.position.set(x,1.05,z);r.add(new T.Mesh(new T.BoxGeometry(3,.04,.22),MAT.dark),new T.Mesh(new T.BoxGeometry(.22,.04,3),MAT.dark));g.add(r);rots.push(r);}
-  g.userData.rot=rots;return g;};
- const P=PADS.e34,pad=[P.x,P.y,P.z],up=h=>[P.x,P.y+h,P.z];
- const far=(b,d,h)=>{const[x,z]=toward('e34',b,d);return[x,h,z];};
- // keyframes [time, x, y, z]; the shuttle helicopters fly the East 34 St heliport <-> airport hops
- AIR.helis=[
-  {id:'jfk',v:heli('#1b2733'),C:900,off:0,k:[[0,...pad],[150,...pad],[168,...up(45)],[200,...far('jfk',900,180)],[260,...far('jfk',4200,300)],[620,...far('jfk',4200,300)],[690,...far('jfk',900,180)],[722,...up(40)],[745,...pad],[900,...pad]]},
-  {id:'ewr',v:evtol(),C:1200,off:300,k:[[0,...pad],[200,...pad],[216,...up(50)],[250,...far('ewr',700,190)],[330,...far('ewr',4400,320)],[900,...far('ewr',4400,320)],[980,...far('ewr',700,190)],[1015,...up(40)],[1036,...pad],[1200,...pad]]},
-  {id:'tour',v:heli('#c8202f'),C:520,off:100,k:[[0,1150,260,3400],[90,1180,250,900],[150,1300,250,-1200],[200,1600,260,-3000],[520,1600,260,-3000]],hideAfter:200}];
- AIR.helis.forEach(h=>deco.add(h.v));
- seed=3131;AIR.clouds=new T.Group();
- for(let i=0;i<46;i++){const s=new T.Sprite(MAT.cloud);const k=R(240,520);s.scale.set(k,k*.5,1);s.position.set(R(-1800,3600),R(620,820),R(-2200,2200));AIR.clouds.add(s);}
- AIR.clouds.visible=false;scene.add(AIR.clouds);
-}
-function keyAt(K,u){let i=0;while(i<K.length-2&&u>K[i+1][0])i++;const a=K[i],b=K[i+1],f=clamp((u-a[0])/((b[0]-a[0])||1),0,1),e=smooth(f);
- return{x:lerp(a[1],b[1],e),y:lerp(a[2],b[2],e),z:lerp(a[3],b[3],e),dx:b[1]-a[1],dz:b[3]-a[3],moving:Math.hypot(b[1]-a[1],b[2]-a[2],b[3]-a[3])>1};}
-function heliState(H,t){const u=((t+H.off)%H.C+H.C)%H.C;const s=keyAt(H.k,u);s.u=u;return s;}
-function updateAir(t,dt){
- // LaGuardia arrival over Queens, descending toward the field
- {const C=150,u=((t%C)+C)%C/100,mv=AIR.lga;if(u<1){const A=[1900,760,4300],B=[6315,40,-6559],x=lerp(A[0],B[0],u),z=lerp(A[2],B[2],u),y=lerp(A[1],B[1],Math.pow(u,1.15));mv.visible=u<.8;mv.position.set(x,y,z);mv.rotation.set(-.03,Math.atan2(-(B[0]-A[0]),-(B[2]-A[2])),0,'YXZ');mv.userData.gear.visible=u>.45;}else mv.visible=false;}
- {const hu=((t%110)+110)%110/110,h=AIR.high;h.position.set(lerp(-3600,4200,hu),1150,lerp(2400,-2600,hu));h.rotation.set(0,Math.atan2(-7800,5000),0);}
- for(const H of AIR.helis){const s=heliState(H,t);const d=Math.hypot(s.x-20,s.z-40);H.v.visible=d<5200&&!(H.hideAfter&&s.u>H.hideAfter);
-  if(s.moving){const yaw=Math.atan2(-s.dx,-s.dz);H.yaw=H.yaw==null?yaw:H.yaw+angD(yaw,H.yaw)*Math.min(1,dt*2);}
-  H.v.position.set(s.x,s.y+1.95,s.z);H.v.rotation.set(s.moving&&s.y>P0y(H)+20?-.12:0,H.yaw||0,0,'YXZ');H.fly=s.y>PADS.e34.y+.5||s.moving;
-  for(const r of H.v.userData.rot)r.rotation.y+=dt*(H.fly?42:H.idle?6:0);}
-}
-const P0y=H=>PADS.e34.y;
+// camera across the street from the exit, looking back at it
+function streetPose(e){
+ const n=stN(e.z),Z=stZ(n),dz=e.z-Z,sw=WIDE.has(n)?15:9;let av=null,ad=1e9;for(const a of AV){const d=Math.abs(e.x-a[1]);if(d<ad){ad=d;av=a;}}
+ let p;if(Math.abs(dz)<sw+20||!av){const sd=Math.sign(dz)||1;p=[e.x-30,9,Z-sd*(sw+2)];}
+ else{const sd=Math.sign(e.x-av[1])||1;p=[av[1]-sd*(av[2]/2+2),9,e.z+30];}
+ return{kind:'orbit',p,l:[e.x,6,e.z],f:54,o:{rmin:14,rmax:260}};}
 
 // ---------- light, sky, time of day ----------
 const hemi=new T.HemisphereLight(0xffffff,0x444444,.6);scene.add(hemi);
@@ -1318,9 +1248,7 @@ function applyTod(){
  MAT.lampHead.emissiveIntensity=P.lamps*3;MAT.pool.opacity=P.lamps*.5;MAT.poolMesh.visible=P.lamps>.05;
  MAT.ksign.emissiveIntensity=.15+P.win*.9;MAT.ad.emissiveIntensity=.2+P.win*1.1;MAT.globe.emissiveIntensity=.4+P.win*2.4;
  MAT.gcm.forEach(m=>m.emissiveIntensity=P.win*1.1);MAT.chrysler.emissiveIntensity=P.win*.5;MAT.crown.emissiveIntensity=P.win*1.6;MAT.esbTop.emissiveIntensity=P.win*2.2;MAT.un.emissiveIntensity=P.win*.6;
- (MAT.billMeshes||[]).forEach(m=>m.visible=true);if(MAT.taxiSign)MAT.taxiSign.emissiveIntensity=P.win*1.6;
- (MAT.busSides||[]).forEach(m=>m.emissiveIntensity=P.win*.9);
- TRAF.lights.forEach(m=>m.visible=P.lamps>.3);
+ (MAT.billMeshes||[]).forEach(m=>m.visible=true);
  MAT.cloud.color.set(P.cloud);
  const ic=$('#tod');const k=state.tod==='auto'?(alt>6?'sun':alt>-6?'dusk':'moon'):{day:'sun',sunset:'dusk',night:'moon'}[state.tod];
  ic.innerHTML=ico(k)+`<b>${state.tod==='auto'?'Live':state.tod==='day'?'Day':state.tod==='sunset'?'Sunset':'Night'}</b>`;
@@ -1427,26 +1355,18 @@ function addLabel(html,pos,secs,cls=''){const el=document.createElement('div');e
 const trainLabs=[];
 function buildLabels(){
  const L16='style="width:16px;height:16px"';
- addLabel('You',YOU.clone().setY(2.6),['home','street'],'you');
+ addLabel('You',YOU.clone().setY(2.6),['home'],'you');
  addLabel(['4','5','6','7','GS'].map(rbul).join('')+'Grand Central-42 St',V(70,36,93.2),['home']);
- addLabel(bbul('M42')+'E 42 St & Park Av',V(26,6,93.3),['street']);
- addLabel(['M1','M2','M3','M4'].map(bbul).join('')+'Madison Av',V(-147,5,1),['street']);
- addLabel(['M101','M102','M103'].map(bbul).join('')+'Lexington Av',V(166,5,152),['street']);
- addLabel('Grand Central Terminal',V(-5,52,-30),['home','air']);addLabel('Chrysler Building',V(183,330,35),['home','air']);addLabel('One Vanderbilt',V(-116,440,24),['air']);
- addLabel('Empire State Building',V(-396,460,758),['air']);addLabel('United Nations',V(851,175,-47),['air']);
- addLabel(ico('heli',L16)+'E 34 St Heliport',V(PADS.e34.x,14,PADS.e34.z),['air']);
- addLabel(ico('air',L16)+'LaGuardia · LGA',V(AIRP.lga[0],60,AIRP.lga[1]),['air']);addLabel(ico('air',L16)+'JFK',V(AIRP.jfk[0],60,AIRP.jfk[1]),['air']);
- addLabel('Long Island City',V(2350,40,300),['air']);addLabel('Roosevelt Island',V(1380,30,-1100),['air']);
+ addLabel('Grand Central Terminal',V(-5,52,-30),['home']);addLabel('Chrysler Building',V(183,330,35),['home']);
+ streetLabels();
  for(const Ln of UND.lines)for(const st of Ln.stations){if(!st.g)continue;const p=st.g.position;if(Math.hypot(p.x-40,p.z-60)>900)continue;const rs=NYC.sub.st[st.i][4].split(' ').filter(r=>!/X$/.test(r));addLabel(rs.map(rbul).join('')+esc(st.name),V(p.x,Ln.y+10,p.z),['xray']);}
  for(let i=0;i<10;i++){const L=addLabel('',V(),['xray'],'tr');L.dyn=true;trainLabs.push(L);}
  TRIPLAB=addLabel('',null,[],'you tlab');
 }
 let TRIPLAB=null;const _up=new T.Vector3(0,3.4,0);
-function setTripLabel(){if(!TRIPLAB)return;const T0=state.trip;TRIPLAB.el.innerHTML=T0?(T0.kind==='taxi'?ico('heli','style="width:16px;height:16px"')+'Your flight':T0.kind==='bus'?'Your bus':'Your train'):'';}
+function setTripLabel(){if(!TRIPLAB)return;const T0=state.trip;TRIPLAB.el.innerHTML=T0?'Your train':'';}
 function tripPos(){const T0=state.trip;if(!T0||state.map||!T0.live)return null;const t=nowS(),e=t-T0.t0;
  if(T0.kind==='train'&&state.sec==='subway'){const v=UND.vis.find(v=>v.pi===T0.pi&&Math.abs(v.e-e)<3);return v?v.p.clone().add(_up):null;}
- if(T0.kind==='bus'&&(state.sec==='street'||state.sec==='home')){const v=BUS3.vis.find(v=>v.pi===T0.pi&&Math.abs(v.e-e)<3);return v?v.g.position.clone().setY(5.6):null;}
- if(T0.kind==='taxi'&&state.sec==='air'&&T0.heli>=0)return AIR.helis[T0.heli].v.position.clone().add(_up);
  return null;}
 const _pv=new T.Vector3();
 function updateLabels(t){
@@ -1454,8 +1374,12 @@ function updateLabels(t){
  const W=innerWidth,H=innerHeight,hide=!!anim||state.busy;
  const vv=key==='xray'?UND.vis.filter(v=>Math.hypot(v.p.x-40,v.p.z-60)<700).slice(0,trainLabs.length):[];trainLabs.forEach((L,i)=>{const v=vv[i];L.p=v?v.p:null;if(v&&L.key!==v.pi+'|'+v.r){L.key=v.pi+'|'+v.r;L.el.innerHTML=rbul(v.r)+'to '+esc(tidyHead(v.to));}});
  if(TRIPLAB){TRIPLAB.p=tripPos();TRIPLAB.secs=TRIPLAB.p?[key]:[];}
+ const boxes=[];
  for(const L of LABS){let on=!!(!hide&&L.p&&L.secs.includes(key));
-  if(on){_pv.copy(L.p).project(camera);on=_pv.z<1&&Math.abs(_pv.x)<1.1&&Math.abs(_pv.y)<1.1;if(on){const x=(_pv.x*.5+.5)*W,y=(-_pv.y*.5+.5)*H;L.el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,calc(-100% - 6px))`;}}
+  if(on){_pv.copy(L.p).project(camera);on=_pv.z<1&&Math.abs(_pv.x)<1.1&&Math.abs(_pv.y)<1.1;if(on){const x=(_pv.x*.5+.5)*W,y=(-_pv.y*.5+.5)*H;
+   if(L.avoid){if(!L.w){L.w=L.el.offsetWidth||120;L.h=L.el.offsetHeight||26;}const r=[x-L.w/2-3,y-L.h-9,x+L.w/2+3,y-3];if(boxes.some(b=>r[0]<b[2]&&r[2]>b[0]&&r[1]<b[3]&&r[3]>b[1]))on=false;else boxes.push(r);}
+   else if(L.on||L.el.classList.contains('ex')){const w=L.el.offsetWidth||80;boxes.push([x-w/2,y-34,x+w/2,y]);}
+   if(on)L.el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,calc(-100% - 6px))`;}}
   if(on!==L.on){L.on=on;L.el.classList.toggle('v',on);}}
 }
 
@@ -1472,12 +1396,15 @@ function setEnv(e){
 }
 const linePt=(u,l,y)=>{const L=UND.gc.L,q=polyAt(L.P,u);return[q.x+(-q.dz)*l,L.y+y,q.z+q.dx*l];};
 const hp=(u,l,y)=>{const p=hallPt(u,l,y);return[p.x,p.y,p.z];};
+// your station: Grand Central-42 St (complex 610)
+const HERE={cid:'610',name:'Grand Central-42 St'};
+let DEFEXIT=null;
+function defaultExit(){if(DEFEXIT)return DEFEXIT;const ex=exitsFor(HERE.cid,YOU.x,YOU.z);DEFEXIT=ex.find(e=>e.t===0)||ex[0]||{x:68.5,z:93.15,t:0,f:3,sid:'631',cid:HERE.cid,title:'E 42 St stairs',kind:'Stairs',short:'Stairs',rs:['4','5','6'],near:[],desc:1};return DEFEXIT;}
 const VIEW={
  home:()=>{const P=isoPose([20,0,40],1,innerWidth<600?190:265);return{kind:'pan',p:P.p,l:P.l,f:14,o:{rmin:P.r*.35,rmax:P.r*2.2,bounds:[-1100,900,-1300,900]}};},
  xray:()=>{const P=isoPose([40,-18,60],1,innerWidth<600?300:400);return{kind:'pan',p:P.p,l:P.l,f:14,o:{rmin:P.r*.4,rmax:P.r*2,bounds:[-700,700,-900,700]}};},
  platform:()=>({kind:'look',p:hp(42,8.6,2.95),l:hp(-12,8.1,2.4),f:64}),
- street:()=>({kind:'orbit',p:[-62,9,86],l:[90,20,70],f:50,o:{rmin:25,rmax:300}}),
- air:()=>({kind:'orbit',p:[1640,330,1700],l:[640,60,330],f:46,o:{rmin:500,rmax:3000}})
+ street:()=>streetPose(state.exit||defaultExit())
 };
 function settle(v){setCam(v.kind,v.p,v.l,v.f,v.o||{});}
 function curView(){return VIEW[state.sec==='subway'?(state.env==='xray'?'xray':'platform'):state.sec]();}
@@ -1487,7 +1414,7 @@ function setDock(sec){$$('.dock button').forEach(b=>b.setAttribute('aria-pressed
 
 // down the E 42 St stairs, through the Lexington Av tunnel, onto the uptown platform
 async function dive(){
- AIR.clouds.visible=false;setFade(false);
+ setFade(false);
  await fly([{p:[-60,120,84],l:[60,0,90],f:40,t:.26},{p:[22,14,85],l:[64,1,92],f:48,t:.5},{p:[54,1.95,93.15],l:[64,.6,93.15],f:52,t:.64},{p:[63,1.2,93.15],l:[70,-3,93.15],f:58,t:.78},{p:[68,-2.2,93.15],l:[76,-6.5,93.15],f:60,t:.89},{p:[72,-4.9,93.15],l:[80,-8.6,93.15],f:62,t:1}],4.2);
  await fade(1,260);
  setEnv('under');const u0=UND.gc.u;
@@ -1496,160 +1423,136 @@ async function dive(){
  fade(0,340);await f2;settle(VIEW.platform());
 }
 async function surface(){await fade(1,240);setEnv('city');camera.position.set(66,-.6,93.15);look.set(55,2,93.15);camera.lookAt(look);camera.fov=55;await fade(0,260);}
-async function toStreet(){AIR.clouds.visible=false;setFade(false);const v=VIEW.street(),hi=camera.position.y>150;
- await fly([hi?{p:[-120,150,90],l:[40,0,80],f:34,t:.38}:{p:[-20,40,84],l:[40,8,76],f:40,t:.38},{p:[-90,18,84],l:[60,14,74],f:46,t:.74},{p:v.p,l:v.l,f:v.f,t:1}],3.4);settle(v);}
-async function toAir(){const v=VIEW.air();setFade(false);
- await fly([{p:[60,260,260],l:[60,0,60],f:26,t:.2},{p:[300,520,700],l:[900,560,300],f:52,t:.46},{p:[1100,460,1500],l:[800,200,500],f:50,t:.72},{p:v.p,l:v.l,f:v.f,t:1}],4.8,[{at:.1,fn:()=>{AIR.clouds.visible=true;}}]);settle(v);}
+// fly to street level at an exit: rise a little, glide over, drop in across the street
+async function toStreet(){setFade(false);const e=state.exit||defaultExit(),v=VIEW.street(),c=camera.position,far=Math.hypot(c.x-e.x,c.z-e.z);
+ const mid=[(c.x+e.x)/2,Math.max(90,Math.min(260,far*.35)),(c.z+e.z)/2+40];
+ const keys=far>120?[{p:mid,l:[e.x,0,e.z],f:40,t:.45},{p:[v.p[0]*.6+e.x*.4,26,v.p[2]*.6+e.z*.4],l:v.l,f:48,t:.8},{p:v.p,l:v.l,f:v.f,t:1}]:[{p:[v.p[0],v.p[1]+10,v.p[2]],l:v.l,f:50,t:.5},{p:v.p,l:v.l,f:v.f,t:1}];
+ await fly(keys,far>120?3.2:1.6);settle(v);}
 async function toHome(){const v=VIEW.home(),low=camera.position.y<70;
- await fly(low?[{p:[60,70,170],l:[30,0,60],f:30,t:.35},{p:v.p,l:v.l,f:v.f,t:1}]:[{p:v.p,l:v.l,f:v.f,t:1}],low?2.6:2.3,[{at:.6,fn:()=>{AIR.clouds.visible=false;setFade(true);}}]);settle(v);}
+ await fly(low?[{p:[60,70,170],l:[30,0,60],f:30,t:.35},{p:v.p,l:v.l,f:v.f,t:1}]:[{p:v.p,l:v.l,f:v.f,t:1}],low?2.6:2.3,[{at:.6,fn:()=>setFade(true)}]);settle(v);}
 async function toNetwork(){const v=VIEW.xray();
  await fly([{p:hp(30,8.6,6),l:hp(-20,8,2),f:55,t:.16},{p:[90,60,200],l:[40,-15,60],f:40,t:.5},{p:v.p,l:v.l,f:v.f,t:1}],3,[{at:.2,fn:()=>setEnv('xray')}]);settle(v);}
 async function toPlatform(){
  await fly([{p:[90,40,190],l:[60,-15,70],f:40,t:.45},{p:hp(64,8.6,5),l:hp(10,8.4,2.5),f:52,t:.82},{p:hp(42,8.6,2.95),l:hp(-12,8.1,2.4),f:64,t:1}],3,[{at:.66,fn:()=>setEnv('under')}]);settle(VIEW.platform());}
 
-const CAPS={home:['Back to your block','Grand Central · E 42 St & Park Av'],subway:['Heading underground','Grand Central-42 St · 4 5 6 7 S'],street:['Down to street level','E 42 St & Park Av · M42 crosstown'],air:['Up over Midtown','E 34 St Heliport · LGA · JFK · EWR']};
-async function go(sec){
+function capFor(sec){if(sec==='street'){const e=state.exit||defaultExit();return['Up to the street',e.title||'Station exit'];}return{home:['Back to your station','Grand Central-42 St'],subway:['Heading underground','Grand Central-42 St · 4 5 6 7 S']}[sec];}
+async function go(sec,force){
+ if(sec==='map'){openMap();return;}
  if(state.busy)return;
  if(state.map)await closeMap(true);
  state.busy=true;state.skip=false;
- const same=sec===state.sec;
+ const same=sec===state.sec&&!force;
  setDock(sec);setAccent(sec);
- if(!same)caption(...CAPS[sec]);
- state.sec=sec;if(sec==='subway'&&!same)state.sub='platform';
+ if(sec==='street')setStreetTarget(state.exit||defaultExit());
+ if(!same)caption(...capFor(sec));
+ const from=state.sec;state.sec=sec;if(sec==='subway'&&from!=='subway')state.sub='platform';
  renderSheet();
  try{
   if(same){const v=curView();await fly([{p:v.p,l:v.l,f:v.f,t:1}],1.2);settle(v);}
   else{
    if(state.env==='under'&&sec!=='subway')await surface();
    if(state.env==='xray'&&sec!=='subway')setEnv('city');
-   if(sec==='subway'){if(state.env==='xray')await toPlatform();else await dive();}
-   else if(sec==='street')await toStreet();else if(sec==='air')await toAir();else await toHome();
+   if(sec==='subway'){if(state.env==='xray')await toPlatform();else if(state.env!=='under')await dive();}
+   else if(sec==='street')await toStreet();else await toHome();
   }
  }finally{caption(null);state.busy=false;state.skip=false;renderSheet();}
 }
+// show the street around one exit (from the station sheet, the map, or the exits list)
+async function goExit(e){exitInfo(e);if(!e.in3d&&e.in3d!==undefined){return;}state.exit=e;if(state.sec==='street'&&!state.map&&!state.busy){setStreetTarget(e);caption('Next exit',e.title);state.busy=true;renderSheet();try{await toStreet();}finally{caption(null);state.busy=false;}}else await go('street',true);}
 async function setSub(v){
  if(state.busy||state.sec!=='subway'||v===state.sub)return;
  state.busy=true;state.sub=v;renderSheet();caption(v==='network'?'Seeing through the streets':'Back down to the platform',v==='network'?'Scheduled trains under Midtown':'Grand Central-42 St · uptown 4 5 6');
  try{if(v==='network')await toNetwork();else await toPlatform();}finally{caption(null);state.busy=false;state.skip=false;renderSheet();}
 }
 
-// ---------- places, stops and travel estimates ----------
-const PLACES=[['Times Square',40.7580,-73.9855],['Empire State Building',40.7484,-73.9857],['Rockefeller Center',40.7587,-73.9787],['Central Park',40.7644,-73.9737],['MoMA',40.7614,-73.9776],['Union Square',40.7359,-73.9906],['Hudson Yards',40.7536,-74.0021],['One World Trade Center',40.7127,-74.0134],['Brooklyn Bridge',40.7061,-73.9969],['The Met',40.7794,-73.9632]];
-const gm=(lat,lon)=>{const[x,z]=ll2g(lat,lon);return Math.abs(x-YOU.x)+Math.abs(z-YOU.z);};
-function trafficF(){const n=nyNow(),h=n.sec/3600,wk=n.dow>0&&n.dow<6;return wk&&((h>=7&&h<10)||(h>=16&&h<19))?1.5:(h>=22||h<6)?.75:1.15;}
-function trafficNote(){const f=trafficF();return f>1.3?'Rush hour · heavy traffic in Midtown':f>1?'Moderate traffic in Midtown':'Light traffic';}
-function modeMin(k,m){return k==='drive'?4+m/250*trafficF():k==='bike'?m/230+2:m/80;}
-const AIRDRIVE={lga:[22,'Grand Central Pkwy'],jfk:[38,'Queens-Midtown Tunnel'],ewr:[36,'Lincoln Tunnel']};
-let STOPS=null;
-function nearStop(x,z,r){let best=-1,bd=1e9;NYC.bus.stops.forEach((s,i)=>{if(!BUSIDX[i].some(([pi])=>NYC.bus.pats[pi].r===r))return;const d=Math.hypot(s[2]-x,s[3]-z);if(d<bd){bd=d;best=i;}});return best;}
-function initStops(){
- const S=[['M42 eastbound','To the UN · this corner',34,85,['M42']],['M42 westbound','To 12 Av · across 42 St',11,68,['M42']],['Madison Av northbound','Madison Av & E 42 St',-150,1,['M1','M2','M3','M4']],['5 Av southbound','5 Av & 42 St',-318,94,['M1','M2','M3','M4','M5','M55']],['Lexington Av southbound','Lexington Av & E 42 St',149,152,['M101','M102','M103']],['3 Av northbound','3 Av & E 43 St',314,30,['M101','M102','M103']]];
- STOPS=S.map(([n,sub,x,z,rs])=>{const si=nearStop(x,z,rs[0]),s=NYC.bus.stops[si];return{n,sub,si,rs:rs.filter(r=>BUSIDX[si].some(([pi])=>NYC.bus.pats[pi].r===r)),walk:Math.max(1,Math.round((Math.abs(s[2]-YOU.x)+Math.abs(s[3]-YOU.z))/80))};});
-}
+// ---------- next trains ----------
 // GTFS direction of a station's trains whose next stop is nb
 function dirTo(id,nb){const i=STIDX[id],j=STIDX[nb];for(const[pi,k]of SUBIDX[i]){const p=NYC.sub.pats[pi];if(p.s[k+1]===j)return p.d;}return 0;}
 let SUBROWS=null;
 function initSubRows(){SUBROWS=[
- {st:'631',d:UPD,rs:['4','5','6','6X'],t:'Uptown & The Bronx',s:'Lexington Av · uptown platforms'},
- {st:'631',d:1-UPD,rs:['4','5','6','6X'],t:'Downtown & Brooklyn',s:'Lexington Av · downtown platforms'},
+ {st:'631',d:UPD,rs:['4','5','6','6X'],t:'Uptown & The Bronx',s:'Lexington Av · uptown platform'},
+ {st:'631',d:1-UPD,rs:['4','5','6','6X'],t:'Downtown & Brooklyn',s:'Lexington Av · downtown platform'},
  {st:'723',d:dirTo('723','721'),rs:['7','7X'],t:'Queens · Flushing',s:'7 platform · lower level'},
  {st:'723',d:dirTo('723','724'),rs:['7','7X'],t:'34 St-Hudson Yards',s:'7 platform · lower level'},
- {st:'901',d:dirTo('901','902'),rs:['GS'],t:'Times Sq-42 St',s:'Shuttle · track 4'}];}
+ {st:'901',d:dirTo('901','902'),rs:['GS'],t:'Times Sq-42 St',s:'Shuttle platform'}];}
+function nextSub(R,t,n=3){return subArrivals(STIDX[R.st],t-20,{d:R.d,r:R.rs,n}).filter(o=>o.t>t-24);}
+const thenTxt=(a,t)=>a.length>1?'then '+a.slice(1,3).map(o=>Math.max(1,Math.round((o.t-t)/60))).join(', ')+' min':'';
+function trainRows(){return SUBROWS.map((R,i)=>`<div class="row"><span class="bls" data-sab="${i}">${rbul(R.rs[0])}</span><div class="g"><b>${esc(R.t)}</b><small data-sah2="${i}">${esc(R.s)}</small></div><div class="et"><b data-sa="${i}"></b><small data-sa2="${i}"></small></div></div>`).join('');}
+
+// ---------- exits & places rows (shared with the map) ----------
+const XI={stairs:'<path d="M3 20h5v-5h5v-5h5V5h3"/>',elev:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 9l3-3 3 3M9 15l3 3 3-3"/>',esc:'<path d="M3 19h4l9-12h5"/><path d="M3 19v-3h3l9-12h6v3"/>',bldg:'<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M10 21v-5h4v5"/>'};
+const xIco=e=>`<svg class="i xi" viewBox="0 0 24 24">${XI[e.t===1?'elev':e.t===2||e.t===7?'esc':e.t===3||e.t===4||e.t===5?'bldg':'stairs']}</svg>`;
+function exitRow(e,ref,act='exit',n=1){exitInfo(e);const d=ref?Math.hypot(e.x-ref.x,e.z-ref.z):null;
+ return`<button class="row xr" data-act="${act}" data-v="${e.cid}|${e.i}">${xIco(e)}<span class="g"><b>${esc(e.title)}</b><small>${n>1?n+' × ':''}${esc(e.kind)}${e.bld?' · '+esc(e.bld):''}${e.only?' · <em>'+e.only+'</em>':''} · for ${e.rs.slice(0,6).map(r=>rbul(r==='S'?'GS':r)).join('')}</small></span>${d!=null?`<span class="et"><b>${walkMin(d)} min</b><small>walk</small></span>`:''}</button>`;}
+function placeRow(p,ref){const c=PCAT[p.c]||PCAT[13];const d=ref?Math.hypot(p.x-ref.x,p.z-ref.z):p.d;return`<div class="row pr"><i class="pd" style="background:${c[1]}"></i><span class="g"><b>${esc(p.n)}</b><small>${c[0]}</small></span><span class="et"><b>${d<60?'here':walkMin(d)+' min'}</b><small>${d<60?'':'walk'}</small></span></div>`;}
+const exitById=v=>{const[c,i]=v.split('|');return(EXITS[c]||[])[+i];};
 
 // ---------- sheets ----------
-function nextSub(R,t,n=3){return subArrivals(STIDX[R.st],t-20,{d:R.d,r:R.rs,n}).filter(o=>o.t>t-24);}
-function homeSheet(t){const m=mnrDeps(t,1)[0];
- return`<div class="hd"><div><h2>Grand Central</h2><p class="sub">E 42 St &amp; Park Av · Midtown Manhattan</p></div></div>
- <p class="note">Scheduled times from MTA timetables (${esc(NYC.v.replace('MTA GTFS static ',''))}) · not live tracking</p>
- <button class="card" data-act="go" data-v="subway"><span class="ic" style="--c:${ACC.subway}">${ico('subway')}</span><span class="g"><b>Grand Central-42 St ${['4','5','6','7','GS'].map(rbul).join('')}</b><small>1 min walk · stairs on E 42 St</small></span><span class="et"><b data-sa="0"></b><small data-sah="0"></small></span></button>
- <button class="card" data-act="go" data-v="street"><span class="ic" style="--c:${ACC.street}">${ico('bus')}</span><span class="g"><b>E 42 St &amp; Park Av ${bbul('M42')}</b><small>This corner · crosstown to the UN</small></span><span class="et"><b data-ba="0|M42"></b><small>M42 to the UN</small></span></button>
- ${m?`<button class="card" data-act="go" data-v="subway"><span class="ic" style="--c:${m.c}">${ico('subway')}</span><span class="g"><b>Metro-North · Grand Central Terminal</b><small>${esc(m.line)} Line to ${esc(m.to)}${m.track?' · Track '+esc(m.track):''}</small></span><span class="et"><b>${clock(m.t)}</b><small>next train</small></span></button>`:''}
- <button class="card" data-act="go" data-v="air"><span class="ic" style="--c:${ACC.air}">${ico('air')}</span><span class="g"><b>E 34 St Heliport &amp; airports</b><small>LGA · JFK · EWR · how to get there</small></span><span class="et"><b>${clock(taxiDeps(NETS.taxi.lines[0],t,1)[0])}</b><small>sample JFK shuttle</small></span></button>`;}
-function subSheet(t){
- const row=(R,i)=>`<div class="row"><span class="bls" data-sab="${i}">${rbul(R.rs[0])}</span><div class="g"><b>${esc(R.t)}</b><small data-sah2="${i}">${esc(R.s)}</small></div><div class="et"><b data-sa="${i}"></b><small data-sa2="${i}"></small></div></div>`;
- const mn=mnrDeps(t,6);
- return`<div class="hd"><div class="bls">${['4','5','6','7','GS'].map(rbul).join('')}</div><div><h2>Grand Central-42 St</h2><p class="sub">Lexington Av, Flushing and Shuttle platforms</p></div></div>
- <div class="seg"><button data-act="sub" data-v="platform" aria-pressed="${state.sub==='platform'}">${ico('subway','style="width:18px;height:18px"')}Platform</button><button data-act="sub" data-v="network" aria-pressed="${state.sub==='network'}">${ico('layers','style="width:18px;height:18px"')}Underground</button></div>
- ${SUBROWS.map(row).join('')}
+let showAllEx=false;
+function homeSheet(t){
+ const ex=groupExits(exitsFor(HERE.cid,YOU.x,YOU.z)),pl=placesNear(-5,40,320,6);
+ return`<div class="hd hs"><div><h2>${HERE.name}</h2><div class="bls">${complexRoutes(HERE.cid).map(r=>rbul(r==='S'?'GS':r)).join('')}</div><p class="sub">Your nearest station · E 42 St &amp; Park Av</p></div></div>
+ ${trainRows()}
  <p class="note">Scheduled times from the MTA subway timetable · not live</p>
- <h3>Metro-North from Grand Central Terminal</h3><div data-mnr>${mnrRows(mn)}</div>
- <button class="pri" data-act="map">${ico('map')}Subway map &amp; routes</button>`;}
-function mnrRows(mn){return mn.length?mn.map(m=>`<div class="fl"><span class="tm">${clock(m.t)}</span><span class="g"><b>${esc(m.to)}</b><small><i class="mn" style="--c:${m.c}"></i>${esc(m.line)} Line · train ${esc(m.no)}</small></span><span class="s">${m.track?`<span class="chip">Track ${esc(m.track)}</span>`:''}</span></div>`).join(''):'<p class="note">No more departures in the bundled timetable</p>';}
+ <h3>Exits <small class="cnt">${(EXITS[HERE.cid]||[]).length}</small></h3>${(showAllEx?ex:ex.slice(0,5)).map(g=>exitRow(g.e,YOU,'exit',g.n)).join('')}
+ ${ex.length>5?`<button class="sec" data-act="allex">${showAllEx?'Show fewer':'Show all exits'}</button>`:''}
+ <h3>Around the station</h3>${pl.map(p=>placeRow(p,YOU)).join('')}
+ <div class="two"><button class="pri" data-act="go" data-v="subway">${ico('subway')}Platform</button><button class="sec" data-act="go" data-v="map">${ico('map','style="width:18px;height:18px"')} Subway map</button></div>`;}
 function streetSheet(t){
- const tabs=[['bus','Bus'],['drive','Drive'],['bike','Bike'],['walk','Walk']];
- let h=`<div class="hd"><div class="bls">${bbul('M42')}</div><div><h2>E 42 St &amp; Park Av</h2><p class="sub">Buses within a few minutes' walk</p></div></div><div class="seg">${tabs.map(([k,l])=>`<button data-act="stab" data-v="${k}" aria-pressed="${state.sTab===k}">${l}</button>`).join('')}</div>`;
- if(state.sTab==='bus'){
-  STOPS.forEach((S,i)=>{h+=`<h3 class="sth">${esc(S.n)} <small>${esc(S.sub)} · ${S.walk} min walk</small></h3>`;
-   S.rs.forEach(r=>{h+=`<div class="row">${bbul(r)}<div class="g"><b data-bh="${i}|${r}">${esc(NYC.bus.routes[r][1])}</b><small>${esc(NYC.bus.routes[r][2])}</small></div><div class="et"><b data-ba="${i}|${r}"></b><small data-ba2="${i}|${r}"></small></div></div>`;});});
-  h+=`<p class="note">Scheduled times from the MTA bus timetable · not live</p>`;
- }else{
-  const m=state.sTab;
-  h+=`<p class="note">${m==='drive'?trafficNote():m==='bike'?'Citi Bike docks on Park Av and Lexington Av':'Step-free routes along the avenues'}</p>`+PLACES.map(([n,la,lo])=>{const d=gm(la,lo),mm=modeMin(m,d);return`<div class="row">${ico(m==='drive'?'car':m)}<div class="g"><b>${esc(n)}</b><small>${(d/1609).toFixed(1)} mi${m==='drive'?' · city streets':''}</small></div><div class="et"><b>${hm(mm)}</b><small>arrive ${clock(t+mm*60)}</small></div></div>`;}).join('');
-  if(m==='drive')h+=Object.entries(AIRDRIVE).map(([k,[b,via]])=>{const mm=b*trafficF();return`<div class="row">${ico('air')}<div class="g"><b>${esc(NETS.taxi.nodes[k].n)}</b><small>via ${esc(via)}</small></div><div class="et"><b>${hm(mm)}</b><small>arrive ${clock(t+mm*60)}</small></div></div>`;}).join('');
- }
- return h+`<button class="pri" data-act="map">${ico('map')}Bus map &amp; routes</button>`;}
-function airSheet(t){
- let h=`<div class="hd"><div><h2>${state.aTab==='taxi'?'E 34 St Heliport':'New York airports'}</h2><p class="sub">${state.aTab==='taxi'?'FDR Drive at E 34 St · 18 min walk':'LaGuardia · JFK · Newark from Grand Central'}</p></div></div><div class="seg"><button data-act="atab" data-v="taxi" aria-pressed="${state.aTab==='taxi'}">${ico('heli','style="width:18px;height:18px"')}Air taxi</button><button data-act="atab" data-v="flights" aria-pressed="${state.aTab==='flights'}">${ico('air','style="width:18px;height:18px"')}Airports</button></div>`;
- if(state.aTab==='taxi'){
-  const N=NETS.taxi,ls=N.lines.filter(L=>L.stops[0]==='e34');const deps=ls.flatMap(L=>taxiDeps(L,t,4).map(tt=>({tt,L}))).sort((a,b)=>a.tt-b.tt).slice(0,6);
-  h+=`<p class="note">Helicopter shuttles to the airports · sample schedule, not live</p>`+deps.map(({tt,L})=>`<div class="fl"><span class="tm">${clock(tt)}</span><span class="g"><b>${esc(N.nodes[L.stops[1]].n)}</b><small>${L.min[0]} min flight · from E 34 St</small></span><span class="s">${bul(L.id,L.c,1)}</span></div>`).join('');
- }else{
-  const opts={lga:[['7 + Q70 LaGuardia Link','7 to 74 St-Broadway, then the Q70 bus',40],['Taxi or rideshare','via Grand Central Pkwy',AIRDRIVE.lga[0]*trafficF()]],
-   jfk:[['LIRR + AirTrain','LIRR from Grand Central Madison to Jamaica',45],['E + AirTrain','E from Lexington Av-53 St to Sutphin Blvd',60],['Taxi or rideshare','via Queens-Midtown Tunnel',AIRDRIVE.jfk[0]*trafficF()]],
-   ewr:[['NJ Transit + AirTrain','From Penn Station to Newark Airport station',55],['Taxi or rideshare','via Lincoln Tunnel',AIRDRIVE.ewr[0]*trafficF()]]};
-  for(const k of['lga','jfk','ewr']){h+=`<h3>${esc(NETS.taxi.nodes[k].n)}</h3>`+opts[k].map(([n,s,m])=>`<div class="row">${ico(n.startsWith('Taxi')?'car':'subway')}<div class="g"><b>${esc(n)}</b><small>${esc(s)}</small></div><div class="et"><b>${hm(m)}</b><small>arrive ${clock(t+m*60)}</small></div></div>`).join('');}
-  h+=`<p class="note">Typical door-to-terminal times · check the operator before you travel</p>`;
- }
- return h+`<button class="pri" data-act="map">${ico('map')}${state.aTab==='taxi'?'Air taxi map':'Airport connections map'}</button>`;}
+ const e=exitInfo(state.exit||defaultExit()),others=groupExits(exitsFor(e.cid,e.x,e.z).filter(o=>o!==e)).slice(0,8),pl=placesNear(e.x,e.z,260,10),nm=complexName(e.cid)||HERE.name;
+ return`<div class="hd">${xIco(e)}<div><h2>${esc(e.title)}</h2><p class="sub">${esc(e.kind)} · ${esc(nm)} ${e.rs.slice(0,8).map(r=>rbul(r==='S'?'GS':r)).join('')}</p></div></div>
+ ${e.only?`<p class="note warn">${e.only} at this entrance</p>`:''}${e.bld?`<p class="note">Through ${esc(e.bld)}</p>`:''}
+ <p class="note">Named places are from NYC's CommonPlace data. Landmark towers are modelled; other buildings are stand-ins.</p>
+ <h3>What's here</h3>${pl.length?pl.map(p=>placeRow(p,e)).join(''):'<p class="note">No named places in the city data within a few minutes</p>'}
+ ${others.length?`<h3>Other exits at ${esc(nm)}</h3>${others.map(o=>exitRow(o.e,e,'exit',o.n)).join('')}`:''}
+ <div class="two"><button class="pri" data-act="go" data-v="map">${ico('map')}Subway map</button><button class="sec" data-act="go" data-v="home">Back to station</button></div>`;}
+function subSheet(t){
+ return`<div class="hd hs"><div><h2>Grand Central-42 St</h2><div class="bls">${['4','5','6','7','GS'].map(rbul).join('')}</div><p class="sub">Lexington Av, Flushing and Shuttle platforms</p></div></div>
+ <div class="seg"><button data-act="sub" data-v="platform" aria-pressed="${state.sub==='platform'}">${ico('subway','style="width:18px;height:18px"')}Platform</button><button data-act="sub" data-v="network" aria-pressed="${state.sub==='network'}">${ico('layers','style="width:18px;height:18px"')}Underground</button></div>
+ ${trainRows()}
+ <p class="note">Scheduled times from the MTA subway timetable · not live</p>
+ <button class="pri" data-act="go" data-v="map">${ico('map')}Subway map &amp; routes</button>`;}
 function renderSheet(){
  const t=nowS();let h;
- if(state.map)h=mapSheet(t);else{h=tripCard()+(state.sec==='home'?homeSheet(t):state.sec==='subway'?subSheet(t):state.sec==='street'?streetSheet(t):airSheet(t));}
+ if(state.map)h=mapSheet(t);else h=tripCard()+(state.sec==='home'?homeSheet(t):state.sec==='street'?streetSheet(t):subSheet(t));
  const sc=$('#sc');sc.innerHTML=h;sc.scrollTop=0;tick();requestAnimationFrame(setViewOffset);
 }
-const thenTxt=(a,t)=>a.length>1?'then '+a.slice(1,3).map(o=>Math.max(1,Math.round((o.t-t)/60))).join(', ')+' min':'';
 function tick(){
  const t=nowS();
  $$('[data-sa]').forEach(e=>{const R=SUBROWS[+e.dataset.sa],a=nextSub(R,t)[0];e.textContent=a?fmtEta(a.t-t,24):'—';e.classList.toggle('now',!!a&&a.t-t<40);});
  $$('[data-sa2]').forEach(e=>{e.textContent=thenTxt(nextSub(SUBROWS[+e.dataset.sa2],t),t);});
  $$('[data-sab]').forEach(e=>{const a=nextSub(SUBROWS[+e.dataset.sab],t)[0];const r=a?a.r:SUBROWS[+e.dataset.sab].rs[0];if(e.dataset.r!==r){e.dataset.r=r;e.innerHTML=rbul(r);}});
- $$('[data-sah]').forEach(e=>{const a=nextSub(SUBROWS[+e.dataset.sah],t)[0];e.textContent=a?rn(a.r)+' to '+tidyHead(a.to):'';});
  $$('[data-sah2]').forEach(e=>{const R=SUBROWS[+e.dataset.sah2],a=nextSub(R,t)[0];e.textContent=a?'Next: '+rn(a.r)+' to '+tidyHead(a.to):R.s;});
- const bArr=(k,n)=>{const[i,r]=k.split('|'),S=STOPS[+i];return busArrivals(S.si,t-20,{r:[r],n}).filter(o=>o.t>t-20);};
- $$('[data-ba]').forEach(e=>{const a=bArr(e.dataset.ba,3)[0];e.textContent=a?fmtEta(a.t-t,20):'—';e.classList.toggle('now',!!a&&a.t-t<40);});
- $$('[data-ba2]').forEach(e=>{e.textContent=thenTxt(bArr(e.dataset.ba2,3),t);});
- $$('[data-bh]').forEach(e=>{const a=bArr(e.dataset.bh,1)[0];if(a)e.textContent=tidyHead(a.to);});
- $$('[data-mnr]').forEach(e=>{const mn=mnrDeps(t,6),k=mn.map(m=>m.t).join();if(e.dataset.k!==k){e.dataset.k=k;e.innerHTML=mnrRows(mn);}});
  $$('[data-trip]').forEach(e=>e.textContent=tripStatus(t));
+ if(state.map)tickMap(t);
 }
 
-// ---------- search ----------
+// ---------- search: stations and places ----------
 let SIDX=null;
 function searchIndex(){const o=[],seen=new Set();
- for(const[id,n]of Object.entries(NETS.subway.nodes)){const k=n.n+'|'+n.rs.join();if(seen.has(k))continue;seen.add(k);o.push({k:'subway',id,n:n.n,sub:'Subway station',b:n.rs.slice(0,5).map(r=>rbul(r==='S'?'GS':r)).join('')});}
- NETS.bus.groups.forEach((g,i)=>o.push({k:'busr',id:i,n:g.id+' bus',sub:NYC.bus.routes[g.id][1],b:bbul(g.id)}));
- PLACES.forEach(([n,la,lo])=>o.push({k:'place',id:n,n,sub:'Place · by subway',b:ico('here'),la,lo}));
- for(const k of['lga','jfk','ewr'])o.push({k:'airport',id:k,n:NETS.taxi.nodes[k].n,sub:'Airport · how to get there',b:ico('air')});
+ for(const[id,n]of Object.entries(NETS.subway.nodes)){const cid=cidOf(id);if(seen.has(cid))continue;seen.add(cid);const nm=complexName(cid)||n.n;o.push({k:'subway',id,n:nm,sub:'Subway station',b:complexRoutes(cid).slice(0,6).map(r=>rbul(r==='S'?'GS':r)).join(''),pri:0});}
+ (NYC.near?NYC.near.poi:[]).forEach((p,i)=>o.push({k:'place',id:i,n:p[2],sub:(PCAT[p[3]]||PCAT[13])[0],b:`<i class="pd" style="background:${(PCAT[p[3]]||PCAT[13])[1]}"></i>`,pri:p[3]===13||p[3]===3?1:2}));
  return o;}
 function openSearch(){if(state.busy)return;SIDX=SIDX||searchIndex();$('#srch').hidden=false;$('#q').value='';renderSearch();setTimeout(()=>$('#q').focus(),30);}
 function closeSearch(){$('#srch').hidden=true;$('#q').blur();}
-const SUGG=['Times Sq-42 St','34 St-Penn Station','14 St-Union Sq','Central Park','JFK Airport','M42 bus','Atlantic Av-Barclays Ctr'];
+const SUGG=['Times Sq-42 St','34 St-Penn Station','14 St-Union Sq','Empire State Building','Rockefeller Center','Atlantic Av-Barclays Ctr','Yankee Stadium'];
 function renderSearch(){const q=$('#q').value.trim().toLowerCase();
- const r=(q?SIDX.filter(x=>x.n.toLowerCase().includes(q)||x.sub.toLowerCase().includes(q)).sort((a,b)=>(a.n.toLowerCase().startsWith(q)?0:1)-(b.n.toLowerCase().startsWith(q)?0:1)):SUGG.map(n=>SIDX.find(x=>x.n===n)).filter(Boolean)).slice(0,30);
- $('#qr').innerHTML=r.length?r.map(x=>`<button class="row" data-i="${SIDX.indexOf(x)}"><span class="bls">${x.b}</span><span class="g"><b>${esc(x.n)}</b><small>${esc(x.sub)}</small></span></button>`).join(''):'<p class="note" style="padding:14px 0">No matching stations, buses or places</p>';}
+ let r;if(q){r=SIDX.filter(x=>x.n.toLowerCase().includes(q));r.sort((a,b)=>(a.n.toLowerCase().startsWith(q)?0:1)-(b.n.toLowerCase().startsWith(q)?0:1)||a.pri-b.pri||a.n.length-b.n.length);}
+ else r=SUGG.map(n=>SIDX.find(x=>x.n.toLowerCase()===n.toLowerCase())||SIDX.find(x=>x.n.toLowerCase().startsWith(n.toLowerCase()))).filter(Boolean);
+ r=r.slice(0,30);
+ $('#qr').innerHTML=r.length?r.map(x=>`<button class="row" data-i="${SIDX.indexOf(x)}"><span class="bls">${x.b}</span><span class="g"><b>${esc(x.n)}</b><small>${esc(x.sub)}</small></span></button>`).join(''):'<p class="note" style="padding:14px 0">No matching stations or places</p>';}
 async function chooseSearch(x){
  closeSearch();
- if(x.k==='airport'){state.aTab='flights';if(state.sec!=='air')await go('air');await openMap('flights',{to:x.id});return;}
- if(x.k==='busr'){if(state.sec!=='street')await go('street');await openMap('bus',{pick:x.id});return;}
- let to=x.id;if(x.k==='place'){const[gx,gz]=ll2g(x.la,x.lo);let bd=1e9;for(const[id,n]of Object.entries(NETS.subway.nodes)){const d=Math.hypot(n.x/MS-gx,n.y/MS-gz);if(d<bd){bd=d;to=id;}}}
- if(state.sec!=='subway')await go('subway');
- await openMap('subway',{to});
+ if(x.k==='subway'){await openMap('subway',{sel:x.id});return;}
+ const p=NYC.near.poi[x.id];let best=null,bd=1e9;for(const[id,n]of Object.entries(NETS.subway.nodes)){const d=Math.hypot(n.x/MS-p[0],n.y/MS-p[1]);if(d<bd){bd=d;best=id;}}
+ await openMap('subway',{sel:best,place:x.id});
 }
 
 // ---------- wiring ----------
 $$('.dock button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
 $('#skip').addEventListener('click',()=>{state.skip=true;});
 $('#grip').addEventListener('click',()=>{$('#sheet').classList.toggle('min');});
-$('#sheet').addEventListener('transitionend',e=>{if(e.target!==$('#sheet')||e.propertyName!=='max-height')return;setViewOffset();if(state.map&&!MV.routes&&MV.pick==null)fitMap(MV.focus);});
+$('#sheet').addEventListener('transitionend',e=>{if(e.target!==$('#sheet')||e.propertyName!=='max-height')return;setViewOffset();if(state.map)refitMap();});
 $('#tod').addEventListener('click',()=>{const o=['auto','day','sunset','night'];state.tod=o[(o.indexOf(state.tod)+1)%4];keep.set('tod',state.tod);envKey='';applyTod();});
 $('#where').addEventListener('click',openSearch);
 $('#qx').addEventListener('click',closeSearch);
@@ -1658,16 +1561,15 @@ $('#qr').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)
 $('#sc').addEventListener('click',e=>{
  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,v=b.dataset.v;
  if(a==='go')go(v);else if(a==='sub')setSub(v);
- else if(a==='stab'){state.sTab=v;renderSheet();}
- else if(a==='atab'){state.aTab=v;renderSheet();}
- else if(a==='map')openMap();
+ else if(a==='allex'){showAllEx=!showAllEx;renderSheet();}
+ else if(a==='exit'&&!state.map){const ex=exitById(v);if(ex)goExit(ex);}
  else if(a==='endtrip'){state.trip=null;setTripLabel();renderSheet();}
  else mapAct(a,v);
 });
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#srch').hidden)closeSearch();else if(state.map)closeMap();}});
 
-// ---------- geographic line maps: subway, buses, air ----------
-const MV={key:null,net:null,vb:{x:0,y:0,w:800,h:800},pick:null,from:null,to:null,routes:null,ri:0,slot:null,focus:null,raf:0};
+// ---------- the subway map: stations, exits, where each train stops, trip planning ----------
+const MV={key:'subway',net:null,vb:{x:0,y:0,w:800,h:800},pick:null,pdir:0,from:null,to:null,routes:null,ri:0,slot:null,focus:null,raf:0,sel:null,selExit:null,place:null};
 const svg=$('#msvg'),mapv=$('#mapv');
 let NETS=null;
 const gp=(lat,lon)=>{const[x,z]=ll2g(lat,lon);return[x*MS,z*MS];};
@@ -1676,71 +1578,40 @@ const MANH=[[40.7003,-74.0159],[40.7090,-74.0175],[40.7163,-74.0128],[40.7335,-7
 const CPARK=[[40.7681,-73.9819],[40.7644,-73.9730],[40.7969,-73.9493],[40.8006,-73.9580]];
 const SUBORDER=['1','2','3','4','5','6','7','A','C','E','B','D','F','M','G','J','Z','L','N','Q','R','W','GS','FS','H','SI'];
 const subGrp=r=>({'6X':'6','7X':'7','FX':'F'})[r]||r;
-function headwayOf(rs){let n=0;for(const svc of['Weekday'])NYC.sub.pats.forEach((p,pi)=>{if(rs.includes(p.r))n+=(NYC.sub.trips[svc][pi]||[]).length;});return clamp(60/(n/2/19),2,20);}
+const sb=r=>rbul(r==='S'?'GS':r);
+function headwayOf(rs){let n=0;NYC.sub.pats.forEach((p,pi)=>{if(rs.includes(p.r))n+=(NYC.sub.trips.Weekday[pi]||[]).length;});return clamp(60/(n/2/19),2,20);}
 function buildNets(){
- NETS={};const S=NYC.sub,B=NYC.bus;
- // subway
- {const nodes={};S.st.forEach((s,i)=>{nodes[s[0]]={x:s[2]*MS,y:s[3]*MS,n:s[1],i,rs:[...new Set(s[4].split(' ').map(subGrp))]};});
-  const lines=S.lines.map((L,i)=>({i,id:subGrp(L.r),r:L.r,c:rcol(L.r),tc:rtc(L.r),stops:L.s.map(si=>S.st[si][0]),pts:L.p.map(q=>Array.isArray(q)?[q[0]*MS,q[1]*MS]:S.st[q][0]),hop:L.hop.map(x=>x/60),to:L.to}));
-  const ids=[...new Set(lines.map(L=>L.id))].sort((a,b)=>SUBORDER.indexOf(a)-SUBORDER.indexOf(b));
-  const groups=ids.map(id=>{const ls=lines.filter(L=>L.id===id);const h=headwayOf(ls.map(L=>L.r));ls.forEach(L=>L.h=h);const nm=(S.routes[ls[0].r]||['','',''])[2].replace(/\bAvenue\b/g,'Av');return{id,name:nm,c:ls[0].c,tc:ls[0].tc,lines:ls.map(L=>L.i),main:ls.reduce((a,b)=>b.stops.length>a.stops.length?b:a).i,h};});
-  const xfer=S.xfer.map(([a,b])=>[S.st[a][0],S.st[b][0],3]);const xs=new Set(xfer.flat());
-  const BIG=new Set(['Times Sq-42 St','Grand Central-42 St','34 St-Herald Sq','14 St-Union Sq','W 4 St-Wash Sq','Fulton St','Atlantic Av-Barclays Ctr','59 St-Columbus Circle','Lexington Av/59 St','74 St-Broadway','Jackson Hts-Roosevelt Av','Court Sq-23 St','Jamaica Center-Parsons/Archer','42 St-Port Authority Bus Terminal','34 St-Penn Station','Canal St','Jay St-MetroTech','Broadway Junction','Coney Island-Stillwell Av','Flushing-Main St','161 St-Yankee Stadium','Queensboro Plaza','34 St-Hudson Yards','World Trade Center','South Ferry','125 St','Lexington Av/53 St','Chambers St','Brooklyn Bridge-City Hall','Myrtle-Wyckoff Avs','Bedford Av','Astoria-Ditmars Blvd','Forest Hills-71 Av','Pelham Bay Park','Inwood-207 St','Van Cortlandt Park-242 St']);
-  const seenN={};for(const id in nodes){const n=nodes[id];n.x2=n.rs.length>1||xs.has(id);n.big=BIG.has(n.n);const prev=seenN[n.n];if(prev&&Math.hypot(prev.x-n.x,prev.y-n.y)<600*MS)n.nl=1;else if(!prev||n.n!=='125 St')seenN[n.n]=n;}
-  NETS.subway={key:'subway',title:'Subway map',lw:3.5,nodes,lines,groups,you:'631',xfer,dir:2,home:boxAround(nodes['631'],9000*MS,15000*MS),veh:'train'};}
- // buses
- {const nodes={};B.lines.forEach(L=>L.s.forEach(si=>{const s=B.stops[si],k='b'+si;if(!nodes[k])nodes[k]={x:s[2]*MS,y:s[3]*MS,n:s[1],i:si,rs:[]};if(!nodes[k].rs.includes(L.r))nodes[k].rs.push(L.r);}));
-  const lines=B.lines.map((L,i)=>({i,id:L.r,r:L.r,d:L.d,c:bcol(L.r),tc:'#fff',stops:L.s.map(si=>'b'+si),pts:L.p.map(q=>Array.isArray(q)?[q[0]*MS,q[1]*MS]:'b'+q),hop:L.hop.map(x=>x/60),to:[L.h,L.h],oneway:1,sq:1}));
-  const ids=[...new Set(lines.map(L=>L.id))].sort((a,b)=>parseInt(a.slice(1))-parseInt(b.slice(1)));
-  const groups=ids.map(id=>{const ls=lines.filter(L=>L.id===id);let n=0;B.pats.forEach((p,pi)=>{if(p.r===id)n+=(B.trips[pi]||[]).length;});const h=clamp(60/(n/2/19/3),4,30);ls.forEach(L=>L.h=h);return{id,name:B.routes[id][1].replace(/\s+-\s+/g,' – ').replace(/\s+/g,' '),c:ls[0].c,tc:'#fff',lines:ls.map(L=>L.i),main:ls[0].i,h,sq:1};});
-  const keys=Object.keys(nodes),xfer=[];for(let a=0;a<keys.length;a++)for(let b=a+1;b<keys.length;b++){const A=nodes[keys[a]],C=nodes[keys[b]],d=Math.hypot(A.x-C.x,A.y-C.y)/MS;if(d<200&&A.rs.join()!==C.rs.join())xfer.push([keys[a],keys[b],Math.max(1,d/75)]);}
-  for(const k of keys){const n=nodes[k];n.x2=n.rs.length>2;n.big=n.rs.length>=4;}
-  let you=null,bd=1e9;for(const k of keys){const d=Math.hypot(nodes[k].x/MS-34,nodes[k].y/MS-85);if(d<bd){bd=d;you=k;}}
-  NETS.bus={key:'bus',title:'Buses near you',lw:3,nodes,lines,groups,you,xfer,home:boxAround(nodes[you],4200*MS,7000*MS),veh:'bus'};}
- // air taxi (helicopter shuttles) — sample schedule
- {const N=(k,n,extra)=>Object.assign({x:AIRP[k][0]*MS,y:AIRP[k][1]*MS,n,rs:[],x2:1,big:1},extra||{});
-  const nodes={e34:N('e34','E 34 St Heliport',{hub:1}),w30:N('w30','W 30 St Heliport',{hub:1,l:'l'}),dmh:N('dmh','Downtown Manhattan Heliport',{hub:1}),jfk:N('jfk','JFK Airport',{ap:1}),ewr:N('ewr','Newark Airport',{ap:1}),lga:N('lga','LaGuardia Airport',{ap:1})};
-  const mk=(i,id,name,a,b,c,arc,min,off)=>({i,id,name,stops:[a,b],c,tc:'#fff',arc,min:[min],hop:[min],h:30,off,sq:1,to:[nodes[a].n,nodes[b].n]});
-  const lines=[mk(0,'JFK','Midtown – JFK','e34','jfk',ACC.air,.14,8,0),mk(1,'EWR','Midtown – Newark','e34','ewr','#7b4bd1',-.1,9,900),mk(2,'DJ','Downtown – JFK','dmh','jfk','#12a0ae',.1,9,600),mk(3,'WJ','West Side – JFK','w30','jfk','#e4572e',.18,11,300)];
-  NETS.taxi={key:'taxi',title:'Air taxi',lw:3.5,nodes,lines,groups:lines.map(L=>({id:L.id,name:L.name,c:L.c,tc:'#fff',lines:[L.i],main:L.i,h:30,sq:1})),you:'e34',xfer:[['e34','w30',28],['e34','dmh',30]],home:boxPts([nodes.ewr,nodes.jfk,nodes.lga,nodes.e34],1.15),veh:'air taxi'};}
- // getting to the airports from Grand Central
- {const sp=id=>{const s=S.st[STIDX[id]];return{x:s[2]*MS,y:s[3]*MS};};const P=(lat,lon)=>{const[x,y]=gp(lat,lon);return{x,y};};
-  const nodes={gc:Object.assign(sp('631'),{n:'Grand Central',hub:1}),lex53:Object.assign(sp('F11'),{n:'Lexington Av-53 St'}),tsq:Object.assign(sp('127'),{n:'Times Sq-42 St',l:'l'}),penn:Object.assign(P(40.7506,-73.9935),{n:'Penn Station',l:'l'}),
-   jh:Object.assign(P(40.7466,-73.8913),{n:'74 St-Broadway'}),lga:Object.assign(P(40.7769,-73.8740),{n:'LaGuardia Airport',ap:1}),jam:Object.assign(P(40.6996,-73.8085),{n:'Jamaica'}),jfk:Object.assign(P(40.6413,-73.7781),{n:'JFK Airport',ap:1}),
-   ewra:Object.assign(P(40.7048,-74.1910),{n:'Newark Airport Station'}),ewr:Object.assign(P(40.6895,-74.1745),{n:'Newark Airport',ap:1})};
-  for(const k in nodes){nodes[k].rs=[];nodes[k].x2=1;nodes[k].big=1;}
-  const sub=(a,b)=>subPath(a,b);
-  const mk=(i,id,name,a,b,c,min,h,pts,sq)=>({i,id,name,stops:[a,b],c,tc:'#fff',min:[min],hop:[min],h,pts:pts||[a,b],sq,to:[nodes[a].n,nodes[b].n]});
-  const lines=[mk(0,'7','7 to 74 St-Broadway','gc','jh',rcol('7'),26,4,['gc',...sub('723','710'),'jh']),mk(1,'Q70','Q70 LaGuardia Link','jh','lga','#0039a6',12,10,null,1),
-   mk(2,'LIRR','LIRR to Jamaica','gc','jam','#0f61a9',22,12,null,1),mk(3,'E','E to Sutphin Blvd','lex53','jam',rcol('E'),33,6,['lex53',...sub('F11','G06'),'jam']),mk(4,'AT','AirTrain JFK','jam','jfk','#5f6b73',8,6,null,1),
-   mk(5,'S','Shuttle to Times Sq','gc','tsq',rcol('GS'),2,5,['gc',...sub('901','902'),'tsq']),mk(6,'2','2 3 to 34 St-Penn','tsq','penn',rcol('2'),3,4,['tsq',...sub('127','128'),'penn']),
-   mk(7,'NJT','NJ Transit to Newark Airport','penn','ewra','#f7941d',27,15,null,1),mk(8,'ATN','AirTrain Newark','ewra','ewr','#5f6b73',6,5,null,1)];
-  lines.forEach(L=>L.pts=L.pts.map(q=>typeof q==='string'?(nodes[q]?q:q):q));
-  NETS.flights={key:'flights',title:'Airports',lw:4,nodes,lines,groups:lines.map(L=>({id:L.id,name:L.name,c:L.c,tc:'#fff',lines:[L.i],main:L.i,h:L.h,sq:L.sq})),you:'gc',xfer:[['gc','lex53',9]],home:boxPts(Object.values(nodes),1.1),veh:''};}
+ NETS={};const S=NYC.sub;
+ const nodes={};S.st.forEach((s,i)=>{nodes[s[0]]={x:s[2]*MS,y:s[3]*MS,n:s[1],i,rs:[...new Set(s[4].split(' ').map(subGrp))]};});
+ const lines=S.lines.map((L,i)=>({i,id:subGrp(L.r),r:L.r,c:rcol(L.r),tc:rtc(L.r),stops:L.s.map(si=>S.st[si][0]),pts:L.p.map(q=>Array.isArray(q)?[q[0]*MS,q[1]*MS]:S.st[q][0]),hop:L.hop.map(x=>x/60),to:L.to}));
+ const ids=[...new Set(lines.map(L=>L.id))].sort((a,b)=>SUBORDER.indexOf(a)-SUBORDER.indexOf(b));
+ const groups=ids.map(id=>{const ls=lines.filter(L=>L.id===id);const h=headwayOf(ls.map(L=>L.r));ls.forEach(L=>L.h=h);const nm=(S.routes[ls[0].r]||['','',''])[2].replace(/\bAvenue\b/g,'Av');return{id,name:nm,c:ls[0].c,tc:ls[0].tc,lines:ls.map(L=>L.i),main:ls.reduce((a,b)=>b.stops.length>a.stops.length?b:a).i,h};});
+ const xfer=S.xfer.map(([a,b])=>[S.st[a][0],S.st[b][0],3]);const xs=new Set(xfer.flat());
+ const BIG=new Set(['Times Sq-42 St','Grand Central-42 St','34 St-Herald Sq','14 St-Union Sq','W 4 St-Wash Sq','Fulton St','Atlantic Av-Barclays Ctr','59 St-Columbus Circle','Lexington Av/59 St','74 St-Broadway','Jackson Hts-Roosevelt Av','Court Sq-23 St','Jamaica Center-Parsons/Archer','42 St-Port Authority Bus Terminal','34 St-Penn Station','Canal St','Jay St-MetroTech','Broadway Junction','Coney Island-Stillwell Av','Flushing-Main St','161 St-Yankee Stadium','Queensboro Plaza','34 St-Hudson Yards','World Trade Center','South Ferry','125 St','Lexington Av/53 St','Chambers St','Brooklyn Bridge-City Hall','Myrtle-Wyckoff Avs','Bedford Av','Astoria-Ditmars Blvd','Forest Hills-71 Av','Pelham Bay Park','Inwood-207 St','Van Cortlandt Park-242 St']);
+ const seenN={};for(const id in nodes){const n=nodes[id];n.x2=n.rs.length>1||xs.has(id);n.big=BIG.has(n.n);const prev=seenN[n.n];if(prev&&Math.hypot(prev.x-n.x,prev.y-n.y)<600*MS)n.nl=1;else if(!prev||n.n!=='125 St')seenN[n.n]=n;}
+ NETS.subway={key:'subway',title:'Subway map',lw:3.5,nodes,lines,groups,you:'631',xfer,home:boxAround(nodes['631'],9000*MS,15000*MS)};
+ MV.net=NETS.subway;
 }
-// station-by-station path along the subway between two stations (map coords)
-function subPath(a,b){const S=NYC.sub,ia=STIDX[a],ib=STIDX[b];for(const L of S.lines){const pa=L.p.indexOf(ia),pb=L.p.indexOf(ib);if(pa<0||pb<0)continue;const seg=pa<pb?L.p.slice(pa,pb+1):L.p.slice(pb,pa+1).reverse();return seg.map(q=>Array.isArray(q)?[q[0]*MS,q[1]*MS]:[S.st[q][2]*MS,S.st[q][3]*MS]);}return[];}
 function boxAround(n,w,h){return[n.x-w/2,n.y-h/2,n.x+w/2,n.y+h/2];}
 function boxPts(ns,m){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const n of ns){x0=Math.min(x0,n.x);x1=Math.max(x1,n.x);y0=Math.min(y0,n.y);y1=Math.max(y1,n.y);}const cx=(x0+x1)/2,cy=(y0+y1)/2,w=(x1-x0)*m/2,h=(y1-y0)*m/2;return[cx-w,cy-h,cx+w,cy+h];}
 const nodeXY=(N,p)=>typeof p==='string'?N.nodes[p]:{x:p[0],y:p[1]};
-function arcD(a,b,k){const mx=(a.x+b.x)/2,my=(a.y+b.y)/2,dx=b.x-a.x,dy=b.y-a.y;return`M${a.x.toFixed(1)} ${a.y.toFixed(1)}Q${(mx-dy*k).toFixed(1)} ${(my+dx*k).toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;}
 function ptsD(P){return P.map((q,i)=>(i?'L':'M')+q.x.toFixed(1)+' '+q.y.toFixed(1)).join('');}
-function lineD(N,L){if(L.arc)return arcD(N.nodes[L.stops[0]],N.nodes[L.stops[1]],L.arc);return ptsD((L.pts||L.stops).map(p=>nodeXY(N,p)));}
-// points of a line between two of its stops (in travel order)
-function legPts(N,L,a,b){const P=L.pts||L.stops;let i=P.indexOf(a),j=P.indexOf(b);if(i<0||j<0)return[N.nodes[a],N.nodes[b]];const seg=i<=j?P.slice(i,j+1):P.slice(j,i+1).reverse();return seg.map(p=>nodeXY(N,p));}
-function legD(N,l){const L=N.lines[l.li],a=l.stops[0],b=l.stops[l.stops.length-1];if(L.arc){const fw=a===L.stops[0];return arcD(N.nodes[a],N.nodes[b],fw?L.arc:-L.arc);}return ptsD(legPts(N,L,a,b));}
+function lineD(N,L){return ptsD(L.pts.map(p=>nodeXY(N,p)));}
+function legPts(N,L,a,b){const P=L.pts;let i=P.indexOf(a),j=P.indexOf(b);if(i<0||j<0)return[N.nodes[a],N.nodes[b]];const seg=i<=j?P.slice(i,j+1):P.slice(j,i+1).reverse();return seg.map(p=>nodeXY(N,p));}
+function legD(N,l){const L=N.lines[l.li];return ptsD(legPts(N,L,l.stops[0],l.stops[l.stops.length-1]));}
 const linesAt=(N,id)=>N.lines.filter(L=>L.stops.includes(id)).map(L=>L.i);
 const grpOf=(N,li)=>N.groups.findIndex(g=>g.lines.includes(li));
+const gIdx=id=>MV.net.groups.findIndex(g=>g.id===id);
 function drawMap(){
  const N=MV.net;let s='';
- {s+=`<path class="land" d="${ptsD(MANH.map(([a,b])=>{const[x,y]=gp(a,b);return{x,y};}))}Z"/><path class="park" d="${ptsD(CPARK.map(([a,b])=>{const[x,y]=gp(a,b);return{x,y};}))}Z"/>`;}
+ s+=`<path class="land" d="${ptsD(MANH.map(([a,b])=>{const[x,y]=gp(a,b);return{x,y};}))}Z"/><path class="park" d="${ptsD(CPARK.map(([a,b])=>{const[x,y]=gp(a,b);return{x,y};}))}Z"/>`;
  const order=N.lines.slice().sort((a,b)=>(b.stops.length-a.stops.length));
  order.forEach(L=>{const d=lineD(N,L);s+=`<g class="ln" data-l="${L.i}" data-g="${grpOf(N,L.i)}"><path class="sh" d="${d}" stroke-width="${N.lw+5}"/><path class="st" d="${d}" stroke="${L.c}" stroke-width="${N.lw}"/><path class="hit" d="${d}"/></g>`;});
- s+='<g id="rt" class="rt"></g><g id="vh"></g>';
+ s+='<g id="rt" class="rt"></g><g id="vh"></g><g id="nx"></g>';
  const you=N.nodes[N.you];
- for(const[id,n]of Object.entries(N.nodes)){const ls=linesAt(N,id),gs=[...new Set(ls.map(i=>grpOf(N,i)))];const dot=`M${n.x.toFixed(1)} ${n.y.toFixed(1)}h0`;
-  const cls='sn'+(n.x2?' x':'')+(n.big?' big':'')+(id===N.you?' me':'')+(n.ap?' ap':'')+(n.nl&&id!==N.you?' nl':'');
-  s+=`<g class="${cls}" data-s="${esc(id)}" data-gs="${gs.join(' ')}"><path class="h" d="${dot}"/><path class="o" d="${dot}"/><path class="i" d="${dot}"/><text x="${n.x.toFixed(1)}" y="${n.y.toFixed(1)}" dx="${n.l==='l'?'-.85em':'.85em'}" dy=".35em"${n.l==='l'?' text-anchor="end"':''}>${esc(n.n)}</text></g>`;}
+ for(const[id,n]of Object.entries(N.nodes)){const gs=[...new Set(linesAt(N,id).map(i=>grpOf(N,i)))];const dot=`M${n.x.toFixed(1)} ${n.y.toFixed(1)}h0`;
+  const cls='sn'+(n.x2?' x':'')+(n.big?' big':'')+(id===N.you?' me':'')+(n.nl&&id!==N.you?' nl':'');
+  s+=`<g class="${cls}" data-s="${esc(id)}" data-gs="${gs.join(' ')}"><path class="h" d="${dot}"/><path class="o" d="${dot}"/><path class="i" d="${dot}"/><text x="${n.x.toFixed(1)}" y="${n.y.toFixed(1)}" dx=".85em" dy=".35em">${esc(n.n)}</text></g>`;}
  s+=`<path class="youp" d="M${you.x.toFixed(1)} ${you.y.toFixed(1)}h0"/><path class="you" d="M${you.x.toFixed(1)} ${you.y.toFixed(1)}h0"/>`;
  svg.innerHTML=s;
 }
@@ -1753,71 +1624,97 @@ function fitBox(b,minS,maxS){
  let s=Math.min(aw/Math.max(1,x1-x0),ah/Math.max(1,y1-y0));s=clamp(s,minS||.05,maxS||3.2);
  const cx=(x0+x1)/2,cy=(y0+y1)/2;
  MV.vb.w=W/s;MV.vb.h=H/s;MV.vb.x=cx-(ax+aw/2)/s;MV.vb.y=cy-(ay+ah/2)/s;setVB(true);}
-function fitMap(ids){MV.focus=ids||null;const N=MV.net;
+function fitMap(ids,minW){MV.focus=ids||null;const N=MV.net;
  if(!ids){fitBox(N.home);return;}
  const pts=[];for(const id of ids){if(typeof id==='string'){const n=N.nodes[id];if(n)pts.push(n);}else pts.push(id);}
- let b=boxPts(pts,1.08);const minW=N.key==='subway'?1800*MS:N.key==='bus'?1500*MS:0;const w=b[2]-b[0],h=b[3]-b[1];if(w<minW){const c=(b[0]+b[2])/2;b[0]=c-minW/2;b[2]=c+minW/2;}if(h<minW){const c=(b[1]+b[3])/2;b[1]=c-minW/2;b[3]=c+minW/2;}
- fitBox(b,.05,2.4);}
+ let b=boxPts(pts,1.08);minW=minW||1800*MS;const w=b[2]-b[0],h=b[3]-b[1];if(w<minW){const c=(b[0]+b[2])/2;b[0]=c-minW/2;b[2]=c+minW/2;}if(h<minW){const c=(b[1]+b[3])/2;b[1]=c-minW/2;b[3]=c+minW/2;}
+ fitBox(b,.05,8);}
+function refitMap(){refresh(true);}
 let vbAnim=0;
-function applyVB(v){svg.setAttribute('viewBox',v.join(' '));svg.classList.toggle('bus',!!MV.net&&MV.net.key==='bus');const k=v[2]/innerWidth;svg.style.setProperty('--k',k.toFixed(4));const z=MV.net&&MV.net.key==='subway'?(k<.32?0:k<.8?1:k<2.2?2:3):MV.net&&MV.net.key==='bus'?(k<.3?0:k<1.1?1:2):0;if(svg.dataset.z!==String(z))svg.dataset.z=z;}
+function applyVB(v){svg.setAttribute('viewBox',v.join(' '));const k=v[2]/innerWidth;svg.style.setProperty('--k',k.toFixed(4));const z=k<.32?0:k<.8?1:k<2.2?2:3;if(svg.dataset.z!==String(z))svg.dataset.z=z;}
 function setVB(animate){
  cancelAnimationFrame(vbAnim);const tgt=Object.assign({},MV.vb);
  if(!animate||REDUCE||!svg.getAttribute('viewBox')){applyVB([tgt.x,tgt.y,tgt.w,tgt.h]);return;}
  const cur=svg.getAttribute('viewBox').split(' ').map(Number),t0=performance.now();
  const st=now=>{const f=Math.min(1,(now-t0)/480),e=easeIO(f);applyVB([lerp(cur[0],tgt.x,e),lerp(cur[1],tgt.y,e),lerp(cur[2],tgt.w,e),lerp(cur[3],tgt.h,e)]);if(f<1)vbAnim=requestAnimationFrame(st);};vbAnim=requestAnimationFrame(st);
 }
-function netFor(){return state.sec==='subway'?'subway':state.sec==='street'?'bus':(state.aTab==='taxi'?'taxi':'flights');}
 async function openMap(key,pre){
- if(state.busy||state.map)return;state.busy=true;
- key=key||netFor();
- const btn=$('.pri[data-act=map]');if(btn){const r=btn.getBoundingClientRect();mapv.style.setProperty('--cx',(r.left+r.width/2)+'px');mapv.style.setProperty('--cy',(r.top+r.height/2)+'px');}
- else{mapv.style.setProperty('--cx','50%');mapv.style.setProperty('--cy','92%');}
- setMapNet(key,pre);
+ if(state.busy)return;
+ if(state.map){if(pre){Object.assign(MV,{pick:null,routes:null,selExit:null},pre);openSheet();renderSheet();refresh();}return;}
+ state.busy=true;
+ mapv.style.setProperty('--cx','50%');mapv.style.setProperty('--cy','92%');
+ setMapNet(pre);setDock('map');
  try{
   if(state.env!=='under'){const L=cam.kind==='look'?look:cam.L;await fly([{p:[L.x+2,Math.max(1400,camera.position.y+500),L.z+3],l:[L.x,0,L.z],f:30,t:1}],1.05,[{at:.4,fn:showOverlay}]);}
   else showOverlay();
   await sleep(REDUCE?0:600);
  }finally{state.busy=false;}
 }
-function setMapNet(key,pre){
- MV.key=key;MV.net=NETS[key];MV.pick=null;MV.routes=null;MV.slot=null;MV.ri=0;MV.from=MV.net.you;MV.to=null;
+function setMapNet(pre){
+ MV.net=NETS.subway;MV.pick=null;MV.routes=null;MV.slot=null;MV.ri=0;MV.sel=null;MV.selExit=null;MV.place=null;MV.from=MV.net.you;MV.to=null;
  if(pre)Object.assign(MV,pre);
  if(MV.from&&MV.to)planNow();
 }
 function showOverlay(){
- if(state.map)return;state.map=MV.key;document.body.classList.add('mapping');
- if(innerWidth<900&&!MV.routes&&MV.pick==null&&!MV.to)$('#sheet').classList.add('min');else $('#sheet').classList.remove('min');
+ if(state.map)return;state.map='subway';document.body.classList.add('mapping');
+ if(innerWidth<900&&!MV.routes&&MV.pick==null&&!MV.to&&!MV.sel)$('#sheet').classList.add('min');else $('#sheet').classList.remove('min');
  mapv.classList.add('show');renderMap();clearInterval(MV.vt);MV.vt=setInterval(drawVehicles,500);
  requestAnimationFrame(()=>requestAnimationFrame(()=>{mapv.classList.add('in');drawIn();}));
 }
 function renderMap(){
- const N=MV.net;$('#mTitle').textContent=N.title;
- $('#mSeg').hidden=!(MV.key==='flights'||MV.key==='taxi');$$('#mSeg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===MV.key)));
- $('#mChips').innerHTML=N.groups.map((g,i)=>`<button class="lc" data-g="${i}" aria-pressed="false">${bul(g.id==='GS'||g.id==='FS'||g.id==='H'?'S':g.id,g.c,g.sq,g.tc)}${esc(g.name)}</button>`).join('');
+ const N=MV.net;$('#mTitle').textContent=N.title;$('#mSeg').hidden=true;
+ $('#mChips').innerHTML=N.groups.map((g,i)=>`<button class="lc" data-g="${i}" aria-pressed="false">${grpBul(g)}${esc(g.name)}</button>`).join('');
  svg.removeAttribute('viewBox');drawMap();renderSheet();refresh(true);drawVehicles();
 }
 function refresh(fit){
- const N=MV.net;
- svg.classList.toggle('pk',MV.pick!=null&&!MV.routes);
+ const N=MV.net,pat=MV.pick!=null&&!MV.routes?patternFor(N.groups[MV.pick].id,MV.pdir):null;
+ svg.classList.toggle('pk',MV.pick!=null&&!MV.routes);svg.classList.toggle('sel',!!MV.sel&&!MV.routes&&MV.pick==null);
  $$('.ln',svg).forEach(g=>g.classList.toggle('up',+g.dataset.g===MV.pick&&!MV.routes));
- $$('.sn',svg).forEach(g=>g.classList.toggle('on',MV.pick!=null&&g.dataset.gs.split(' ').includes(String(MV.pick))));
+ const on=pat?new Set(pat.stops):null,skip=pat?new Set(pat.skip):null,cid=MV.sel?cidOf(MV.sel):null;
+ $$('.sn',svg).forEach(g=>{const s=g.dataset.s;g.classList.toggle('on',!!on&&on.has(s));g.classList.toggle('skip',!!skip&&skip.has(s));g.classList.toggle('cs',!!cid&&cidOf(s)===cid);});
  $$('#mChips .lc').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.g===MV.pick)));
- const nm=id=>id?N.nodes[id].n:null;
- $('#mFrom span').textContent=nm(MV.from)||'Choose a stop';$('#mTo span').textContent=nm(MV.to)||'Choose a stop';
- $('#mFrom').classList.toggle('wait',MV.slot==='from');$('#mTo').classList.toggle('wait',MV.slot==='to'||(!!MV.from&&!MV.to&&MV.pick==null));
- $('#mSwap').disabled=false;$('#mSwap').style.opacity=1;
- drawRoute();drawVehicles();
+ const nm=id=>id?MV.net.nodes[id].n:null;
+ $('#mFrom span').textContent=nm(MV.from)||'Choose a station';$('#mTo span').textContent=nm(MV.to)||'Choose a station';
+ $('#mFrom').classList.toggle('wait',MV.slot==='from');$('#mTo').classList.toggle('wait',MV.slot==='to');
+ drawRoute();drawNear();drawVehicles();
  if(fit!==false){if(MV.routes){const ids=[];MV.routes[MV.ri].legs.forEach(l=>ids.push(...legPts(N,N.lines[l.li],l.stops[0],l.stops[l.stops.length-1])));fitMap(ids);}
-  else if(MV.pick!=null){const g=N.groups[MV.pick];fitMap(g.lines.flatMap(i=>N.lines[i].stops));}else fitMap();}
+  else if(MV.selExit)fitExit();else if(MV.sel)fitStation();
+  else if(pat)fitMap(pat.stops);else fitMap();}
 }
-function pickLine(gi){MV.pick=MV.pick===gi?null:gi;MV.routes=null;MV.to=null;$('#sheet').classList.remove('min');renderSheet();refresh();}
+function fitStation(){const cid=cidOf(MV.sel),ex=EXITS[cid]||[],pts=complexStops(cid).map(id=>MV.net.nodes[id]).filter(Boolean);for(const e of ex)pts.push({x:e.x*MS,y:e.z*MS});if(MV.place!=null){const p=NYC.near.poi[MV.place];pts.push({x:p[0]*MS,y:p[1]*MS});}fitMap(pts,420*MS);}
+function fitExit(){const e=MV.selExit;fitMap([{x:e.x*MS,y:e.z*MS}],300*MS);}
+// the sheet grows when something is picked: fit again once it has settled
+function openSheet(){const se=$('#sheet'),was=se.classList.contains('min');se.classList.remove('min');if(was){clearTimeout(MV.rf);MV.rf=setTimeout(()=>refresh(true),420);}}
+function pickLine(gi){MV.pick=MV.pick===gi?null:gi;MV.pdir=0;MV.routes=null;MV.sel=null;MV.selExit=null;openSheet();renderSheet();refresh();}
+function selStation(id){MV.sel=id;MV.selExit=null;MV.pick=null;MV.routes=null;MV.place=null;openSheet();renderSheet();refresh();}
 function tapStop(id){
- if(MV.slot==='from'){MV.from=id;MV.slot=null;}else if(MV.slot==='to'){MV.to=id;MV.slot=null;}
- else if(!MV.from)MV.from=id;else if(id!==MV.from)MV.to=id;else return;
- if(MV.from&&MV.to)planNow();else MV.routes=null;
- $('#sheet').classList.remove('min');renderSheet();refresh();
+ if(MV.slot){MV[MV.slot]=id;MV.slot=null;if(MV.from&&MV.to)planNow();renderSheet();refresh();return;}
+ selStation(id);
 }
-// ---------- trip planner (Dijkstra over stop|line states, with timetable waits for the first leg) ----------
+// ---------- exits and nearby places drawn around the selected station ----------
+function drawNear(){
+ const g=$('#nx',svg);if(!g)return;let s='';
+ if(MV.sel&&!MV.routes&&MV.pick==null){const cid=cidOf(MV.sel),ex=exitsFor(cid);
+  const c=MV.net.nodes[MV.sel],pl=placesNear(c.x/MS,c.y/MS,420,10);
+  if(MV.place!=null&&!pl.some(p=>p.i===MV.place)){const p=NYC.near.poi[MV.place];pl.unshift({i:MV.place,x:p[0],z:p[1],n:p[2],c:p[3]});}
+  pl.forEach((p,j)=>{const col=(PCAT[p.c]||PCAT[13])[1],x=(p.x*MS).toFixed(1),y=(p.z*MS).toFixed(1);s+=`<g class="pm${p.i===MV.place?' hl':''}${j>4?' nt':''}"><path d="M${x} ${y}h0" stroke="${col}"/><text x="${x}" y="${y}" dx=".8em" dy=".35em">${esc(p.n)}</text></g>`;});
+  for(const e of ex){const x=(e.x*MS).toFixed(1),y=(e.z*MS).toFixed(1);s+=`<g class="xm${e.t===1?' el':''}${MV.selExit===e?' hl':''}" data-x="${e.cid}|${e.i}"><path class="h" d="M${x} ${y}h0"/><path class="o" d="M${x} ${y}h0"/><path class="i" d="M${x} ${y}h0"/></g>`;}}
+ else if(MV.routes&&MV.to){const cid=cidOf(MV.to);for(const e of exitsFor(cid)){const x=(e.x*MS).toFixed(1),y=(e.z*MS).toFixed(1);s+=`<g class="xm${e.t===1?' el':''}" data-x="${e.cid}|${e.i}"><path class="h" d="M${x} ${y}h0"/><path class="o" d="M${x} ${y}h0"/><path class="i" d="M${x} ${y}h0"/></g>`;}}
+ g.innerHTML=s;
+}
+// ---------- where a line's trains stop (the pattern most trains run right now) ----------
+const PATC={};
+function patternFor(gid,d){const t=nowS(),key=gid+'|'+d+'|'+Math.floor(t/300);if(PATC[key])return PATC[key];
+ const N0=nyNow(t),days=subDays(t);let best=null;
+ NYC.sub.pats.forEach((p,pi)=>{if(subGrp(p.r)!==gid||p.d!==d)return;let nNow=0,nDay=0;
+  for(const[tr,mid]of days){const st=tr[pi];if(!st)continue;nDay+=st.length;const s=t-mid,L=p.o[p.o.length-1];for(const x of st)if(x>=s-L&&x<=s+3600)nNow++;}
+  const sc=nNow*1000+nDay;if(!best||sc>best.sc)best={pi,sc,nNow};});
+ if(!best)return null;const p=NYC.sub.pats[best.pi],ids=p.s.map(si=>NYC.sub.st[si][0]);
+ // stations the train runs through without stopping (from any line that has both neighbours)
+ const skip=[];for(let k=0;k<p.s.length-1;k++){const a=p.s[k],b=p.s[k+1];for(const L of NYC.sub.lines){const pa=L.s.indexOf(a),pb=L.s.indexOf(b);if(pa<0||pb<0||Math.abs(pa-pb)<2||Math.abs(pa-pb)>14)continue;const mid=pa<pb?L.s.slice(pa+1,pb):L.s.slice(pb+1,pa).reverse();mid.forEach(si=>skip.push({after:k,id:NYC.sub.st[si][0]}));break;}}
+ return PATC[key]={pi:best.pi,p,stops:ids,skip:skip.map(x=>x.id),skipAt:skip,nNow:best.nNow,to:NYC.sub.st[p.s[p.s.length-1]][1],from:NYC.sub.st[p.s[0]][1]};}
+function dirNames(gid){const o=[];for(const d of[0,1]){const P=patternFor(gid,d);o.push(P?P.to:(d?'Southbound':'Northbound'));}return o;}
+// ---------- trip planner (Dijkstra over station|line states; the first leg uses the timetable) ----------
 class Heap{constructor(){this.a=[];}push(x){const a=this.a;a.push(x);let i=a.length-1;while(i>0){const p=(i-1)>>1;if(a[p][0]<=a[i][0])break;[a[p],a[i]]=[a[i],a[p]];i=p;}}pop(){const a=this.a,top=a[0],l=a.pop();if(a.length){a[0]=l;let i=0;for(;;){const L=2*i+1,R2=L+1;let m=i;if(L<a.length&&a[L][0]<a[m][0])m=L;if(R2<a.length&&a[R2][0]<a[m][0])m=R2;if(m===i)break;[a[m],a[i]]=[a[i],a[m]];i=m;}}return top;}get size(){return this.a.length;}}
 function netIndex(N){if(N._at)return;N._at={};N.lines.forEach(L=>L.stops.forEach((s,j)=>(N._at[s]=N._at[s]||[]).push([L.i,j])));N._xf={};for(const[a,b,w]of N.xfer){(N._xf[a]=N._xf[a]||[]).push([b,w]);(N._xf[b]=N._xf[b]||[]).push([a,w]);}}
 function planRoute(N,from,to,pen){
@@ -1830,7 +1727,7 @@ function planRoute(N,from,to,pen){
   if(goal.has(s)){const c=d+goal.get(s);if(c<bestD){bestD=c;best=k;}if(s===to)continue;}
   for(const[l2,j]of N._at[s]){if(l2!==li)continue;
    if(j+1<L.stops.length)push(L.stops[j+1]+'|'+li,d+L.hop[j],k);
-   if(!L.oneway&&j>0)push(L.stops[j-1]+'|'+li,d+L.hop[j-1],k);}
+   if(j>0)push(L.stops[j-1]+'|'+li,d+L.hop[j-1],k);}
   for(const[l2]of N._at[s])if(l2!==li)push(s+'|'+l2,d+pen+N.lines[l2].h/2,k);
   for(const[b,w]of N._xf[s]||[])for(const[l2]of N._at[b]||[])push(b+'|'+l2,d+w+pen+N.lines[l2].h/2,k);}
  if(!best)return null;
@@ -1839,63 +1736,97 @@ function planRoute(N,from,to,pen){
  const L2=legs.filter(l=>l.stops.length>1);if(!L2.length)return null;
  const t=nowS();const endWalk=goal.get(L2[L2.length-1].stops[L2[L2.length-1].stops.length-1])||0;let total=0,clock0=t;
  L2.forEach((l,i)=>{const L=N.lines[l.li];l.ride=0;for(let j=1;j<l.stops.length;j++){const a=L.stops.indexOf(l.stops[j-1]),b=L.stops.indexOf(l.stops[j]);l.ride+=L.hop[Math.min(a,b)]||2;}
-  l.walk=i===0?(l.stops[0]!==from?(N._xf[from]||[]).find(x=>x[0]===l.stops[0])?.[1]||0:0):(L2[i-1].stops[L2[i-1].stops.length-1]!==l.stops[0]?(N._xf[l.stops[0]]||[]).find(x=>x[0]===L2[i-1].stops[L2[i-1].stops.length-1])?.[1]||3:0);
+  const prevEnd=i?L2[i-1].stops[L2[i-1].stops.length-1]:from;
+  l.walk=prevEnd!==l.stops[0]?((N._xf[prevEnd]||[]).find(x=>x[0]===l.stops[0])||[0,3])[1]:0;
   const at=clock0+l.walk*60;const lv=liveLeg(N,L,l,at);l.live=lv;
-  if(lv){l.wait=Math.max(0,(lv.t-at)/60);if(lv.ride)l.ride=lv.ride;l.toward=lv.to;if(lv.n)l.n=lv.n;}else{l.wait=L.h/2;l.toward=towardOf(N,L,l);}
+  if(lv){l.wait=Math.max(0,(lv.t-at)/60);if(lv.ride)l.ride=lv.ride;l.toward=lv.to;l.n=lv.n;}else{l.wait=L.h/2;l.toward=towardOf(N,L,l);}
   l.rid=lv&&lv.r?lv.r:N.groups[grpOf(N,l.li)].id;
   total+=l.walk+l.wait+l.ride;clock0=t+total*60;});
  total+=endWalk;
  return{legs:L2,total,xf:L2.length-1,endWalk};
 }
-function towardOf(N,L,l){if(L.arc||!L.to)return N.nodes[l.stops[l.stops.length-1]].n;const fw=L.stops.indexOf(l.stops[l.stops.length-1])>L.stops.indexOf(l.stops[0]);return L.to[fw?1:0];}
-// next timetabled departure for a leg: {t, ride (min), to, pi, t0}
-function liveLeg(N,L,l,t){const a=l.stops[0],b=l.stops[l.stops.length-1],nx=l.stops[1];
- if(N.key==='subway'||N.key==='bus'){const sub=N.key==='subway',ai=sub?STIDX[a]:N.nodes[a].i,bi=sub?STIDX[b]:N.nodes[b].i;const arr=(sub?subArrivals:busArrivals)(ai,t,{to:bi,n:2});const o=arr.find(x=>x.t>=t-20);if(!o)return null;const p=(sub?NYC.sub:NYC.bus).pats[o.pi],k1=p.s.indexOf(ai),k2=p.s.indexOf(bi,k1+1);return{t:o.t,ride:(p.o[k2]-p.o[k1])/60,to:tidyHead(o.to),pi:o.pi,t0:o.t-p.o[k1],r:o.r,n:k2-k1};}
- if(N.key==='taxi'){const d=taxiDeps(L,t,1)[0];return d?{t:d,ride:L.min[0],to:N.nodes[b].n}:null;}
- return null;}
-// sample helicopter shuttle schedule: every 30 min, 7:00-21:30 New York time
-function taxiDeps(L,t,n){const N0=nyNow(t),out=[];for(let day=0;day<2&&out.length<n;day++){const mid=N0.mid+day*86400;for(let s=7*3600+(L.off||0);s<=21.5*3600;s+=1800){const tt=mid+s;if(tt>=t)out.push(tt);if(out.length>=n)break;}}return out;}
+function towardOf(N,L,l){const fw=L.stops.indexOf(l.stops[l.stops.length-1])>L.stops.indexOf(l.stops[0]);return L.to[fw?1:0];}
+// next timetabled train for a leg: {t, ride (min), to, pi, t0, r, n, k1, k2}
+function liveLeg(N,L,l,t){const a=l.stops[0],b=l.stops[l.stops.length-1],ai=STIDX[a],bi=STIDX[b];
+ const o=subArrivals(ai,t,{to:bi,n:2}).find(x=>x.t>=t-20);if(!o)return null;const p=NYC.sub.pats[o.pi],k1=p.s.indexOf(ai),k2=p.s.indexOf(bi,k1+1);
+ return{t:o.t,ride:(p.o[k2]-p.o[k1])/60,to:tidyHead(o.to),pi:o.pi,t0:o.t-p.o[k1],r:o.r,n:k2-k1,k1,k2};}
 function planNow(){
- const N=MV.net;const a=planRoute(N,MV.from,MV.to,N.key==='bus'?4:3),b=planRoute(N,MV.from,MV.to,25);
+ const N=MV.net;const a=planRoute(N,MV.from,MV.to,3),b=planRoute(N,MV.from,MV.to,25);
  const out=[];if(a)out.push(Object.assign(a,{label:'Fastest'}));if(b&&a&&b.xf<a.xf)out.push(Object.assign(b,{label:'Fewer changes'}));
- MV.routes=out.length?out:null;MV.ri=0;MV.pick=null;
+ MV.routes=out.length?out:null;MV.ri=0;MV.pick=null;MV.sel=null;MV.selExit=null;
 }
 function drawRoute(){
  const g=$('#rt',svg);if(!g)return;
  if(!MV.routes){g.innerHTML='';svg.classList.remove('rting');$$('.sn',svg).forEach(e=>e.classList.remove('rs'));return;}
  const N=MV.net,r=MV.routes[MV.ri];let s='',all='';const ids=new Set();
- r.legs.forEach(l=>{const d=legD(N,l);all+=d;s+=`<path class="rbk" d="${d}" stroke-width="${N.lw+8}"/><path class="rln" d="${d}" stroke="${N.lines[l.li].c}" stroke-width="${N.lw+3}"/>`;l.stops.forEach(x=>ids.add(x));});
+ r.legs.forEach(l=>{const d=legD(N,l);all+=d;s+=`<path class="rbk" d="${d}" stroke-width="${N.lw+8}"/><path class="rln" d="${d}" stroke="${rcol(l.rid)}" stroke-width="${N.lw+3}"/>`;legStops(l).forEach(x=>ids.add(x));});
  const A=N.nodes[r.legs[0].stops[0]],B=N.nodes[MV.to],dt=n=>`M${n.x.toFixed(1)} ${n.y.toFixed(1)}h0`;
  r.legs.slice(1).forEach(l=>{s+=`<path class="rxf" d="${dt(N.nodes[l.stops[0]])}"/>`;});
  s+=`<path class="rst" d="${dt(A)}"/><path class="rend" d="${dt(B)}"/><path id="rpath" d="${all}" fill="none" stroke="none"/><path id="rdot" class="rdt" d="M0 0h0" style="display:none"/>`;
  g.innerHTML=s;svg.classList.add('rting');$$('.sn',svg).forEach(e=>e.classList.toggle('rs',ids.has(e.dataset.s)));
 }
+// every station a leg's train stops at (from the timetabled train when there is one)
+function legStops(l){if(l.live){const p=NYC.sub.pats[l.live.pi];return p.s.slice(l.live.k1,l.live.k2+1).map(si=>NYC.sub.st[si][0]);}return l.stops;}
 function preview(){const p=$('#rpath',svg),dot=$('#rdot',svg);if(!p)return;const L=p.getTotalLength();dot.style.display='';const t0=performance.now(),D=Math.min(7000,2200+L*3);cancelAnimationFrame(MV.raf);
  const st=now=>{const f=Math.min(1,(now-t0)/D),pt=p.getPointAtLength(easeIO(f)*L);dot.setAttribute('d',`M${pt.x.toFixed(1)} ${pt.y.toFixed(1)}h0`);if(f<1)MV.raf=requestAnimationFrame(st);};MV.raf=requestAnimationFrame(st);}
 async function closeMap(quick){
  if(!state.map)return;cancelAnimationFrame(MV.raf);clearInterval(MV.vt);mapv.classList.remove('in');
  const own=!quick&&!state.busy;if(own)state.busy=true;
  try{if(!quick)await sleep(REDUCE?0:420);
-  mapv.classList.remove('show');document.body.classList.remove('mapping');state.map=null;$('#sheet').classList.remove('min');renderSheet();
+  mapv.classList.remove('show');document.body.classList.remove('mapping');state.map=null;$('#sheet').classList.remove('min');setDock(state.sec);renderSheet();
   if(!quick&&state.env!=='under'){const v=curView();await fly([{p:v.p,l:v.l,f:v.f,t:1}],1.3);settle(v);}}finally{if(own)state.busy=false;}
 }
 // ---------- map sheets ----------
 function stopName(id){return esc(MV.net.nodes[id].n);}
-function grpBul(g){return bul(g.id==='GS'||g.id==='FS'||g.id==='H'?'S':g.id,g.c,g.sq,g.tc);}
-function lineBul(L){const N=MV.net;return grpBul(N.groups[grpOf(N,L.i)]);}
-function legBul(N,l){if(N.key==='subway')return rbul(l.rid==='S'?'GS':l.rid);if(N.key==='bus')return bbul(l.rid);return lineBul(N.lines[l.li]);}
-const NOTE={subway:'Scheduled times from the MTA subway timetable',bus:'Scheduled times from the MTA bus timetable',taxi:'Helicopter shuttles · sample schedule, not live',flights:'Typical journey times · check operators before you travel'};
+function grpBul(g){return bul(g.id==='GS'||g.id==='FS'||g.id==='H'?'S':g.id,g.c,0,g.tc);}
+const NOTE='Scheduled times from the MTA subway timetable · not live';
 function introSheet(){
  const N=MV.net;
- return`<div class="hd"><div><h2>${esc(N.title)}</h2><p class="sub">Tap a line to pick it out, or tap two stops to plan a trip.</p></div></div>`+
-  N.groups.map((g,i)=>{const L=N.lines[g.main];return`<button class="row" data-act="pickl" data-v="${i}">${grpBul(g)}<span class="g"><b>${esc(g.name)}</b><small>${esc(N.nodes[L.stops[0]].n)} – ${esc(N.nodes[L.stops[L.stops.length-1]].n)}${N.key==='subway'||N.key==='bus'?' · about every '+Math.round(g.h)+' min':L.min?' · '+L.min[0]+' min':''}</small></span></button>`;}).join('')+
-  `<p class="note" style="margin-top:8px">${NOTE[N.key]}</p>`;
+ return`<div class="hd"><div><h2>Subway map</h2><p class="sub">Tap a station for its trains, exits and what's nearby. Tap a line to see where it stops.</p></div></div>`+
+  N.groups.map((g,i)=>{const L=N.lines[g.main];return`<button class="row" data-act="pickl" data-v="${i}">${grpBul(g)}<span class="g"><b>${esc(g.name)}</b><small>${esc(N.nodes[L.stops[0]].n)} – ${esc(N.nodes[L.stops[L.stops.length-1]].n)}</small></span></button>`;}).join('')+
+  `<p class="note" style="margin-top:8px">${NOTE}</p>`;
 }
+// a station (complex): which trains stop, next trains each way, exits, what's nearby
+function stationSheet(t){
+ const N=MV.net,id=MV.sel,cid=cidOf(id),ids=complexStops(cid).length?complexStops(cid):[id],nm=complexName(cid)||N.nodes[id].n,meta=NYC.sub.meta[id]||[];
+ const BOR={M:'Manhattan',Bk:'Brooklyn',Q:'Queens',Bx:'The Bronx',SI:'Staten Island'};
+ const all=complexRoutes(cid),seen=new Set();let tr='';
+ for(const sid of ids){const m=NYC.sub.meta[sid]||[];for(const d of[0,1]){const a=subArrivals(STIDX[sid],t-20,{d,n:3}).filter(o=>o.t>t-24&&o.t<t+5400).slice(0,3);
+  a.forEach(o=>seen.add(subGrp(o.r)));if(!a.length&&!m[d?2:1])continue;
+  const lab=m[d?2:1]||(a[0]?'To '+tidyHead(a[0].to):'');if(!a.length){tr+=`<div class="row"><span class="bls">${stopRoutes(sid).map(sb).join('')}</span><div class="g"><b>${esc(lab)}</b><small>No trains in the next 90 min</small></div></div>`;continue;}
+  tr+=`<div class="row"><span class="bls">${stopRoutes(sid).map(sb).join('')}</span><div class="g"><b>${esc(lab)}</b><small>Next to ${esc(tidyHead(a[0].to))}</small><small class="arr">${a.map(o=>`<span>${sb(subGrp(o.r))} ${fmtEta(o.t-t,24)}</span>`).join('')}</small></div><div class="et"><b class="${a[0].t-t<40?'now':''}">${fmtEta(a[0].t-t,24)}</b><small>${clock(a[0].t)}</small></div></div>`;}}
+ const off=all.filter(r=>!seen.has(r));
+ const ex=exitsFor(cid,N.nodes[id].x/MS,N.nodes[id].y/MS),pl=placesNear(N.nodes[id].x/MS,N.nodes[id].y/MS,380,8);
+ const place=MV.place!=null?NYC.near.poi[MV.place]:null;
+ let h=`<div class="hd hs"><div><h2>${esc(nm)}</h2><div class="bls">${all.map(sb).join('')}</div><p class="sub">${BOR[meta[3]]||''}${meta[4]?' · '+(meta[4]==='Subway'?'Underground':meta[4]):''}${cid===HERE.cid?' · your station':''}</p></div></div>`;
+ if(place){const d=Math.hypot(place[0]-N.nodes[id].x/MS,place[1]-N.nodes[id].y/MS);const be=ex.slice().sort((a,b)=>Math.hypot(a.x-place[0],a.z-place[1])-Math.hypot(b.x-place[0],b.z-place[1]))[0];
+  h+=`<div class="tipc"><b>Nearest station to ${esc(place[2])}</b><small>About ${walkMin(d)} min walk${be?' · use the '+esc(be.title)+' exit':''}</small></div>`;}
+ h+=`<div class="two"><button class="pri" data-act="dirhere" data-v="${esc(id)}">${ico('here')}Directions here</button><button class="sec" data-act="fromhere" data-v="${esc(id)}">Start from here</button></div>`;
+ h+=`<h3>Trains</h3>${tr||'<p class="note">No trains scheduled here in the next 90 min</p>'}`;
+ if(off.length)h+=`<p class="note">Not stopping here right now: ${off.map(sb).join('')} · they may run at other times or on other days</p>`;
+ h+=`<p class="note">${NOTE}</p>`;
+ if(ex.length)h+=`<h3>Exits <small class="cnt">${ex.length}</small></h3>`+groupExits(ex).map(g=>exitRow(g.e,null,'mexit',g.n)).join('');
+ if(pl.length)h+=`<h3>Nearby</h3>`+pl.map(p=>placeRow(p,{x:N.nodes[id].x/MS,z:N.nodes[id].y/MS})).join('');
+ return h+`<button class="sec" data-act="unsel">Back to the whole map</button>`;
+}
+function exitSheet(){
+ const e=exitInfo(MV.selExit),nm=complexName(e.cid),pl=placesNear(e.x,e.z,250,10);
+ return`<div class="hd">${xIco(e)}<div><h2>${esc(e.title)}</h2><p class="sub">${esc(e.kind)} · ${esc(nm)} ${e.rs.map(sb).join('')}</p></div></div>
+ ${e.only?`<p class="note warn">${e.only} at this entrance</p>`:''}${e.bld?`<p class="note">Through ${esc(e.bld)}</p>`:''}
+ ${e.in3d?`<button class="pri" data-act="exit" data-v="${e.cid}|${e.i}">${ico('street')}See it at street level</button>`:'<p class="note">Street level in 3D covers Midtown, about 30th to 61st St.</p>'}
+ <h3>What's here</h3>${pl.length?pl.map(p=>placeRow(p,e)).join(''):'<p class="note">No named places in the city data within a few minutes</p>'}
+ <button class="sec" data-act="backst">Back to ${esc(nm)}</button>`;}
 function lineSheet(){
- const N=MV.net,g=N.groups[MV.pick],L=N.lines[g.main];
- const st=L.stops.map(id=>{const others=[...new Set(linesAt(N,id).map(i=>grpOf(N,i)))].filter(i=>i!==MV.pick).slice(0,6).map(i=>grpBul(N.groups[i])).join('');return`<li class="${others?'x':''}"><button data-act="stop" data-v="${esc(id)}"><i></i><span>${stopName(id)}${id===N.you?' <small style="color:#1f6feb;font-weight:700"> · You</small>':''}</span><span class="bls">${others}</span></button></li>`;}).join('');
- return`<div class="hd">${grpBul(g)}<div><h2>${esc(g.name)}</h2><p class="sub">${stopName(L.stops[0])} – ${stopName(L.stops[L.stops.length-1])}</p></div></div>
- <p class="note">${(()=>{const v=vehCount(g);return v?v+' · ':'';})()}tap a stop to route there from ${stopName(MV.from||N.you)}.</p><ol class="stops" style="--c:${g.c}">${st}</ol>
+ const N=MV.net,g=N.groups[MV.pick],P=patternFor(g.id,MV.pdir),dn=dirNames(g.id);
+ if(!P)return`<div class="hd">${grpBul(g)}<div><h2>${esc(g.name)}</h2></div></div><p class="note">No timetabled trains for this line.</p><button class="sec" data-act="unpick">Show all lines</button>`;
+ const p=P.p,skipBy={};P.skipAt.forEach(s=>(skipBy[s.after]=skipBy[s.after]||[]).push(s.id));
+ let li='';p.s.forEach((si,k)=>{const sid=NYC.sub.st[si][0],others=complexRoutes(cidOf(sid)).filter(r=>r!==g.id).slice(0,7).map(sb).join('');
+  li+=`<li class="${others?'x':''}"><button data-act="stop" data-v="${esc(sid)}"><i></i><span>${stopName(sid)}${cidOf(sid)===HERE.cid?' <small style="color:#1f6feb;font-weight:700"> · You</small>':''}<small class="tm">${k?'+'+Math.round(p.o[k]/60)+' min':'start'}</small></span><span class="bls">${others}</span></button></li>`;
+  if(skipBy[k])li+=`<li class="skip"><span>Runs through without stopping: ${skipBy[k].map(id=>stopName(id)).join(', ')}</span></li>`;});
+ const freq=P.nNow?`about every ${Math.max(2,Math.round(60/P.nNow))} min right now`:'not running in the next hour';
+ return`<div class="hd">${grpBul(g)}<div><h2>${esc(g.name)}</h2><p class="sub">${esc(P.from)} → ${esc(P.to)} · ${p.s.length} stops · ${Math.round(p.o[p.o.length-1]/60)} min</p></div></div>
+ <div class="seg">${dn.map((n,d)=>`<button data-act="pdir" data-v="${d}" aria-pressed="${MV.pdir===d}">To ${esc(n)}</button>`).join('')}</div>
+ <p class="note">${freq} · stops shown are the ones most ${esc(g.id==='GS'?'S':g.id)} trains make right now</p><ol class="stops" style="--c:${g.c}">${li}</ol>
  <button class="sec" data-act="unpick">Show all lines</button>`;
 }
 function routeSheet(t){
@@ -1903,23 +1834,36 @@ function routeSheet(t){
  let h=`<div class="hd"><div><h2>${stopName(MV.from)} to ${stopName(MV.to)}</h2></div></div>`;
  if(MV.routes.length>1)h+=`<div class="seg">${MV.routes.map((o,i)=>`<button data-act="ropt" data-v="${i}" aria-pressed="${i===MV.ri}">${o.label} · ${Math.round(o.total)} min</button>`).join('')}</div>`;
  h+=`<div class="sum"><b>${Math.round(r.total)} min</b><span class="sub">arrive about ${clock(t+r.total*60)} · ${r.xf?r.xf+' change'+(r.xf>1?'s':''):'no changes'}</span></div><ol class="legs">`;
- r.legs.forEach((l,i)=>{const L=N.lines[l.li],a=l.stops[0],b=l.stops[l.stops.length-1];
-  if(l.walk>.5)h+=`<li><span style="width:28px;text-align:center;flex:none">${ico('walk','style="width:20px;height:20px"')}</span><div class="g"><b>${i?'Change':'Walk'} to ${N.nodes[a].n===N.nodes[i?r.legs[i-1].stops[r.legs[i-1].stops.length-1]:MV.from].n?'the '+lineBul(L)+' platform':stopName(a)}</b><small>About ${Math.max(1,Math.round(l.walk))} min walk</small></div></li>`;
-  else if(i)h+=`<li><span style="width:28px;text-align:center;flex:none">${ico('walk','style="width:20px;height:20px"')}</span><div class="g"><b>Change at ${stopName(a)}</b><small>Same station</small></div></li>`;
-  const verb=N.key==='taxi'?'Fly':N.key==='bus'?'Ride':N.key==='flights'?'Take':'Board';const ns=l.n||l.stops.length-1;
-  const nm=N.key==='flights'?esc(L.name):`${esc(rn(l.rid))} toward ${esc(l.toward)}`;
-  h+=`<li>${legBul(N,l)}<div class="g"><b>${verb} ${nm}</b><small>${stopName(a)} → ${stopName(b)}${N.key==='flights'?'':' · '+ns+' stop'+(ns>1?'s':'')} · ${Math.max(1,Math.round(l.ride))} min</small>${l.live?`<small class="live">${N.key==='taxi'?'Departs':N.key==='bus'?'Bus at':'Train at'} ${clock(l.live.t)} · in ${Math.max(0,Math.round((l.live.t-t)/60))} min</small>`:N.key==='flights'?`<small>Runs about every ${Math.round(L.h)} min</small>`:''}</div></li>`;});
- const lastS=r.legs[r.legs.length-1].stops.slice(-1)[0];if(r.endWalk>.5)h+=`<li><span style="width:28px;text-align:center;flex:none">${ico('walk','style="width:20px;height:20px"')}</span><div class="g"><b>Walk to ${N.nodes[lastS].n===N.nodes[MV.to].n?'the '+grpBul(N.groups[N._at[MV.to]?grpOf(N,N._at[MV.to][0][0]):0])+' platform':stopName(MV.to)}</b><small>About ${Math.max(1,Math.round(r.endWalk))} min walk</small></div></li>`;
- h+=`<li><span style="width:28px;text-align:center;flex:none">${ico('here','style="width:20px;height:20px"')}</span><div class="g"><b>Arrive at ${stopName(MV.to)}</b></div></li></ol>`;
- if(N.key==='bus'){const A=N.nodes[MV.from],B=N.nodes[MV.to],m=(Math.abs(A.x-B.x)+Math.abs(A.y-B.y))/MS;h+=`<div class="alt">${['drive','bike','walk'].map(k=>`<div><small>${ico(k==='drive'?'car':k)}${k[0].toUpperCase()+k.slice(1)}</small><b>${hm(modeMin(k,m))}</b><small>${(m/1609).toFixed(1)} mi</small></div>`).join('')}</div>`;}
- h+=`<p class="note">${NOTE[N.key]}</p><button class="pri" data-act="start">${ico('here')}Start trip</button><div class="two"><button class="sec" data-act="preview">${ico('play','style="width:18px;height:18px"')} Preview</button><button class="sec" data-act="clear">Clear</button></div>`;
+ const W='style="width:28px;text-align:center;flex:none"',wi=ico('walk','style="width:20px;height:20px"');
+ r.legs.forEach((l,i)=>{const a=l.stops[0],b=l.stops[l.stops.length-1],prevEnd=i?r.legs[i-1].stops.slice(-1)[0]:MV.from;
+  if(l.walk>.5)h+=`<li><span ${W}>${wi}</span><div class="g"><b>${i?'Change':'Walk'} to ${N.nodes[a].n===N.nodes[prevEnd].n?'the '+sb(l.rid)+' platform':stopName(a)}</b><small>About ${Math.max(1,Math.round(l.walk))} min walk</small></div></li>`;
+  else if(i)h+=`<li><span ${W}>${wi}</span><div class="g"><b>Change at ${stopName(a)}</b><small>Same platform area</small></div></li>`;
+  const st=legStops(l),ns=st.length-1;
+  h+=`<li>${sb(l.rid)}<div class="g"><b>Board ${esc(rn(l.rid))} toward ${esc(l.toward)}</b><small>${stopName(a)} → ${stopName(b)} · ${Math.max(1,Math.round(l.ride))} min</small>${l.live?`<small class="live">Train at ${clock(l.live.t)} · ${l.live.t-t<50?'leaving now':'in '+Math.round((l.live.t-t)/60)+' min'}</small>`:''}
+   <details class="rs"><summary>${ns} stop${ns>1?'s':''}</summary><ol>${st.slice(1).map((s,k)=>`<li${k===ns-1?' class="end"':''}>${stopName(s)}${k===ns-1?' · get off':''}</li>`).join('')}</ol></details></div></li>`;});
+ const lastS=r.legs[r.legs.length-1].stops.slice(-1)[0];
+ if(r.endWalk>.5)h+=`<li><span ${W}>${wi}</span><div class="g"><b>Walk to ${N.nodes[lastS].n===N.nodes[MV.to].n?'the '+stopRoutes(MV.to).map(sb).join('')+' platform':stopName(MV.to)}</b><small>About ${Math.max(1,Math.round(r.endWalk))} min walk</small></div></li>`;
+ h+=`<li><span ${W}>${ico('here','style="width:20px;height:20px"')}</span><div class="g"><b>Arrive at ${stopName(MV.to)}</b></div></li></ol>`;
+ const cid=cidOf(MV.to),ex=exitsFor(cid);
+ if(ex.length){const gx=groupExits(ex);h+=`<h3>Exits at ${esc(complexName(cid)||N.nodes[MV.to].n)} <small class="cnt">${ex.length}</small></h3>`+gx.slice(0,6).map(g=>exitRow(g.e,null,'mexit',g.n)).join('')+(gx.length>6?`<button class="sec" data-act="selto">All ${ex.length} exits and what's nearby</button>`:'');}
+ h+=`<p class="note">${NOTE}</p><button class="pri" data-act="start">${ico('here')}Start trip</button><div class="two"><button class="sec" data-act="preview">${ico('play','style="width:18px;height:18px"')} Preview</button><button class="sec" data-act="clear">Clear</button></div>`;
  return h;
 }
-function mapSheet(t){if(MV.routes)return routeSheet(t);if(MV.pick!=null)return lineSheet();return introSheet();}
+function mapSheet(t){if(MV.routes)return routeSheet(t);if(MV.selExit)return exitSheet();if(MV.sel)return stationSheet(t);if(MV.pick!=null)return lineSheet();return introSheet();}
+function tickMap(t){const k=Math.floor(t/30);if(MV.sel&&!MV.routes&&!MV.selExit&&MV._tk!==k){MV._tk=k;const y=$('#sc').scrollTop;renderSheetKeep(y);}}
+function renderSheetKeep(y){const sc=$('#sc');sc.innerHTML=mapSheet(nowS());sc.scrollTop=y;}
 function mapAct(a,v){
  if(a==='pickl')pickLine(+v);
  else if(a==='unpick'){MV.pick=null;renderSheet();refresh();}
- else if(a==='stop')tapStop(v);
+ else if(a==='pdir'){MV.pdir=+v;renderSheet();refresh();}
+ else if(a==='stop')selStation(v);
+ else if(a==='unsel'){MV.sel=null;MV.selExit=null;MV.place=null;renderSheet();refresh();}
+ else if(a==='dirhere'){MV.to=v;MV.from=MV.from&&MV.from!==v?MV.from:MV.net.you;if(MV.from===v){MV.routes=null;MV.slot='from';renderSheet();refresh(false);return;}planNow();renderSheet();refresh();}
+ else if(a==='fromhere'){MV.from=v;MV.sel=null;if(MV.to&&MV.to!==v)planNow();else{MV.to=null;MV.slot='to';}renderSheet();refresh();}
+ else if(a==='mexit'){const e=exitById(v);if(e){if(!MV.sel||cidOf(MV.sel)!==e.cid)MV.sel=complexStops(e.cid)[0];MV.selExit=e;MV.routes=null;renderSheet();refresh();}}
+ else if(a==='backst'){MV.selExit=null;renderSheet();refresh();}
+ else if(a==='selto'){selStation(MV.to);}
+ else if(a==='exit'){const e=exitById(v);if(e)closeMap(true).then(()=>goExit(e));}
  else if(a==='ropt'){MV.ri=+v;renderSheet();refresh();}
  else if(a==='preview')preview();
  else if(a==='start')startTrip();
@@ -1933,71 +1877,64 @@ svg.addEventListener('pointermove',e=>{const p=MP.get(e.pointerId);if(!p)return;
  if(Math.hypot(p.x-p.sx,p.y-p.sy)>6)mMoved=true;const k=MV.vb.w/innerWidth;
  if(MP.size===1&&mMoved){MV.vb.x-=dx*k;MV.vb.y-=dy*k;setVB();}
  else if(MP.size===2){const[a,b]=[...MP.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(mPinch)zoomMap((a.x+b.x)/2,(a.y+b.y)/2,mPinch/d);mPinch=d;}});
-function hitAt(x,y){const els=document.elementsFromPoint(x,y);for(const el of els){if(!svg.contains(el))continue;const sn=el.closest('.sn');if(sn&&getComputedStyle(sn).display!=='none'&&!sn.classList.contains('dim'))return{s:sn.dataset.s};}for(const el of els){if(!svg.contains(el))continue;const ln=el.closest('.ln');if(ln)return{g:+ln.dataset.g};}return null;}
-const mUp=e=>{const p=MP.get(e.pointerId);MP.delete(e.pointerId);if(p&&!mMoved&&MP.size===0){const h=hitAt(e.clientX,e.clientY);if(h&&h.s!=null)tapStop(h.s);else if(h&&h.g!=null)pickLine(h.g);else if(MV.pick!=null&&!MV.routes){MV.pick=null;renderSheet();refresh(false);}}if(MP.size<2)mPinch=0;};
+function hitAt(x,y){const els=document.elementsFromPoint(x,y);
+ for(const el of els){if(!svg.contains(el))continue;const xm=el.closest('.xm');if(xm)return{x:xm.dataset.x};}
+ for(const el of els){if(!svg.contains(el))continue;const sn=el.closest('.sn');if(sn&&getComputedStyle(sn).display!=='none')return{s:sn.dataset.s};}
+ for(const el of els){if(!svg.contains(el))continue;const ln=el.closest('.ln');if(ln)return{g:+ln.dataset.g};}return null;}
+const mUp=e=>{const p=MP.get(e.pointerId);MP.delete(e.pointerId);if(p&&!mMoved&&MP.size===0){const h=hitAt(e.clientX,e.clientY);
+ if(h&&h.x)mapAct('mexit',h.x);else if(h&&h.s!=null)tapStop(h.s);else if(h&&h.g!=null)pickLine(h.g);else if((MV.pick!=null||MV.sel)&&!MV.routes){MV.pick=null;MV.sel=null;MV.selExit=null;MV.place=null;renderSheet();refresh(false);}}if(MP.size<2)mPinch=0;};
 svg.addEventListener('pointerup',mUp);svg.addEventListener('pointercancel',e=>{MP.delete(e.pointerId);mPinch=0;});
-function zoomMap(px,py,f){const vb=MV.vb,nw=clamp(vb.w*f,innerWidth/3.2,innerWidth/.04),k=nw/vb.w;vb.x=vb.x+(px/innerWidth)*vb.w*(1-k);vb.y=vb.y+(py/innerHeight)*vb.h*(1-k);vb.w=nw;vb.h=vb.h*k;setVB();}
+function zoomMap(px,py,f){const vb=MV.vb,nw=clamp(vb.w*f,innerWidth/8,innerWidth/.04),k=nw/vb.w;vb.x=vb.x+(px/innerWidth)*vb.w*(1-k);vb.y=vb.y+(py/innerHeight)*vb.h*(1-k);vb.w=nw;vb.h=vb.h*k;setVB();}
 svg.addEventListener('wheel',e=>{e.preventDefault();syncVB();zoomMap(e.clientX,e.clientY,Math.exp(e.deltaY*.0015));},{passive:false});
 $('#mBack').addEventListener('click',()=>closeMap());
 $('#mSwap').addEventListener('click',()=>{[MV.from,MV.to]=[MV.to,MV.from];if(MV.from&&MV.to)planNow();else MV.routes=null;renderSheet();refresh();});
 $('#mFrom').addEventListener('click',()=>{MV.slot=MV.slot==='from'?null:'from';refresh(false);});
 $('#mTo').addEventListener('click',()=>{MV.slot=MV.slot==='to'?null:'to';refresh(false);});
 $('#mChips').addEventListener('click',e=>{const b=e.target.closest('.lc');if(b)pickLine(+b.dataset.g);});
-$('#mSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.v===MV.key)return;state.aTab=b.dataset.v;setMapNet(b.dataset.v);state.map=MV.key;renderMap();drawIn();});
 
-// ---------- vehicles on the maps (from the timetable) ----------
+// ---------- trains on the map (from the timetable) ----------
 const SEGC={};
 function subSegPts(a,b){const k=a+'>'+b;if(SEGC[k])return SEGC[k];const S=NYC.sub;let P=null;
  for(const L of S.lines){const pa=L.p.indexOf(a),pb=L.p.indexOf(b);if(pa<0||pb<0||Math.abs(pa-pb)>40)continue;const seg=pa<pb?L.p.slice(pa,pb+1):L.p.slice(pb,pa+1).reverse();P=seg.map(q=>Array.isArray(q)?{x:q[0]*MS,y:q[1]*MS}:{x:S.st[q][2]*MS,y:S.st[q][3]*MS});break;}
  if(!P)P=[a,b].map(i=>({x:S.st[i][2]*MS,y:S.st[i][3]*MS}));return SEGC[k]=P;}
 function alongPts(P,f){let tot=0;const d=[];for(let i=1;i<P.length;i++){const l=Math.hypot(P[i].x-P[i-1].x,P[i].y-P[i-1].y);d.push(l);tot+=l;}let r=f*tot;for(let i=1;i<P.length;i++){if(r<=d[i-1]||i===P.length-1){const k=d[i-1]?clamp(r/d[i-1],0,1):0;return{x:lerp(P[i-1].x,P[i].x,k),y:lerp(P[i-1].y,P[i].y,k),ax:P[i].x-P[i-1].x,ay:P[i].y-P[i-1].y};}r-=d[i-1];}return{x:P[0].x,y:P[0].y,ax:1,ay:0};}
-function alongArc(a,b,k,f){const mx=(a.x+b.x)/2,my=(a.y+b.y)/2,dx=b.x-a.x,dy=b.y-a.y,cx=mx-dy*k,cy=my+dx*k,u=1-f;return{x:u*u*a.x+2*u*f*cx+f*f*b.x,y:u*u*a.y+2*u*f*cy+f*f*b.y,ax:2*u*(cx-a.x)+2*f*(b.x-cx),ay:2*u*(cy-a.y)+2*f*(b.y-cy)};}
-function vehicles(t,all){
- const N=MV.net,out=[],vb=MV.vb,m=vb.w*.1,inV=(x,y)=>all||(x>vb.x-m&&x<vb.x+vb.w+m&&y>vb.y-m&&y<vb.y+vb.h+m);
- if(N.key==='subway'){const gi={};N.groups.forEach((g,i)=>gi[g.id]=i);
-  for(const r of subRunning(t)){const p=NYC.sub.pats[r.pi],ps=patPos(p,r.e,15),k=ps.k;let q;
-   if(k>=p.s.length-1){const s=NYC.sub.st[p.s[k]];q={x:s[2]*MS,y:s[3]*MS,ax:1,ay:0};}else q=alongPts(subSegPts(p.s[k],p.s[k+1]),ps.f);
-   if(!inV(q.x,q.y))continue;const len=Math.hypot(q.ax,q.ay)||1,o=all?0:vb.w/innerWidth*5;out.push({g:gi[subGrp(p.r)],x:q.x+(-q.ay/len)*o,y:q.y+(q.ax/len)*o,a:Math.atan2(q.ay,q.ax),pi:r.pi});}
-  return out;}
- if(N.key==='bus'){const gi={};N.groups.forEach((g,i)=>gi[g.id]=i);
-  for(const r of busRunning(t)){const p=NYC.bus.pats[r.pi];if(!p.L)continue;const ps=patPos(p,r.e,16),k=ps.k,u1=p.u[k],u2=p.u[Math.min(k+1,p.u.length-1)];if(u1==null||u2==null)continue;const q=polyAt(p.L.P,lerp(u1,u2,ps.f));const x=q.x*MS,y=q.z*MS;if(!inV(x,y))continue;out.push({g:gi[p.r],x,y,a:Math.atan2(q.dz,q.dx),pi:r.pi});}
-  return out;}
- if(N.key==='taxi'){N.lines.forEach((L,i)=>{const fm=L.min[0]*60;for(const[d,o]of[[1,0],[-1,900]]){const N0=nyNow(t);for(let s=7*3600+(L.off||0)+o;s<=22*3600;s+=1800){const u=t-(N0.mid+s);if(u>0&&u<fm){const a=N.nodes[L.stops[d>0?0:1]],b=N.nodes[L.stops[d>0?1:0]];const q=alongArc(a,b,d>0?L.arc:-L.arc,smooth(u/fm));out.push({g:i,x:q.x,y:q.y,a:Math.atan2(q.ay,q.ax),plane:1});}}}});return out;}
- return out;
-}
-function vehCount(g){const N=MV.net;const v=vehicles(nowS(),true).filter(o=>o.g===N.groups.indexOf(g)).length;const w=N.veh||'vehicle';if(!w)return'';return v+' '+w+(v===1?'':(w==='bus'?'es':'s'))+' running now';}
+function vehicles(t){
+ const N=MV.net,out=[],vb=MV.vb,m=vb.w*.1,gi={};N.groups.forEach((g,i)=>gi[g.id]=i);
+ for(const r of subRunning(t)){const p=NYC.sub.pats[r.pi],ps=patPos(p,r.e,15),k=ps.k;let q;
+  if(k>=p.s.length-1){const s=NYC.sub.st[p.s[k]];q={x:s[2]*MS,y:s[3]*MS,ax:1,ay:0};}else q=alongPts(subSegPts(p.s[k],p.s[k+1]),ps.f);
+  if(!(q.x>vb.x-m&&q.x<vb.x+vb.w+m&&q.y>vb.y-m&&q.y<vb.y+vb.h+m))continue;const len=Math.hypot(q.ax,q.ay)||1,o=vb.w/innerWidth*5;out.push({g:gi[subGrp(p.r)],r:p.r,x:q.x+(-q.ay/len)*o,y:q.y+(q.ax/len)*o,a:Math.atan2(q.ay,q.ax),pi:r.pi});}
+ return out;}
 function drawVehicles(){
  const g=$('#vh',svg);if(!g||!state.map)return;const N=MV.net,vs=vehicles(nowS()),k=(MV.vb.w/innerWidth).toFixed(3);
- const act=MV.routes?new Set(MV.routes[MV.ri].legs.map(l=>grpOf(N,l.li))):(MV.pick!=null?new Set([MV.pick]):null);
- const sm=N.key==='subway'&&+k>1.2;
- g.innerHTML=vs.slice(0,700).map(o=>{const G=N.groups[o.g];if(!G)return'';const c=G.c,on=!act||act.has(o.g);const tr=`translate(${o.x.toFixed(1)} ${o.y.toFixed(1)}) rotate(${(o.a*180/PI).toFixed(0)}) scale(${k})`;
-  return o.plane?`<g class="vd${on?'':' off'}" transform="${tr}"><path d="M9 0L-6 -6.5L-3 0L-6 6.5Z" fill="${c}" stroke="var(--map)" stroke-width="2" stroke-linejoin="round"/></g>`
-   :sm?`<g class="vd${on?'':' off'}" transform="${tr}"><rect x="-4" y="-3" width="8" height="6" rx="3" fill="${c}" stroke="var(--map)" stroke-width="1.4"/></g>`
+ let act=null;if(MV.routes)act=new Set(MV.routes[MV.ri].legs.map(l=>gIdx(subGrp(l.rid))));else if(MV.pick!=null)act=new Set([MV.pick]);
+ const pat=MV.pick!=null&&!MV.routes?patternFor(N.groups[MV.pick].id,MV.pdir):null;
+ const sm=+k>1.2;
+ g.innerHTML=vs.slice(0,700).map(o=>{const G=N.groups[o.g];if(!G)return'';const on=!act||act.has(o.g),c=G.c;const tr=`translate(${o.x.toFixed(1)} ${o.y.toFixed(1)}) rotate(${(o.a*180/PI).toFixed(0)}) scale(${k})`;
+  return sm?`<g class="vd${on?'':' off'}" transform="${tr}"><rect x="-4" y="-3" width="8" height="6" rx="3" fill="${c}" stroke="var(--map)" stroke-width="1.4"/></g>`
    :`<g class="vd${on?'':' off'}" transform="${tr}"><rect x="-8.5" y="-5" width="17" height="10" rx="5" fill="${c}" stroke="var(--map)" stroke-width="2"/><path d="M2 -2.8L6.5 0L2 2.8Z" fill="#fff"/></g>`;}).join('');
 }
 
 // ---------- trip mode ----------
 async function startTrip(){
- const N=MV.net,r=MV.routes[MV.ri],l0=r.legs[0],L=N.lines[l0.li],t=nowS();
- const legs=r.legs.map(l=>{const M=N.lines[l.li],G=N.groups[grpOf(N,l.li)],sub=N.key==='subway',rid=l.rid||G.id;return{id:sub?rn(rid):rid,c:sub?rcol(rid):N.key==='bus'?'#0039a6':G.c,tc:sub?rtc(rid):G.tc,sq:G.sq,n:l.n||l.stops.length-1,a:N.nodes[l.stops[0]].n,b:N.nodes[l.stops[l.stops.length-1]].n,toward:N.key==='flights'?M.name:l.toward};});
- const trip={key:N.key,toName:N.nodes[MV.to].n,legs,total:r.total,kind:N.key==='subway'?'train':N.key==='bus'?'bus':N.key==='taxi'?'taxi':'link'};
+ const N=MV.net,r=MV.routes[MV.ri],l0=r.legs[0],t=nowS();
+ const legs=r.legs.map(l=>({id:rn(l.rid),c:rcol(l.rid),tc:rtc(l.rid),n:legStops(l).length-1,a:N.nodes[l.stops[0]].n,b:N.nodes[l.stops[l.stops.length-1]].n,toward:l.toward}));
+ const trip={toName:N.nodes[MV.to].n,legs,total:r.total,kind:'train'};
  const lv=l0.live;
- if(lv&&lv.pi!=null){trip.pi=lv.pi;trip.t0=lv.t0;trip.arr=lv.t;trip.dwell=N.key==='bus'?20:24;trip.live=1;}
- else if(lv){trip.arr=lv.t;trip.dwell=60;trip.heli=N.key==='taxi'&&L.stops[0]==='e34'?(L.id==='JFK'?0:L.id==='EWR'?1:-1):-1;trip.live=trip.heli>=0?1:0;}
- if(trip.arr==null){trip.arr=t+(l0.walk+l0.wait)*60;trip.dwell=30;}
+ if(lv){trip.pi=lv.pi;trip.t0=lv.t0;trip.arr=lv.t;trip.dwell=24;trip.live=1;}else{trip.arr=t+(l0.walk+l0.wait)*60;trip.dwell=30;}
  trip.end=t+r.total*60;
  state.trip=trip;setTripLabel();
- const sec=N.key==='subway'?'subway':N.key==='bus'?'street':'air';
- if(state.sec===sec)await closeMap();else{await closeMap(true);await go(sec);}
- if(sec==='subway'){const lex=r.legs[0].stops[0]==='631';if(lex&&state.sub!=='platform')await setSub('platform');else if(!lex&&state.sub!=='network')await setSub('network');}
+ await closeMap(true);
+ const lex=l0.stops[0]==='631';
+ if(state.sec!=='subway')await go('subway');else{const v=curView();state.busy=true;try{await fly([{p:v.p,l:v.l,f:v.f,t:1}],1.3);settle(v);}finally{state.busy=false;}}
+ if(lex&&state.sub!=='platform')await setSub('platform');else if(!lex&&state.sub!=='network')await setSub('network');
  renderSheet();
 }
-function tripStatus(t){const T0=state.trip;if(!T0)return'';const noun=T0.kind==='bus'?'Bus':T0.kind==='taxi'?'Air taxi':T0.kind==='link'?'Next connection':'Train';
- if(t<T0.arr-40)return`${noun} ${T0.kind==='taxi'?'departs':'arrives'} in ${Math.max(1,Math.round((T0.arr-t)/60))} min · ${clock(T0.arr)}`;
- if(t<T0.arr)return`${noun} arriving now`;if(t<T0.arr+T0.dwell)return'Boarding now';if(t<T0.end)return`On your way · arrive about ${clock(T0.end)}`;return`Arrived at ${T0.toName}`;}
-function tripCard(){const T0=state.trip;if(!T0)return'';const l=T0.legs[0],verb=T0.kind==='taxi'?'Fly':T0.kind==='bus'?'Ride':T0.kind==='link'?'Take':'Board';
- const path=T0.legs.map(x=>`${esc(x.id)}${T0.kind==='link'?'':' '+x.n+' stop'+(x.n>1?'s':'')}`).join(' → ');
- return`<div class="trip"><div class="tr1"><b>Trip to ${esc(T0.toName)}</b><button data-act="endtrip">End</button></div><div class="tr2">${bul(l.id,l.c,l.sq,l.tc)}<span>${verb} ${T0.kind==='link'?esc(l.toward):esc(l.id)+' toward '+esc(l.toward)} at ${esc(l.a)}</span></div><b class="ts" data-trip></b><small>${path} · about ${Math.round(T0.total)} min</small></div>`;}
+function tripStatus(t){const T0=state.trip;if(!T0)return'';
+ if(t<T0.arr-40)return`Train arrives in ${Math.max(1,Math.round((T0.arr-t)/60))} min · ${clock(T0.arr)}`;
+ if(t<T0.arr)return`Train arriving now`;if(t<T0.arr+T0.dwell)return'Boarding now';if(t<T0.end)return`On your way · arrive about ${clock(T0.end)}`;return`Arrived at ${T0.toName}`;}
+function tripCard(){const T0=state.trip;if(!T0)return'';const l=T0.legs[0];
+ const path=T0.legs.map(x=>`${esc(x.id)} ${x.n} stop${x.n>1?'s':''}`).join(' → ');
+ return`<div class="trip"><div class="tr1"><b>Trip to ${esc(T0.toName)}</b><button data-act="endtrip">End</button></div><div class="tr2">${bul(l.id,l.c,0,l.tc)}<span>Board ${esc(l.id)} toward ${esc(l.toward)} at ${esc(l.a)}</span></div><b class="ts" data-trip></b><small>${path} · about ${Math.round(T0.total)} min</small></div>`;}
 
 // ---------- boot & loop ----------
 function resize(){const W=innerWidth,H=innerHeight;renderer.setSize(W,H,false);camera.aspect=W/H;camera.updateProjectionMatrix();setViewOffset();}
@@ -2018,7 +1955,6 @@ function loop(now){
  stepViewOffset(dt);updateNearFar();
  const mapIdle=state.map&&!anim;
  if(!mapIdle){
-  if(deco.visible){updateTraffic(dt,t);updateBuses(t,dt);updateAir(t,dt);}
   if(underG.visible)updateTrains(t);
   for(const c of CROWDS)if(c.walkers&&c.root.visible)c.update(t,dt);
   TX.wn.offset.x+=dt*.006;TX.wn.offset.y+=dt*.003;TX.wn2.offset.x+=dt*.004;TX.wn2.offset.y+=dt*.002;
@@ -2050,12 +1986,12 @@ async function boot(){
  await step('Painting facades…',makeMaterials);
  await step('Raising Midtown…',buildCity);
  await step('Digging the subway…',()=>{buildUnder();ENV_UNDER=envFrom('#5a5348','#3a352f','#1a1815').texture;});
- await step('Starting traffic…',()=>{buildTraffic();buildBuses();buildAircraft();buildParked();});
- await step('Drawing the line maps…',()=>{buildNets();initStops();initSubRows();scene.traverse(o=>{if(o.isInstancedMesh)o.frustumCulled=false;});buildLabels();resize();setEnv('city');});
+ await step('Finding the exits…',()=>{buildPlaces();buildExits();buildExitMarkers();});
+ await step('Drawing the subway map…',()=>{buildNets();initSubRows();scene.traverse(o=>{if(o.isInstancedMesh)o.frustumCulled=false;});buildLabels();resize();setEnv('city');});
  await step('Ready',()=>{settle(VIEW.home());applyCam();renderSheet();setAccent('home');setFade(true);});
  if(renderer.compile)renderer.compile(scene,camera);
  requestAnimationFrame(loop);
- if(/^(file:|http:\/\/(localhost|127\.0\.0\.1))/.test(location.href))window.__iso={renderer,scene,camera,state,go,openMap,MV,cam,setSub,applyTod,tapStop,pickLine,closeMap,UND,underG,startTrip,CROWDS,QA,NYC,NETS,BUS3,TRAF,AIR,subArrivals,busArrivals,STIDX,SUBROWS,STOPS,mnrDeps,hallPt,VIEW,settle,applyCam,setEnv,planNow,look};
+ if(/^(file:|http:\/\/(localhost|127\.0\.0\.1))/.test(location.href))window.__iso={renderer,scene,camera,state,go,openMap,MV,cam,setSub,applyTod,tapStop,pickLine,closeMap,UND,underG,startTrip,CROWDS,QA,NYC,NETS,subArrivals,STIDX,SUBROWS,hallPt,VIEW,settle,applyCam,setEnv,planNow,look,EXITS,exitsFor,placesNear,goExit,selStation,EXM};
  await sleep(120);const b=$('#boot');b.style.transition='opacity .5s';b.style.opacity=0;setTimeout(()=>b.remove(),520);
 }
 if(!T){$('#bootMsg').textContent='The 3D engine could not load. Check your connection and reload.';}
