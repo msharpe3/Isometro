@@ -147,7 +147,7 @@ for el in els:
     if kind == 'air': air.append((p, t.get('name') or ''))
     elif kind == 'water':
         if p.area > 3000*M2: water.append((p, t.get('name') or ''))
-    elif p.area > 4000*M2: green.append((kind, p, t.get('name') or ''))
+    elif p.area > (40000 if kind in ('w', 'm') else 10000)*M2: green.append((kind, p, t.get('name') or ''))  # skip small patches
 tic(f'coastline ways {len(coast)}, water {len(water)}, green {len(green)}, airports {len(air)}, roads {len(roads)}, places {len(places)}')
 
 # ---------- 2. land, from the coastline (OpenStreetMap draws it with the land on the left) ----------
@@ -187,7 +187,7 @@ def clip_polys(p): return polys(p.intersection(CLIP)) if not CLIP.contains(p) el
 base = {'v': f'OpenStreetMap, {time.strftime("%Y-%m-%d")}', 'q': Q, 'box': [X0*MS, Z0*MS, X1*MS, Z1*MS]}
 base['land'] = [e for p in polys(land) if p.area > 30 for e in [enc_poly(p, .6)] if e]
 base['water'] = [e for p, n in water for q in clip_polys(p) for e in [enc_poly(q, .6)] if e]
-base['green'] = [[k, e] for k, p, n in green for q in clip_polys(p) for e in [enc_poly(q, .5)] if e]
+base['green'] = [[k, e] for k, p, n in green for q in clip_polys(p) for e in [enc_poly(q, 1.2)] if e]
 base['air'] = [e for p, n in air for q in clip_polys(p) for e in [enc_poly(q, .8)] if e]
 base['rw'] = [e for c in runways for e in [enc_line(LineString(c).simplify(.5).coords)] if e]
 R = {}
