@@ -1,7 +1,7 @@
 kept the saved copy of MTA_Subway_Entrances_and_Exits_2024.csv - HTTP Error 410: Gone
 kept the saved copy of CommonPlace.csv - HTTP Error 410: Gone
 $ npm pack mta-gtfs-static --silent
-mta-gtfs-static-0.0.202612230447.tgz
+mta-gtfs-static-0.0.202612240453.tgz
 /home/runner/work/Isometro/Isometro/scripts/refresh.py:15: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
   d = os.path.join(TMP, name); tarfile.open(tgz).extractall(d)
 $ python3 "/home/runner/work/Isometro/Isometro/scripts/extract.py"
@@ -10,12 +10,12 @@ lines 31 [('1', 'Van Cortlandt Park-242 St'), ('2', 'Wakefield-241 St'), ('3', '
 subway timetable bytes 233705
 $ npm pack mta-subway-stations --silent
 mta-subway-stations-1.0.0.tgz
-$ python3 "/home/runner/work/Isometro/Isometro/scripts/add_station_info.py" base.json "/tmp/isometro-e2h5lqe8/mta-subway-stations/package/stations.json" sub.json
+$ python3 "/home/runner/work/Isometro/Isometro/scripts/add_station_info.py" base.json "/tmp/isometro-dyt7sw1r/mta-subway-stations/package/stations.json" sub.json
 $ python3 "/home/runner/work/Isometro/Isometro/scripts/build_near.py" "/home/runner/work/Isometro/Isometro/data/raw/MTA_Subway_Entrances_and_Exits_2024.csv" "/home/runner/work/Isometro/Isometro/data/raw/CommonPlace.csv" sub.json nyc.json
 exits 2119 complexes 445 skipped 1
 places kept 5899 of 12033
 out bytes 583706
 no change in nyc.json
-buildings are 8 days old - not refetched
-map is 7 days old - not refetched
+buildings are 9 days old - not refetched
+map is 8 days old - not refetched
 all done
